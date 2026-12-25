@@ -1,0 +1,42 @@
+{
+  "versi": "literatur-1",
+  "tervalidasi": false,
+  "catatan": "Kalibrasi SEMENTARA dari jurnal, bukan dari strip TILIK. Ubah tervalidasi menjadi true hanya setelah uji strip sendiri lolos kriteria di docs/1-PRD.md.",
+  "zona": {
+    "boraks": {
+      "nama": "Boraks",
+      "metode": "lab",
+      "satuan": "ppm asam borat",
+      "sumber": "Wulandari dkk. (2022), Tabel III, hal. 815, doi 10.18517/IJASEIT.12.2.11550",
+      "titik": [
+        {"skor": 0, "kadar": 0, "lab": [89.48, 3.64, 34.62], "rgb": [255, 220, 159]},
+        {"skor": 15, "kadar": 100, "lab": [86.78, 10.34, 32.63], "rgb": [255, 209, 156]},
+        {"skor": 34, "kadar": 200, "lab": [83.95, 17.95, 27.76], "rgb": [255, 196, 158]},
+        {"skor": 41, "kadar": 400, "lab": [82.03, 20.61, 28.16], "rgb": [255, 189, 152]},
+        {"skor": 55, "kadar": 600, "lab": [80.96, 24.98, 23.32], "rgb": [255, 183, 159]},
+        {"skor": 67, "kadar": 1000, "lab": [79.35, 28.74, 18.71], "rgb": [255, 176, 163]},
+        {"skor": 83, "kadar": 3000, "lab": [76.14, 34.25, 14.46], "rgb": [255, 163, 163]},
+        {"skor": 100, "kadar": 10000, "lab": [72.14, 38.03, 7.88], "rgb": [246, 149, 164]}
+      ],
+      "batas": { "bawah": 15, "atas": 34 },
+      "alasanBatas": "bawah = 100 ppm (LOD hitung 105,56 ppm), atas = 200 ppm (LOD visual)",
+      "jarakMaks": 22
+    },
+    "formalin": {
+      "nama": "Formalin",
+      "metode": "magenta",
+      "satuan": "% formalin",
+      "sumber": "Susanti dkk. (2026), Tabel 2, hal. 1761, NRFHH 6(22s)",
+      "titik": [
+        {"skor": 0, "kadar": 0, "magenta": 21.4, "rgb": [235, 185, 208]},
+        {"skor": 30, "kadar": 7, "magenta": 37.2, "rgb": [230, 144, 188]},
+        {"skor": 80, "kadar": 17, "magenta": 62.8, "rgb": [218, 81, 145]},
+        {"skor": 91, "kadar": 27, "magenta": 68.8, "rgb": [209, 65, 131]},
+        {"skor": 100, "kadar": 37, "magenta": 73.4, "rgb": [200, 53, 118]}
+      ],
+      "batas": { "bawah": 30, "atas": 80 },
+      "alasanBatas": "bawah = 7% (kadar terendah yang diuji), atas = 17% (ambang terlihat mata)",
+      "jarakMaks": 22
+    }
+  }
+}

@@ -1,0 +1,239 @@
+// Skema database TILIK (Supabase Postgres).
+// Prisma di sini HANYA dipakai untuk membuat dan mengubah struktur tabel.
+// Aplikasi React membaca data lewat supabase-js, bukan Prisma Client.
+// Aturan akses (RLS) ada di supabase/keamanan.sql.
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Pilihan tetap ----------
+
+enum PeranTim {
+  ADMIN
+  LAB
+  KONTEN
+
+  @@map("peran_tim")
+}
+
+enum Zona {
+  BORAKS
+  FORMALIN
+
+  @@map("zona")
+}
+
+enum MetodeBaca {
+  LAB
+  MAGENTA
+
+  @@map("metode_baca")
+}
+
+enum Kategori {
+  TIDAK_TERINDIKASI
+  MERAGUKAN
+  TERINDIKASI
+  TIDAK_DIKENALI
+
+  @@map("kategori")
+}
+
+enum KelompokData {
+  KALIBRASI
+  UJI
+
+  @@map("kelompok_data")
+}
+
+// ---------- Pengguna ----------
+
+/// Satu baris per akun. id sama dengan auth.users.id dan diisi otomatis oleh trigger.
+model Profil {
+  id             String   @id @db.Uuid
+  namaTampilan   String?  @map("nama_tampilan") @db.VarChar(60)
+  dibuatPada     DateTime @default(now()) @map("dibuat_pada") @db.Timestamptz(3)
+  diperbaruiPada DateTime @default(now()) @map("diperbarui_pada") @db.Timestamptz(3)
+
+  anggotaTim AnggotaTim?
+  hasilUji   HasilUji[]
+
+  @@map("profil")
+}
+
+/// Peran tim dipisah dari profil supaya pengguna tidak bisa mengangkat dirinya sendiri.
+model AnggotaTim {
+  profilId   String   @id @map("profil_id") @db.Uuid
+  peran      PeranTim
+  dibuatPada DateTime @default(now()) @map("dibuat_pada") @db.Timestamptz(3)
+
+  profil Profil @relation(fields: [profilId], references: [id], onDelete: Cascade)
+
+  @@map("anggota_tim")
+}
+
+/// Hasil uji milik pengguna. id dibuat di HP supaya pengiriman ulang tidak menggandakan data.
+model HasilUji {
+  id         String   @id @db.Uuid
+  profilId   String   @map("profil_id") @db.Uuid
+  versiId    String   @map("versi_id") @db.Uuid
+  makanan    String   @db.VarChar(60)
+  diujiPada  DateTime @map("diuji_pada") @db.Timestamptz(3)
+  dibuatPada DateTime @default(now()) @map("dibuat_pada") @db.Timestamptz(3)
+
+  profil    Profil          @relation(fields: [profilId], references: [id], onDelete: Cascade)
+  versi     VersiKalibrasi  @relation(fields: [versiId], references: [id], onDelete: Restrict)
+  pembacaan PembacaanZona[]
+
+  @@index([profilId, diujiPada(sort: Desc)])
+  @@index([versiId])
+  @@map("hasil_uji")
+}
+
+model PembacaanZona {
+  hasilId  String   @map("hasil_id") @db.Uuid
+  zona     Zona
+  kategori Kategori
+  skor     Int      @db.SmallInt
+  /// Kosong bila warna sama sekali tidak bisa dibandingkan.
+  jarak    Int?     @db.SmallInt
+  /// Warna langsung dari foto: [R, G, B].
+  rgbAsli  Int[]    @map("rgb_asli") @db.SmallInt
+  /// Warna setelah koreksi cahaya: [R, G, B].
+  rgb      Int[]    @db.SmallInt
+
+  hasil HasilUji @relation(fields: [hasilId], references: [id], onDelete: Cascade)
+
+  @@id([hasilId, zona])
+  @@map("pembacaan_zona")
+}
+
+// ---------- Kalibrasi ----------
+
+/// Versi yang sudah terbit tidak boleh diubah lagi. Kalau salah, buat versi baru.
+model VersiKalibrasi {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  kode            String    @unique @db.VarChar(40)
+  tervalidasi     Boolean   @default(false)
+  catatan         String?
+  dibuatPada      DateTime  @default(now()) @map("dibuat_pada") @db.Timestamptz(3)
+  diterbitkanPada DateTime? @map("diterbitkan_pada") @db.Timestamptz(3)
+
+  aturan     AturanZona[]
+  hasilUji   HasilUji[]
+  pengaturan PengaturanAplikasi[]
+
+  @@map("versi_kalibrasi")
+}
+
+model AturanZona {
+  id         String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  versiId    String     @map("versi_id") @db.Uuid
+  zona       Zona
+  metode     MetodeBaca
+  satuan     String     @db.VarChar(40)
+  sumber     String
+  batasBawah Int        @map("batas_bawah") @db.SmallInt
+  batasAtas  Int        @map("batas_atas") @db.SmallInt
+  jarakMaks  Int        @map("jarak_maks") @db.SmallInt
+
+  versi VersiKalibrasi   @relation(fields: [versiId], references: [id], onDelete: Cascade)
+  titik TitikKalibrasi[]
+
+  @@unique([versiId, zona])
+  @@map("aturan_zona")
+}
+
+model TitikKalibrasi {
+  id       String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  aturanId String    @map("aturan_id") @db.Uuid
+  kadar    Decimal   @db.Decimal(10, 3)
+  skor     Int       @db.SmallInt
+  /// Diisi untuk metode LAB: [L, a, b].
+  lab      Decimal[] @db.Decimal(6, 2)
+  /// Diisi untuk metode MAGENTA, dalam persen.
+  magenta  Decimal?  @db.Decimal(5, 2)
+  rgb      Int[]     @db.SmallInt
+
+  aturan AturanZona @relation(fields: [aturanId], references: [id], onDelete: Cascade)
+
+  @@unique([aturanId, kadar])
+  @@map("titik_kalibrasi")
+}
+
+/// Selalu satu baris (id = 1). Menunjuk kalibrasi yang sedang dipakai aplikasi.
+model PengaturanAplikasi {
+  id               Int      @id @default(1) @db.SmallInt
+  kalibrasiAktifId String   @map("kalibrasi_aktif_id") @db.Uuid
+  diperbaruiPada   DateTime @default(now()) @map("diperbarui_pada") @db.Timestamptz(3)
+
+  kalibrasiAktif VersiKalibrasi @relation(fields: [kalibrasiAktifId], references: [id], onDelete: Restrict)
+
+  @@index([kalibrasiAktifId])
+  @@map("pengaturan_aplikasi")
+}
+
+// ---------- Data lab ----------
+
+model BatchStrip {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  kode       String   @unique @db.VarChar(40)
+  dibuatTgl  DateTime @map("dibuat_tgl") @db.Date
+  catatan    String?
+  dibuatPada DateTime @default(now()) @map("dibuat_pada") @db.Timestamptz(3)
+
+  strip StripUji[]
+
+  @@map("batch_strip")
+}
+
+/// kelompok ditentukan per strip, bukan per foto, supaya data uji tidak bocor ke data kalibrasi.
+model StripUji {
+  id       String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  batchId  String       @map("batch_id") @db.Uuid
+  zona     Zona
+  kadar    Decimal      @db.Decimal(10, 3)
+  satuan   String       @db.VarChar(40)
+  ulangan  Int          @db.SmallInt
+  kelompok KelompokData
+
+  batch BatchStrip @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  foto  FotoLab[]
+
+  @@unique([batchId, zona, kadar, satuan, ulangan])
+  @@map("strip_uji")
+}
+
+/// Satu baris per foto. Yang disimpan angka warnanya, bukan file fotonya.
+model FotoLab {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  stripId    String   @map("strip_id") @db.Uuid
+  hp         String   @db.VarChar(60)
+  cahaya     String   @db.VarChar(40)
+  menitBaca  Decimal  @map("menit_baca") @db.Decimal(5, 1)
+  rgbAsli    Int[]    @map("rgb_asli") @db.SmallInt
+  rgb        Int[]    @db.SmallInt
+  dibuatPada DateTime @default(now()) @map("dibuat_pada") @db.Timestamptz(3)
+
+  strip StripUji @relation(fields: [stripId], references: [id], onDelete: Cascade)
+
+  @@index([stripId])
+  @@map("foto_lab")
+}
+
+// ---------- Edukasi ----------
+
+model ArtikelEdukasi {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug           String   @unique @db.VarChar(80)
+  judul          String   @db.VarChar(120)
+  isi            String
+  sumber         String
+  urutan         Int      @default(0) @db.SmallInt
+  terbit         Boolean  @default(false)
+  diperbaruiPada DateTime @default(now()) @map("diperbarui_pada") @db.Timestamptz(3)
+
+  @@index([terbit, urutan])
+  @@map("artikel_edukasi")
+}

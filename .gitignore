@@ -1,0 +1,13 @@
+node_modules/
+dist/
+generated/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+.auth/
+backend/supabase/.temp/
+backend/supabase/.branches/
+.DS_Store
+CLAUDE.md

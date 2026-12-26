@@ -54,7 +54,7 @@ Warna strip (`--strip-*`) tidak berubah, karena mengikuti data jurnal.
 - Gulir halus dimatikan bila pengguna memilih kurangi gerakan.
 - Masuk, Riwayat, detail hasil, Akun, dan Privasi adalah halaman terpisah dengan kerangka yang sama (`HalamanSendiri.jsx`). Mockup-nya disetujui pada 26 Desember 2026.
 - Bila fitur akun aktif, bar atas di HP memuat Panduan, Foto, Edukasi, dan ikon jam untuk Riwayat. Beranda diwakili oleh logo.
-- Menghapus selalu lewat jendela konfirmasi. Hapus akun meminta pengguna mengetik HAPUS.
+- Menghapus selalu lewat jendela konfirmasi. Tombol hapusnya terkunci sampai kotak persetujuan dicentang.
 
 ## Gerakan
 
@@ -64,6 +64,10 @@ Warna strip (`--strip-*`) tidak berubah, karena mengikuti data jurnal.
 - Setelah foto dibaca, kedua blok hasil muncul lembut dan penanda skala bergeser dari ujung kiri ke tempatnya, kurang dari 1,5 detik.
 - Lipatan membuka halus, penanda bar atas bergeser, dan tombol turun sedikit saat ditekan.
 - Gerakan lain hanya menjawab sentuhan pengguna. Bagian halaman tidak muncul satu per satu saat digulir.
+
+## Login Google
+
+- Tombolnya putih dengan logo Google berwarna asli (`public/google.svg`), sesuai panduan merek Google. Jangan diberi warna TILIK.
 
 ## Yang tidak berubah
 

@@ -119,7 +119,8 @@ export default function Akun() {
       {dialog === 'keluar' && (
         <DialogHapus
           judul="Ada hasil yang belum terkirim"
-          tombol="Keluar dan hapus dari HP"
+          tombol="Keluar dan hapus"
+          persetujuan="Saya yakin hasil itu boleh hilang."
           onSetuju={keluarSekarang}
           onTutup={() => setDialog('')}
         >
@@ -133,7 +134,7 @@ export default function Akun() {
         <DialogHapus
           judul="Hapus akun?"
           tombol="Hapus akun"
-          kataKunci="HAPUS"
+          persetujuan="Saya yakin. Akun dan riwayat ini tidak bisa dikembalikan."
           onSetuju={hapus}
           onTutup={() => setDialog('')}
         >

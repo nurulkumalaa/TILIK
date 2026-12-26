@@ -10,6 +10,7 @@ const JENIS = {
   utama:
     'border-hijau-tua bg-hijau-tua text-putih hover:bg-[color-mix(in_srgb,var(--hijau-tua)_88%,black)] active:bg-[color-mix(in_srgb,var(--hijau-tua)_78%,black)]',
   kedua: 'border-garis-tombol bg-putih text-hijau-tua hover:bg-emas-pucat active:bg-emas',
+  polos: 'border-transparent text-hijau-tua underline hover:bg-hijau-pucat',
   hapus:
     'border-merah-terang bg-putih text-merah hover:bg-merah-pucat active:border-merah',
 };

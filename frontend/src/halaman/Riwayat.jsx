@@ -90,7 +90,7 @@ export default function Riwayat() {
   const [galat, setGalat] = useState('');
   const [muatKe, setMuatKe] = useState(0);
   const [sibuk, setSibuk] = useState(false);
-  const [tanya, setTanya] = useState(false);
+  const [tanya, setTanya] = useState('');
   const [tertahan, setTertahan] = useState(() => milikAkun(akun.id));
   const pesanRef = useRef(setPesan);
 
@@ -149,17 +149,18 @@ export default function Riwayat() {
     setTertahan(milikAkun(akun.id));
   }
 
-  function buangTertahan() {
+  async function buangTertahan() {
     const id = new Set(tertahan.map((butir) => butir.id));
     buang((butir) => id.has(butir.id));
     setTertahan([]);
     setPesan(null);
+    setTanya('');
   }
 
   async function hapusSemua() {
     await hapusSemuaHasil(akun.id);
     setPesan(null);
-    setTanya(false);
+    setTanya('');
     setTertahan([]);
     setData({ daftar: [], berikutnya: 0, jumlah: 0 });
   }
@@ -179,7 +180,7 @@ export default function Riwayat() {
       }
       samping={
         adaIsi && (
-          <Tombol jenis="hapus" ukuran="kecil" onClick={() => setTanya(true)}>
+          <Tombol jenis="hapus" ukuran="kecil" onClick={() => setTanya('semua')}>
             <Ikon nama="hapus" />
             Hapus semua riwayat
           </Tombol>
@@ -193,7 +194,11 @@ export default function Riwayat() {
       )}
       <Pesan>{pesan?.jenis === 'error' ? pesan.isi : ''}</Pesan>
       {tertahan.length > 0 && (
-        <BelumTerkirim daftar={tertahan} onUlang={kirimUlang} onBuang={buangTertahan} />
+        <BelumTerkirim
+          daftar={tertahan}
+          onUlang={kirimUlang}
+          onBuang={() => setTanya('tertahan')}
+        />
       )}
       {!data && !galat && <p role="status">Memuat riwayat</p>}
       {kosong && <Kosong />}
@@ -229,12 +234,22 @@ export default function Riwayat() {
           {sibuk ? 'Memuat' : 'Tampilkan lebih banyak'}
         </Tombol>
       )}
-      {tanya && (
+      {tanya === 'tertahan' && (
+        <DialogHapus
+          judul="Buang yang belum terkirim?"
+          tombol="Buang"
+          onSetuju={buangTertahan}
+          onTutup={() => setTanya('')}
+        >
+          <p>{tertahan.length} hasil belum masuk ke akunmu dan akan hilang.</p>
+        </DialogHapus>
+      )}
+      {tanya === 'semua' && (
         <DialogHapus
           judul="Hapus semua riwayat?"
           tombol="Hapus semua"
           onSetuju={hapusSemua}
-          onTutup={() => setTanya(false)}
+          onTutup={() => setTanya('')}
         >
           <p>{data.jumlah} hasil akan terhapus dan tidak bisa dikembalikan.</p>
         </DialogHapus>

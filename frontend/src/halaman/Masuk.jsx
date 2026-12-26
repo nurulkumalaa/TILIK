@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import HalamanSendiri from '../komponen/HalamanSendiri.jsx';
 import Pesan from '../komponen/Pesan.jsx';
 import Tombol from '../komponen/Tombol.jsx';
+import TombolGoogle from '../komponen/TombolGoogle.jsx';
 import { useSesi } from '../data/KonteksSesi.js';
 import { buang, tanpaPemilik } from '../data/antrean.js';
 import { BALASAN_MASUK, bersihkanAlamat } from '../data/balasanMasuk.js';
@@ -59,17 +60,17 @@ export default function Masuk() {
         {ditahan ? (
           <>
             Hasil <strong className="font-bold">{ditahan.makanan}</strong> sudah ditahan
-            di HP ini. Setelah masuk, hasilnya langsung tersimpan.
+            di perangkat ini. Setelah masuk, hasilnya langsung tersimpan.
           </>
         ) : (
-          'Riwayat disimpan di akunmu, jadi bisa dibuka lagi dari HP mana pun.'
+          'Riwayat disimpan di akunmu, jadi bisa dibuka lagi dari perangkat mana pun.'
         )}
       </p>
       <Pesan>{galat || (baruDicoba ? GALAT_MASUK : '')}</Pesan>
-      <Tombol onClick={masuk} disabled={sibuk}>
+      <TombolGoogle onClick={masuk} disabled={sibuk}>
         {sibuk ? 'Membuka Google' : 'Masuk dengan Google'}
-      </Tombol>
-      <Tombol jenis="kedua" onClick={lanjutTanpaMasuk}>
+      </TombolGoogle>
+      <Tombol jenis="polos" onClick={lanjutTanpaMasuk}>
         Lanjut tanpa masuk
       </Tombol>
       <section className="mt-1 rounded-panel bg-hijau-pucat p-5">

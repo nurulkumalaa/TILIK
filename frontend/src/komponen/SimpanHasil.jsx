@@ -58,7 +58,7 @@ export default function SimpanHasil({ hasil }) {
         <p role="status" className="font-bold">
           {tahap === 'tersimpan'
             ? 'Tersimpan di riwayat.'
-            : 'Disimpan di HP. Akan dikirim saat ada internet.'}
+            : 'Disimpan di perangkat ini. Akan dikirim saat ada internet.'}
         </p>
         <Tombol jenis="kedua" href="#/riwayat">
           Lihat riwayat

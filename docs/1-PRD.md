@@ -156,7 +156,7 @@ Kata "harus" berarti wajib sebelum rilis.
 | F7.4 | Setelah login, pengguna harus kembali ke halaman asal, bukan ke Beranda. |
 | F7.5 | Harus ada tombol Keluar. Keluar menghapus data akun dari HP itu. |
 | F7.6 | Harus ada Hapus akun yang menghapus akun dan seluruh riwayat, dengan konfirmasi. |
-| F7.7 | Halaman Masuk harus menjelaskan data apa yang disimpan dan menautkan kebijakan privasi (`#/privasi`, dibuat di Tahap 6 dari `docs/11-SECURITY-STANDARDS.md` bagian 6 dengan tanda "Sementara, belum ditinjau tim", tanpa klaim hukum). |
+| F7.7 | Halaman Masuk harus menjelaskan data apa yang disimpan dan menautkan kebijakan privasi (`#/privasi`, dibuat di Tahap 6 dari `docs/11-SECURITY-STANDARDS.md` bagian 6, tanpa klaim hukum). |
 
 ## 7. Data model
 

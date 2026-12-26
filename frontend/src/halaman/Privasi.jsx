@@ -16,11 +16,7 @@ const TIDAK_DISIMPAN = [
 
 export default function Privasi() {
   return (
-    <HalamanSendiri
-      judul="Privasi"
-      keterangan="Sementara, belum ditinjau tim."
-      kembali={{ href: '#/masuk', label: 'Kembali' }}
-    >
+    <HalamanSendiri judul="Privasi" kembali={{ href: '#/masuk', label: 'Kembali' }}>
       <section>
         <h2 className="mb-2 text-subjudul">Yang disimpan</h2>
         <dl className="kartu px-[18px]">

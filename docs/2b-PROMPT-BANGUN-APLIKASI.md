@@ -14,9 +14,9 @@ Kamu adalah senior frontend engineer. Bangun web TILIK (Tes Identifikasi Lewat I
 1. Tulis rencana: struktur folder dan daftar file dengan satu kalimat tujuan. Belum ada kode.
 2. Logika warna di `frontend/src/lib/warna.js` tanpa React, beserta tesnya.
 3. Halaman Foto, Paskan kotak, dan Hasil.
-4. Halaman Beranda, Panduan, Edukasi.
+4. Halaman Beranda, Panduan, Edukasi (pakai `frontend/src/data/edukasi.js` dulu; sumber yang belum ada ditulis "sumber menunggu tim").
 5. PWA: pasang di HP dan offline. Sampai di sini seluruh uji harus jalan tanpa Supabase.
-6. Login, Akun, dan Riwayat dengan Supabase, termasuk hasil yang tertahan saat offline.
+6. Login, Akun, Privasi (`#/privasi` dari `docs/11-SECURITY-STANDARDS.md` bagian 6 dengan tanda "Sementara, belum ditinjau tim", tanpa klaim hukum), dan Riwayat dengan Supabase, termasuk hasil yang tertahan saat offline. Ganti nama makanan dan hapus satu hasil ada di halaman Hasil saat dibuka dari Riwayat; Riwayat hanya berisi daftar dan hapus semua (tiap penghapusan pakai konfirmasi). Edukasi mengambil dari Supabase dengan file lokal sebagai cadangan.
 7. Edge Function `hapus-akun` di `backend/supabase/functions/`.
 
 Setiap tahap yang saya setujui: buat commit yang rapi sesuai `docs/7-PROMPT-GIT-COMMIT.md`, lalu push ke https://github.com/nurulkumalaa/TILIK.git.
@@ -34,7 +34,7 @@ Setelah tiap tahap, jelaskan dengan bahasa sederhana apa yang dibuat, file mana 
    - kotak Abu setelah koreksi tidak berada di L* 38–70 atau kromanya > 12 (cahaya tidak merata);
    - simpangan baku terang di dalam zona > 20 (bayangan atau kotak tidak pas).
 4. Zona `"metode": "lab"` (boraks): ubah ke CIELAB D65. Sambungkan `titik` menjadi garis, cari letak terdekat, dan interpolasi `skor`. Bila jarak ke garis > `jarakMaks`, kategorinya "tidakDikenali".
-5. Zona `"metode": "magenta"` (formalin): magenta = (maks(R,G,B) − G) ÷ maks(R,G,B) × 100, lalu interpolasi `skor`. Bila warnanya tidak bernuansa merah muda (syarat: R ≥ B − 5 dan B ≥ G − 5), kategorinya "tidakDikenali".
+5. Zona `"metode": "magenta"` (formalin): magenta = (maks(R,G,B) − G) ÷ maks(R,G,B) × 100, lalu interpolasi `skor`. Bila warnanya tidak bernuansa merah muda (syarat: R ≥ B − 5 dan B ≥ G − 5) atau nilai magentanya < 10 (`MAGENTA_MIN`), kategorinya "tidakDikenali". Kontrol di jurnal 21,4%; di bawah 10% berarti kertas polos atau kotak meleset (TODO: ganti dengan data lab). Nilai `jarak` untuk formalin selalu `null`; jangan membandingkan `null` dengan `jarakMaks`.
 6. Skor < `batas.bawah` = tidakTerindikasi, < `batas.atas` = meragukan, selain itu terindikasi.
 
 **Tes yang wajib lolos:**
@@ -54,4 +54,5 @@ Setelah tiap tahap, jelaskan dengan bahasa sederhana apa yang dibuat, file mana 
 - Kunci `sb_secret_`, kata sandi database, dan `DIRECT_URL` tidak boleh ada di folder `frontend/src/` atau di variabel berawalan `VITE_`.
 - Jangan mengubah angka di `kalibrasi.json`.
 - Nama produk, waktu tunggu, dan posisi kotak hanya ditulis di `frontend/src/config.js`.
+- Token CSS `--garis-pemisah: #E5DCC8` hanya dipakai untuk garis pemisah, bukan tepi input.
 - Bila PRD dan design brief bertentangan, berhenti dan tanyakan.

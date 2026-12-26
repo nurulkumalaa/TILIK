@@ -41,6 +41,7 @@ Lima warna pertama adalah palet tim. Sisanya turunan yang dibutuhkan supaya teks
 | `tinta` | #2A1D0F | Teks utama | |
 | `tinta-redup` | #6B5B45 | Teks pendukung | |
 | `garis` | #8C7A5E | Garis tepi input | |
+| `garis-pemisah` | #E5DCC8 | Garis pemisah antarbagian 1 px (`--garis-pemisah`) | Garis tepi input |
 | `emas-pucat` | #FFF7D1 | Latar timer dan pesan | |
 | `oranye-pucat` | #FFEDCC | Latar "Meragukan" dan "Belum divalidasi" | |
 | `merah-pucat` | #FDE8E8 | Latar "Terindikasi" | |
@@ -76,7 +77,7 @@ Tidak ada teks di bawah 15 px. Semua judul memakai huruf kapital di awal kalimat
 
 - **Spacing:** 4, 8, 12, 16, 24, 32, 48 px. Tepi layar mobile 20 px.
 - **Radius:** 0 untuk strip dan contoh warna (kertas dipotong lurus), 6 px untuk tombol dan input, 0 untuk blok pesan.
-- **Shadow:** tidak ada. Pemisah memakai jarak dan garis 1 px `#E5DCC8`.
+- **Shadow:** tidak ada. Pemisah memakai jarak dan garis 1 px `garis-pemisah` (`--garis-pemisah: #E5DCC8`), bukan untuk tepi input.
 
 ## 4. Screen inventory
 
@@ -90,6 +91,7 @@ Tidak ada teks di bawah 15 px. Semua judul memakai huruf kapital di awal kalimat
 | Riwayat | `#/riwayat` | Melihat hasil lama milik akun |
 | Masuk | `#/masuk` | Login dengan Google atau kode email |
 | Akun | `#/akun` | Nama tampilan, keluar, hapus akun |
+| Privasi | `#/privasi` | Data yang disimpan dan tidak disimpan (sementara, belum ditinjau tim; dibuat di Tahap 6) |
 | Edukasi | `#/edukasi` | Menjawab pertanyaan umum |
 
 ## 5. User flow
@@ -110,7 +112,7 @@ Langkah 6 menampilkan penyebab dan perbaikannya → **Foto ulang** → kembali k
 Beranda → **Strip sudah siap, langsung foto** → langkah 5.
 
 **J4. Melihat hasil lama**
-Riwayat → (belum login: Masuk) → daftar hasil → pilih satu data → Hasil dengan data saat itu.
+Riwayat → (belum login: Masuk) → daftar hasil → pilih satu data → Hasil dengan data saat itu (ganti nama makanan dan hapus satu hasil dengan konfirmasi tersedia di sini).
 
 **J5. Login saat menyimpan**
 1. **Simpan ke riwayat** → halaman Masuk dengan kalimat "Masuk untuk menyimpan hasil tahu putih."
@@ -130,11 +132,12 @@ Mobile, satu kolom, rata kiri. Menu di bawah layar: Beranda, Uji, Riwayat, Eduka
 | Panduan | Judul, 5 langkah bernomor, blok timer, tombol foto, pengingat membuang potongan uji | Sebelum waktu habis: Mulai hitung waktu. Sesudahnya: Foto strip | Langkah, Timer, Tombol |
 | Foto | Judul, satu kalimat arahan, kamera dengan bingkai 3:2, tombol | Ambil foto | Kamera, Tombol, Pesan |
 | Paskan kotak | Judul, arahan, foto dengan 4 kotak, pesan bila ditolak, tombol | Baca warna | KotakGeser, Pesan, Tombol |
-| Hasil | Judul, peringatan validasi, blok Boraks, blok Formalin, form simpan, uji lagi, detail untuk tim (terlipat) | Simpan ke riwayat | BlokHasil, Skala, Input, Pesan |
-| Riwayat | Judul, link ke Akun, daftar terbaru dulu, hapus semua | Tidak ada, daftar adalah isinya | BarisRiwayat, Tombol |
-| Masuk | Judul, alasan perlu login, tombol Google, pemisah "atau", input email, data yang disimpan, link kebijakan privasi, link "Lanjut tanpa masuk" | Masuk dengan Google | Tombol, Input, InputKode, Pesan |
+| Hasil | Judul, peringatan validasi, blok Boraks, blok Formalin, form simpan (saat dibuka dari Riwayat: ganti nama makanan dan hapus satu hasil dengan konfirmasi), uji lagi, detail untuk tim (terlipat) | Simpan ke riwayat | BlokHasil, Skala, Input, Pesan |
+| Riwayat | Judul, link ke Akun, daftar terbaru dulu, hapus semua (dengan konfirmasi). Ganti nama dan hapus satu hasil tidak ditaruh di sini | Tidak ada, daftar adalah isinya | BarisRiwayat, Tombol |
+| Masuk | Judul, alasan perlu login, tombol Google, pemisah "atau", input email, data yang disimpan, link kebijakan privasi (`#/privasi`), link "Lanjut tanpa masuk" | Masuk dengan Google | Tombol, Input, InputKode, Pesan |
 | Akun | Email, nama tampilan, Keluar, Hapus akun di paling bawah | Simpan nama | Input, Tombol |
-| Edukasi | Judul, pertanyaan yang bisa dibuka | Tidak ada | Lipatan |
+| Privasi | Judul, tanda "Sementara, belum ditinjau tim", tabel data yang disimpan dan tidak disimpan dari `docs/11-SECURITY-STANDARDS.md` bagian 6 (tanpa klaim hukum) | Tidak ada | Tabel |
+| Edukasi | Judul, pertanyaan yang bisa dibuka (sementara dari `frontend/src/data/edukasi.js` dengan penanda "sumber menunggu tim" bila belum ada; di Tahap 6 ambil dari Supabase dengan file lokal sebagai cadangan) | Tidak ada | Lipatan |
 
 ```
 Beranda                    Hasil

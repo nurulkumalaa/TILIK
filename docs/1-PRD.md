@@ -128,7 +128,7 @@ Kata "harus" berarti wajib sebelum rilis.
 |---|---|
 | F4.1 | Pengguna yang login harus bisa menyimpan hasil dengan nama makanan, maksimal 500 hasil per akun. |
 | F4.2 | Tiap data harus menyimpan versi kalibrasi dan status validasi saat uji dilakukan. |
-| F4.3 | Pengguna harus bisa menghapus satu hasil atau semua riwayat, dengan konfirmasi. |
+| F4.3 | Pengguna harus bisa menghapus satu hasil atau semua riwayat, dengan konfirmasi. Ganti nama makanan dan hapus satu hasil ada di halaman Hasil saat dibuka dari Riwayat; halaman Riwayat hanya berisi daftar dan tombol hapus semua. |
 | F4.4 | Data tertahan di HP yang rusak tidak boleh membuat aplikasi mati. |
 | F4.5 | Pengguna hanya boleh melihat, mengganti nama, dan menghapus riwayatnya sendiri. Aturan ini dijaga di database, bukan hanya di tampilan. |
 | F4.6 | Bila pengguna menekan Simpan sebelum login, hasil ditahan di HP, lalu dikirim setelah login berhasil. |
@@ -138,7 +138,7 @@ Kata "harus" berarti wajib sebelum rilis.
 | ID | Requirement |
 |---|---|
 | F5.1 | Harus menjelaskan boraks, formalin, cara kerja strip, batas strip, dan tindakan bila terindikasi. |
-| F5.2 | Isinya harus diperiksa tim pangan dan mencantumkan sumber. |
+| F5.2 | Isinya harus diperiksa tim pangan dan mencantumkan sumber. Sementara memakai `frontend/src/data/edukasi.js` (yang belum ada sumbernya ditulis "sumber menunggu tim"); di Tahap 6 mengambil dari Supabase dengan file lokal sebagai cadangan. |
 
 ### F6. PWA
 | ID | Requirement |
@@ -156,7 +156,7 @@ Kata "harus" berarti wajib sebelum rilis.
 | F7.4 | Setelah login, pengguna harus kembali ke halaman asal, bukan ke Beranda. |
 | F7.5 | Harus ada tombol Keluar. Keluar menghapus data akun dari HP itu. |
 | F7.6 | Harus ada Hapus akun yang menghapus akun dan seluruh riwayat, dengan konfirmasi. |
-| F7.7 | Halaman Masuk harus menjelaskan data apa yang disimpan dan menautkan kebijakan privasi. |
+| F7.7 | Halaman Masuk harus menjelaskan data apa yang disimpan dan menautkan kebijakan privasi (`#/privasi`, dibuat di Tahap 6 dari `docs/11-SECURITY-STANDARDS.md` bagian 6 dengan tanda "Sementara, belum ditinjau tim", tanpa klaim hukum). |
 
 ## 7. Data model
 

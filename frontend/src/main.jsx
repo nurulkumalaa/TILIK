@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/plus-jakarta-sans';
 import './gaya/token.css';
 import './gaya/tailwind.css';
+import './gaya/timbul.css';
 import { mulaiPasang } from './lib/pasang.js';
 import './data/balasanMasuk.js';
 import PenyediaSesi from './data/PenyediaSesi.jsx';

@@ -43,7 +43,7 @@ export default function Privasi() {
       </section>
       <section>
         <h2 className="mb-2 text-subjudul">Siapa yang bisa melihat</h2>
-        <p>
+        <p className="max-w-[660px]">
           Lewat aplikasi, riwayatmu hanya bisa dibuka dari akunmu sendiri. Pengelola
           database TILIK secara teknis bisa mengaksesnya. Datanya disimpan di layanan
           Supabase.
@@ -51,7 +51,7 @@ export default function Privasi() {
       </section>
       <section>
         <h2 className="mb-2 text-subjudul">Menghapus data</h2>
-        <p>
+        <p className="max-w-[660px]">
           Kamu bisa menghapus satu hasil, semua riwayat, atau seluruh akun kapan saja
           lewat halaman Riwayat dan Akun.
         </p>

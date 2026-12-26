@@ -411,7 +411,7 @@ export default function CaraKerja() {
               type="button"
               onClick={() => setBerjalan((nilai) => !nilai)}
               aria-label={berjalan ? 'Jeda animasi' : 'Putar animasi'}
-              className="absolute right-2 bottom-2 flex size-11 items-center justify-center rounded-full border border-garis-tombol bg-putih text-hijau-tua transition-colors hover:bg-emas-pucat"
+              className="timbul timbul-kecil absolute right-2 bottom-2 flex size-11 items-center justify-center rounded-full border border-garis-tombol bg-putih text-hijau-tua hover:border-hijau-tua"
             >
               <svg
                 aria-hidden="true"

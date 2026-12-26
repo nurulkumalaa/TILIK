@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import Ikon from '../komponen/Ikon.jsx';
 import IkonKamera from '../komponen/IkonKamera.jsx';
 import Kamera from '../komponen/Kamera.jsx';
 import KotakGeser from '../komponen/KotakGeser.jsx';
 import Muncul from '../komponen/Muncul.jsx';
 import Pesan from '../komponen/Pesan.jsx';
+import PilihCaraFoto from '../komponen/PilihCaraFoto.jsx';
 import Tombol from '../komponen/Tombol.jsx';
 import kalibrasi from '../data/kalibrasi.json';
 import {
@@ -17,6 +19,7 @@ import { PESAN_FOTO_DITOLAK } from '../lib/teks.js';
 import { analisisWarna } from '../lib/warna.js';
 
 const ARAHAN_AWAL = 'Letakkan strip di atas kartu acuan, lalu foto seluruh kartu.';
+const ARAHAN_KAMERA = 'Paskan seluruh kartu di dalam bingkai.';
 const ARAHAN_PASKAN =
   'Pastikan tiap kotak berada di dalam bagian kartu dengan nama yang sama. Geser bila belum pas.';
 
@@ -44,9 +47,13 @@ export default function Scan({ onHasil, onBuangHasil }) {
     return () => pengamat.disconnect();
   }, [kameraAktif]);
 
-  async function pilihFoto(peristiwa) {
+  function pilihFoto(peristiwa) {
     const file = peristiwa.target.files?.[0];
     peristiwa.target.value = '';
+    terimaFile(file);
+  }
+
+  async function terimaFile(file) {
     if (!file) return;
 
     const urutan = urutanRef.current + 1;
@@ -124,63 +131,82 @@ export default function Scan({ onHasil, onBuangHasil }) {
     setPosisi(null);
   }
 
+  const memilih = !foto && !kameraAktif;
+
   return (
     <section
       id="foto"
       ref={bagianRef}
-      className="bagian flex flex-col gap-4 pt-6 pb-12 md:pt-8 lg:grid lg:grid-cols-[349px_minmax(0,560px)] lg:gap-[72px] lg:py-14"
+      className={`bagian flex flex-col gap-4 pt-6 pb-12 md:pt-8 lg:py-14 ${
+        memilih
+          ? 'lg:gap-7'
+          : 'lg:grid lg:grid-cols-[349px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-[72px] lg:gap-y-6'
+      }`}
       aria-labelledby="judul-foto"
     >
-      <Muncul dari="kiri" className="flex flex-col gap-4">
+      <Muncul
+        dari="kiri"
+        className={`flex flex-col gap-4 ${
+          memilih ? 'lg:flex-row lg:items-end lg:justify-between' : ''
+        }`}
+      >
         <h2 id="judul-foto" className="judul-bagian" data-judul tabIndex={-1}>
           {foto ? 'Paskan kotak' : 'Foto strip'}
         </h2>
-        <p>{foto ? ARAHAN_PASKAN : ARAHAN_AWAL}</p>
+        <p>{foto ? ARAHAN_PASKAN : kameraAktif ? ARAHAN_KAMERA : ARAHAN_AWAL}</p>
       </Muncul>
-      <Muncul dari="kanan" jedaLaptop={150} className="flex min-w-0 flex-col gap-4">
-        <input
-          ref={masukanRef}
-          type="file"
-          accept="image/jpeg,image/png"
-          onChange={pilihFoto}
-          hidden
-        />
-        {foto && posisi ? (
+      <input
+        ref={masukanRef}
+        type="file"
+        accept="image/jpeg,image/png"
+        onChange={pilihFoto}
+        hidden
+      />
+      {/* Di laptop tombolnya di samping foto, supaya selalu terlihat. */}
+      <div className={`flex min-w-0 flex-col gap-4 ${memilih ? '' : 'lg:contents'}`}>
+        {foto && posisi && (
           <>
-            <KotakGeser foto={foto} posisi={posisi} onUbahKotak={ubahKotak} />
-            <Pesan>{pesan}</Pesan>
-            <Tombol onClick={bacaWarna}>Baca warna</Tombol>
-            <Tombol jenis="kedua" onClick={fotoUlang}>
-              <IkonKamera />
-              Foto ulang
-            </Tombol>
-          </>
-        ) : (
-          <>
-            <Pesan>{pesan}</Pesan>
-            {kameraAktif ? (
-              <Kamera
-                onAmbil={fotoDariKamera}
-                onBatal={batalKamera}
-                onGagal={gagalKamera}
-              />
-            ) : (
-              <Tombol onClick={bukaKamera}>
+            <div
+              className={`lg:col-start-2 lg:row-[1/span_2] ${
+                foto.tinggi > foto.lebar ? 'lg:max-w-[440px]' : ''
+              }`}
+            >
+              <KotakGeser foto={foto} posisi={posisi} onUbahKotak={ubahKotak} />
+            </div>
+            <div className="flex flex-col gap-4 lg:col-start-1 lg:row-start-2">
+              <Pesan>{pesan}</Pesan>
+              <Tombol onClick={bacaWarna}>Baca warna</Tombol>
+              <Tombol jenis="kedua" onClick={fotoUlang}>
                 <IkonKamera />
-                Buka kamera
+                Foto ulang
               </Tombol>
-            )}
-            <Tombol jenis="kedua" onClick={bukaPemilih}>
-              Pilih foto
-            </Tombol>
-            {kameraAktif && (
-              <Tombol jenis="kedua" onClick={batalKamera}>
-                Batal
-              </Tombol>
-            )}
+            </div>
           </>
         )}
-      </Muncul>
+        {kameraAktif && (
+          <Kamera onAmbil={fotoDariKamera} onBatal={batalKamera} onGagal={gagalKamera}>
+            <Tombol jenis="kedua" onClick={batalKamera}>
+              Batal
+            </Tombol>
+          </Kamera>
+        )}
+        {memilih && (
+          <>
+            <Pesan>{pesan}</Pesan>
+            <PilihCaraFoto
+              onBukaKamera={bukaKamera}
+              onBukaPemilih={bukaPemilih}
+              onFile={terimaFile}
+            />
+          </>
+        )}
+        {memilih && (
+          <p className="flex gap-2 text-kecil text-tinta-redup">
+            <Ikon nama="gembok" ukuran={18} />
+            Foto dibaca di perangkat ini, tidak dikirim atau disimpan.
+          </p>
+        )}
+      </div>
     </section>
   );
 }

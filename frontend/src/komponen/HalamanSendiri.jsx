@@ -37,7 +37,7 @@ export default function HalamanSendiri({
         </div>
         {samping && <div className="mt-5 hidden lg:block">{samping}</div>}
       </Muncul>
-      <Muncul jeda={120} className="flex min-w-0 flex-col gap-4 lg:max-w-[660px]">
+      <Muncul jeda={120} className="flex min-w-0 flex-col gap-4">
         {children}
         {samping && <div className="lg:hidden">{samping}</div>}
       </Muncul>

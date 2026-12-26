@@ -5,10 +5,14 @@ import StripBesar from '../komponen/StripBesar.jsx';
 import Tombol from '../komponen/Tombol.jsx';
 import { NAMA_PANJANG } from '../config.js';
 
+// Ruang bawah tambahan supaya ekor huruf p tidak terpotong.
+const JUDUL_GRADASI =
+  '-mb-[0.14em] block w-fit bg-linear-100 from-tinta from-10% via-hijau-tua via-55% to-(--hijau-terang) bg-clip-text pb-[0.14em] text-transparent print:bg-none print:text-tinta';
+
 export default function Beranda() {
   return (
     <section id="beranda" aria-labelledby="judul-beranda">
-      <div className="overflow-hidden rounded-b-pembuka bg-emas-pucat">
+      <div className="bg-linear-to-b from-emas-pucat from-75% to-transparent">
         <div className="mx-auto flex max-w-[1320px] flex-col pb-7 lg:grid lg:grid-cols-[minmax(590px,1fr)_minmax(0,530px)] lg:items-center lg:pb-0">
           <div className="mx-auto w-full min-w-0 px-5 tab:max-w-[560px] lg:mx-0 lg:max-w-none lg:pt-8 lg:pr-0 lg:pb-16 lg:pl-10">
             <Muncul
@@ -24,10 +28,10 @@ export default function Beranda() {
               data-judul
               tabIndex={-1}
             >
-              <Muncul sebagai="span" dari="kiri" jeda={200} className="block">
+              <Muncul sebagai="span" dari="kiri" jeda={200} className={JUDUL_GRADASI}>
                 Tilik dulu,
               </Muncul>
-              <Muncul sebagai="span" dari="kiri" jeda={350} className="block">
+              <Muncul sebagai="span" dari="kiri" jeda={350} className={JUDUL_GRADASI}>
                 {' '}
                 baru santap
               </Muncul>
@@ -47,7 +51,7 @@ export default function Beranda() {
               <Tombol className="w-full lg:w-auto lg:px-9" href="#/panduan">
                 Mulai uji
                 <svg
-                  className="flex-none"
+                  className="panah flex-none"
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   width="20"

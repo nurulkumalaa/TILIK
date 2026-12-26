@@ -9,6 +9,7 @@
   --emas: #FCD34D;
   --hijau: #0E4D34;
   --hijau-tua: #0E4D34;
+  --hijau-terang: #1F7A55;
   --hijau-pucat: #E4EFE6;
   --tinta: #26302B;
   --tinta-redup: #5A635D;
@@ -31,7 +32,7 @@
   --strip-abu: #808080;
 
   /* Bercak latar yang bergerak saat digulir */
-  --bercak-kuning: #FEF0BF;
+  --bercak-kuning: var(--emas-pucat);
   --bercak-merah-muda: #FBE3EA;
   --bercak-hijau: #DDEDE1;
 

@@ -18,6 +18,19 @@ const BENTUK = {
   ubah: <path d="M4 20 L5 15.5 L15.5 5 L19 8.5 L8.5 19 Z M13.5 7 L17 10.5" />,
   kiri: <path d="M15 5 L8 12 L15 19" />,
   kanan: <path d="M9 5 L16 12 L9 19" />,
+  foto: (
+    <>
+      <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
+      <circle cx="8.8" cy="10" r="1.6" />
+      <path d="M4 17 L9 13 L12.5 15.5 L16 12 L20.5 16" />
+    </>
+  ),
+  gembok: (
+    <>
+      <rect x="5" y="10.5" width="14" height="9" rx="2.2" />
+      <path d="M8 10.5 V8 A4 4 0 0 1 16 8 V10.5" />
+    </>
+  ),
   panah: <path d="M5 12 H19 M13 6 L19 12 L13 18" />,
 };
 

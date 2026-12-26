@@ -33,7 +33,7 @@ function hentikanStream(stream) {
   stream.getTracks().forEach((track) => track.stop());
 }
 
-export default function Kamera({ onAmbil, onBatal, onGagal }) {
+export default function Kamera({ onAmbil, onBatal, onGagal, children }) {
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const aktifRef = useRef(true);
@@ -175,8 +175,8 @@ export default function Kamera({ onAmbil, onBatal, onGagal }) {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="relative aspect-3/2 w-full overflow-hidden rounded-panel bg-tinta outline outline-offset-[-1px] outline-garis-pemisah">
+    <div className="flex flex-col gap-4 lg:contents">
+      <div className="relative aspect-3/2 w-full lg:col-start-2 lg:row-[1/span_2] overflow-hidden rounded-panel bg-tinta outline outline-offset-[-1px] outline-garis-pemisah">
         <video
           ref={videoRef}
           className="absolute inset-0 size-full object-cover"
@@ -202,9 +202,12 @@ export default function Kamera({ onAmbil, onBatal, onGagal }) {
           </p>
         )}
       </div>
-      <Tombol onClick={ambilFoto} disabled={!siap || mengambil}>
-        Ambil foto
-      </Tombol>
+      <div className="flex flex-col gap-4 lg:col-start-1 lg:row-start-2">
+        <Tombol onClick={ambilFoto} disabled={!siap || mengambil}>
+          Ambil foto
+        </Tombol>
+        {children}
+      </div>
     </div>
   );
 }

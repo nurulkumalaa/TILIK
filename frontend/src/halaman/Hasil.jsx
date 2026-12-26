@@ -50,7 +50,7 @@ export default function Hasil({ hasil, onUjiLagi }) {
   return (
     <section
       id="hasil"
-      className="bagian flex flex-col gap-4 pt-6 pb-12 md:pt-8 lg:grid lg:grid-cols-[349px_minmax(0,560px)] lg:gap-[72px] lg:py-14"
+      className="bagian flex flex-col gap-4 pt-6 pb-12 md:pt-8 lg:grid lg:grid-cols-[349px_minmax(0,1fr)] lg:gap-[72px] lg:py-14"
       aria-labelledby="judul-hasil"
     >
       <Muncul

@@ -114,7 +114,6 @@ export default function Scan({ onHasil }) {
     <main className="halaman scan">
       <h1 tabIndex={-1}>{foto ? 'Paskan kotak' : 'Foto strip'}</h1>
       <p className="scan__arahan">{foto ? ARAHAN_PASKAN : ARAHAN_AWAL}</p>
-      <Pesan>{pesan}</Pesan>
       <input
         ref={masukanRef}
         type="file"
@@ -125,6 +124,7 @@ export default function Scan({ onHasil }) {
       {foto && posisi ? (
         <>
           <KotakGeser foto={foto} posisi={posisi} onUbahKotak={ubahKotak} />
+          <Pesan>{pesan}</Pesan>
           <Tombol className="tombol--penuh" onClick={bacaWarna}>
             Baca warna
           </Tombol>
@@ -134,6 +134,7 @@ export default function Scan({ onHasil }) {
         </>
       ) : (
         <>
+          <Pesan>{pesan}</Pesan>
           {kameraAktif ? (
             <Kamera
               onAmbil={fotoDariKamera}

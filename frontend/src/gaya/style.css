@@ -54,6 +54,10 @@ button:disabled {
   cursor: not-allowed;
 }
 
+summary {
+  cursor: pointer;
+}
+
 a {
   color: var(--hijau-tua);
 }
@@ -372,4 +376,125 @@ a {
 .blok-hasil__kalimat {
   font-size: var(--ukuran-isi);
   line-height: var(--tinggi-isi);
+}
+
+.skala {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spasi-8);
+}
+
+.skala__jalur {
+  padding: 14px var(--spasi-8) 0;
+}
+
+.skala__batang {
+  position: relative;
+  height: 24px;
+  border: 1px solid var(--tinta);
+  border-radius: 0;
+}
+
+.skala__penanda {
+  position: absolute;
+  top: -12px;
+  bottom: 0;
+  width: 12px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.skala__penanda::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--tinta);
+}
+
+.skala__penanda::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--tinta);
+}
+
+.skala__ujung {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spasi-8);
+  font-size: var(--ukuran-kecil);
+  line-height: var(--tinggi-kecil);
+}
+
+.lipatan {
+  border-top: 2px solid var(--garis-pemisah);
+}
+
+.lipatan__ringkas {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--spasi-8) 0;
+  font-weight: 700;
+}
+
+.lipatan__ringkas:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lipatan__ringkas:active {
+  background: var(--emas-pucat);
+}
+
+.lipatan__isi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spasi-16);
+  padding: var(--spasi-12) 0 var(--spasi-8);
+  overflow-wrap: anywhere;
+}
+
+.detail-tim__zona {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spasi-8);
+}
+
+.detail-tim__daftar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spasi-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-tim__daftar li {
+  display: flex;
+  align-items: center;
+  gap: var(--spasi-8);
+  flex-wrap: wrap;
+}
+
+.detail-tim__contoh {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--tinta);
+  border-radius: 0;
+}
+
+.detail-tim__sumber {
+  font-size: var(--ukuran-kecil);
+  line-height: var(--tinggi-kecil);
 }

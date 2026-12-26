@@ -11,3 +11,4 @@ backend/supabase/.temp/
 backend/supabase/.branches/
 .DS_Store
 CLAUDE.md
+frontend/tests/contoh/

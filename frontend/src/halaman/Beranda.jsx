@@ -19,14 +19,15 @@ export default function Beranda() {
       <section className="beranda__pembuka" aria-labelledby="judul-beranda">
         <div className="beranda__teks">
           <h1 id="judul-beranda" className="beranda__judul" tabIndex={-1}>
-            Cek dulu, baru santap
+            <span className="beranda__judul-baris">Cek dulu,</span>
+            <span className="beranda__judul-baris"> baru santap</span>
           </h1>
           <p className="beranda__kalimat">
             Tempel strip ke makanan, lalu foto. TILIK membaca perubahan warnanya untuk
             skrining awal boraks dan formalin.
           </p>
           <div className="beranda__aksi">
-            <a className="tombol tombol--utama" href="#/scan">
+            <a className="tombol tombol--utama" href="#/panduan">
               Mulai uji
             </a>
             <a className="tombol tombol--kedua beranda__tombol-kedua" href="#/scan">

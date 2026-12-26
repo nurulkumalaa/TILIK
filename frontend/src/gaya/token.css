@@ -51,7 +51,7 @@
   --tinggi-kecil: 22px;
   --tebal-kecil: 400;
 
-  --ukuran-timer: 64px;
+  --ukuran-timer: 72px;
   --tinggi-timer: 64px;
   --tebal-timer: 800;
 
@@ -75,5 +75,7 @@
   :root {
     --ukuran-pembuka: 96px;
     --tinggi-pembuka: 92px;
+    --ukuran-timer: 128px;
+    --tinggi-timer: 104px;
   }
 }

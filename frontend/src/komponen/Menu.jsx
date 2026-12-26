@@ -1,5 +1,5 @@
 export default function Menu({ rute }) {
-  const ujiAktif = rute === '/scan' || rute === '/hasil';
+  const ujiAktif = rute === '/panduan' || rute === '/scan' || rute === '/hasil';
 
   return (
     <nav className="menu" aria-label="Menu utama">
@@ -12,7 +12,7 @@ export default function Menu({ rute }) {
       </a>
       <a
         className="menu__tautan"
-        href="#/scan"
+        href="#/panduan"
         aria-current={ujiAktif ? 'page' : undefined}
       >
         Uji

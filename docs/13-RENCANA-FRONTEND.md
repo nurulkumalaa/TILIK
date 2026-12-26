@@ -9,6 +9,8 @@ Dokumen hasil Tahap 1 (`docs/2b-PROMPT-BANGUN-APLIKASI.md`), disetujui 26 Desemb
 3. **Sumber isi Edukasi:** Tahap 4 memakai file lokal `frontend/src/data/edukasi.js`. Di Tahap 6 aplikasi mengambil artikel dari Supabase dan memakai file lokal sebagai cadangan. Sumber tidak boleh dikarang; bagian yang belum ada sumbernya ditulis **"sumber menunggu tim"**.
 4. **Token garis pemisah:** tambahkan `--garis-pemisah: #E5DCC8` di `frontend/src/gaya/token.css`. Token ini hanya untuk garis pemisah antarbagian, bukan tepi input (tepi input tetap memakai `--garis: #8C7A5E`).
 5. **Nilai `jarak` Formalin:** selalu `null`. Kategori `"tidakDikenali"` pada metode `magenta` ditentukan dari aturan nuansa merah muda (`R >= B - 5` dan `B >= G - 5`), dan `null` tidak boleh dibandingkan dengan `jarakMaks`.
+> **Berubah 27 Desember 2026:** kartu acuan, kotak Putih, dan kotak Abu dihapus. Patokan cahaya sekarang kertas putih strip yang dicari otomatis di garis antara kotak Boraks dan Formalin (`cariKertasPutih` di `frontend/src/lib/warna.js`). Nomor 6 dan penyebutan empat kotak di bawah hanya catatan lama.
+
 6. **Kartu acuan cetak (`kartu-acuan.svg`):** ditambahkan di Tahap 3 dengan ukuran cetak **150 × 100 mm** (rasio 3:2). Titik tengah keempat kotak dihitung dari lebar dan tinggi kartu:
    - Putih: `(0.20, 0.25)`
    - Abu (`#808080`): `(0.80, 0.25)`

@@ -46,4 +46,4 @@ Aturan:
 | Kode email tidak datang | SMTP bawaan sangat dibatasi | Supabase → Authentication → Logs, lalu pasang SMTP sendiri |
 | Semua permintaan gagal mendadak | Proyek gratis dijeda karena lama tidak dipakai | Buka dashboard Supabase, tekan Resume |
 | Selalu "Warna tidak dikenali" | Kertas berbeda dari strip di jurnal | Bandingkan RGB koreksi dengan `titik` di kalibrasi. Kertas kunyit pekat memang akan ditolak |
-| Foto selalu ditolak karena cahaya | Kotak Abu tidak pas atau hasil cetak abu-abunya berwarna | Geser kotak Abu, lihat RGB-nya. Ketiga angka harus hampir sama |
+| Foto selalu ditolak karena kertas putih | Kertas di antara kedua zona ikut berwarna, atau kotak belum pas | Lihat RGB kertas putih di Detail untuk tim. Harus paling terang di antara kedua zona |

@@ -90,15 +90,11 @@ export default function Hasil({ hasil, onUjiLagi }) {
           <DetailZona nama="Boraks" zona={hasil.zona.boraks} />
           <DetailZona nama="Formalin" zona={hasil.zona.formalin} />
           <div className="flex flex-col gap-2">
-            <h3 className="text-lg font-bold">Kotak acuan</h3>
+            <h3 className="text-lg font-bold">Patokan cahaya</h3>
             <ul className="flex flex-col gap-2 [&_li]:flex [&_li]:items-center [&_li]:gap-2">
               <li>
                 <ContohWarna rgb={hasil.warna?.putih} />
-                <span>Putih: {teksRgb(hasil.warna?.putih)}</span>
-              </li>
-              <li>
-                <ContohWarna rgb={hasil.warna?.abu} />
-                <span>Abu: {teksRgb(hasil.warna?.abu)}</span>
+                <span>Kertas putih strip: {teksRgb(hasil.warna?.putih)}</span>
               </li>
             </ul>
           </div>

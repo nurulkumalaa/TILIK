@@ -52,16 +52,16 @@ function buatKotak({
   pengali = [1, 1, 1],
   boraks = titikBoraks(0).rgb,
   formalin = titikFormalin(0).rgb,
+  kertas = [245, 245, 245],
 } = {}) {
   const isi = (rgb) => {
     const warna = terangi(rgb, pengali);
     return Array.from({ length: 9 }, () => [...warna]);
   };
   return {
-    putih: isi([245, 245, 245]),
-    abu: isi([128, 128, 128]),
     boraks: isi(boraks),
     formalin: isi(formalin),
+    petak: [boraks, boraks, kertas, kertas, kertas, formalin, formalin].map(isi),
   };
 }
 
@@ -95,14 +95,14 @@ test('warna median memilih nilai tengah tiap kanal', () => {
 });
 
 test('piksel NaN dan undefined di tiap kotak melempar Error', () => {
-  const namaKotak = ['putih', 'abu', 'boraks', 'formalin'];
-  for (const nama of namaKotak) {
+  for (const nama of ['boraks', 'formalin', 'petak']) {
     for (const rusak of [NaN, undefined]) {
       for (const kanal of [0, 1, 2]) {
         const kotak = buatKotak();
         const piksel = [100, 100, 100];
         piksel[kanal] = rusak;
-        kotak[nama] = Array.from({ length: 9 }, () => [...piksel]);
+        const isi = Array.from({ length: 9 }, () => [...piksel]);
+        kotak[nama] = nama === 'petak' ? [isi] : isi;
         assert.throws(
           () => analisisWarna(kotak, kalibrasi),
           Error,
@@ -113,7 +113,7 @@ test('piksel NaN dan undefined di tiap kotak melempar Error', () => {
   }
 });
 
-test('koreksi cahaya memetakan kotak Putih ke 245 dan menetralkan Abu', () => {
+test('koreksi cahaya memetakan kertas putih ke 245 dan menetralkan warna abu', () => {
   assert.deepEqual(koreksiCahaya([180, 195, 216], [180, 195, 216]), [245, 245, 245]);
 
   const pengali = [0.5, 0.6, 0.75];
@@ -169,9 +169,7 @@ test('foto gelap ditolak', () => {
 });
 
 test('foto silau ditolak', () => {
-  const kotak = buatKotak();
-  kotak.putih = Array.from({ length: 9 }, () => [255, 255, 255]);
-  const hasil = analisisWarna(kotak, kalibrasi);
+  const hasil = analisisWarna(buatKotak({ kertas: [255, 255, 255] }), kalibrasi);
   assert.equal(hasil.lolos, false);
   assert.equal(hasil.sebab, SEBAB_FOTO.SILAU);
 });
@@ -191,19 +189,36 @@ test('zona berwarna biru menjadi tidakDikenali', () => {
   assert.equal(hasil.zona.formalin.jarak, null);
 });
 
-test('kotak Abu yang tidak netral atau di luar L* 38-70 ditolak', () => {
-  const daftarAbu = [
-    [60, 60, 60],
-    [220, 220, 220],
-    [200, 80, 80],
-  ];
-  for (const abu of daftarAbu) {
-    const kotak = buatKotak();
-    kotak.abu = Array.from({ length: 9 }, () => [...abu]);
-    const hasil = analisisWarna(kotak, kalibrasi);
-    assert.equal(hasil.lolos, false, `Abu ${abu} lolos`);
-    assert.equal(hasil.sebab, SEBAB_FOTO.ABU_TIDAK_SESUAI);
+test('kertas putih ditemukan di antara zona pada berbagai cahaya', () => {
+  for (const pengali of [[1, 1, 1], [0.85, 0.6, 0.3], [0.5, 0.6, 0.75], [0.45, 0.45, 0.45]]) {
+    const hasil = analisisWarna(buatKotak({ pengali }), kalibrasi);
+    assert.equal(hasil.lolos, true, `${pengali} ditolak: ${hasil.sebab}`);
+    assert.deepEqual(hasil.warna.putih, terangi([245, 245, 245], pengali));
   }
+});
+
+test('strip tanpa kertas putih di antara kedua zona ditolak', () => {
+  const kotak = buatKotak();
+  kotak.petak = kotak.petak.filter((_, i) => i < 2 || i > 4);
+  const hasil = analisisWarna(kotak, kalibrasi);
+  assert.equal(hasil.lolos, false);
+  assert.equal(hasil.sebab, SEBAB_FOTO.PUTIH_TIDAK_ADA);
+});
+
+test('kotak zona yang meleset ke kertas putih ditolak', () => {
+  for (const nama of ['boraks', 'formalin']) {
+    const hasil = analisisWarna(buatKotak({ [nama]: [243, 243, 242] }), kalibrasi);
+    assert.equal(hasil.lolos, false, nama);
+    assert.equal(hasil.sebab, SEBAB_FOTO.PUTIH_TIDAK_ADA);
+  }
+});
+
+test('bayangan yang memotong kertas putih ditolak', () => {
+  const kotak = buatKotak();
+  kotak.petak[4] = Array.from({ length: 9 }, () => [150, 150, 150]);
+  const hasil = analisisWarna(kotak, kalibrasi);
+  assert.equal(hasil.lolos, false);
+  assert.equal(hasil.sebab, SEBAB_FOTO.TIDAK_RATA);
 });
 
 test('zona berbayang atau kotak tidak pas ditolak', () => {

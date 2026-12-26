@@ -24,7 +24,7 @@ Sajikan sebagai tabel: item, file dan baris, bukti, risk level, confidence. Tand
 - Semua file di `backend/prisma/migrations/`. Migrasi yang sudah dijalankan tidak boleh diubah atau dihapus.
 - `backend/supabase/keamanan.sql` dan `backend/supabase/uji-keamanan.sql`.
 - Komentar yang menjelaskan langkah hitungan warna.
-- File yang dipanggil lewat alamat, bukan import: ikon PWA, kartu acuan, foto contoh.
+- File yang dipanggil lewat alamat, bukan import: ikon PWA, foto contoh.
 
 **FASE 2: EKSEKUSI (hanya setelah saya approve)**
 - Hapus yang sudah saya approve

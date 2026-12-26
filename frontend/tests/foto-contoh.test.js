@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { titikPetak } from '../src/lib/gambar.js';
 import { analisisWarna, SEBAB_FOTO } from '../src/lib/warna.js';
 import {
   DAFTAR_FOTO,
   buatPikselFoto,
-  koordinatTengahKotak,
+  koordinatTengahZona,
 } from './buat-foto-contoh.js';
 
 const KALIBRASI = JSON.parse(
@@ -16,12 +17,16 @@ function ambilKotak(namaFoto) {
   const foto = DAFTAR_FOTO.find((item) => item.nama === namaFoto);
   assert.ok(foto, `Foto contoh ${namaFoto} tidak ada.`);
   const { lebar, piksel } = buatPikselFoto(foto);
-  const kotak = {};
-  for (const [nama, titik] of Object.entries(koordinatTengahKotak())) {
-    const i = (titik.y * lebar + titik.x) * 3;
-    kotak[nama] = [[piksel[i], piksel[i + 1], piksel[i + 2]]];
-  }
-  return kotak;
+  const piksel1 = ({ x, y }) => {
+    const i = (Math.round(y) * lebar + Math.round(x)) * 3;
+    return [[piksel[i], piksel[i + 1], piksel[i + 2]]];
+  };
+  const tengah = koordinatTengahZona();
+  return {
+    boraks: piksel1(tengah.boraks),
+    formalin: piksel1(tengah.formalin),
+    petak: titikPetak(tengah).map(piksel1),
+  };
 }
 
 test('foto kadar 0 lolos dan kedua zona tidak terindikasi', () => {

@@ -2,7 +2,7 @@ import { deflateSync } from 'node:zlib';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { POSISI_KOTAK } from '../src/config.js';
+import { POSISI_KOTAK, RASIO_STRIP } from '../src/config.js';
 
 const KALIBRASI = JSON.parse(
   readFileSync(new URL('../src/data/kalibrasi.json', import.meta.url), 'utf8'),
@@ -10,11 +10,11 @@ const KALIBRASI = JSON.parse(
 
 export const UKURAN_FOTO = { lebar: 1200, tinggi: 900 };
 
-const LEBAR_KARTU = Math.round(UKURAN_FOTO.lebar * 0.88);
-const TINGGI_KARTU = Math.round((LEBAR_KARTU * 2) / 3);
-const KIRI_KARTU = Math.round((UKURAN_FOTO.lebar - LEBAR_KARTU) / 2);
-const ATAS_KARTU = Math.round((UKURAN_FOTO.tinggi - TINGGI_KARTU) / 2);
-const SISI_KOTAK = (26 / 150) * LEBAR_KARTU;
+const LEBAR_STRIP = Math.round(UKURAN_FOTO.lebar * 0.88);
+const TINGGI_STRIP = Math.round(LEBAR_STRIP / RASIO_STRIP);
+const KIRI_STRIP = Math.round((UKURAN_FOTO.lebar - LEBAR_STRIP) / 2);
+const ATAS_STRIP = Math.round((UKURAN_FOTO.tinggi - TINGGI_STRIP) / 2);
+const SISI_ZONA = 0.26 * LEBAR_STRIP;
 const BIBIT_BINTIK = 0x9e3779b9;
 const BATAS_BINTIK = 3;
 
@@ -64,12 +64,12 @@ function rgbDariTitik(titik, kadar, namaZona) {
   return data.rgb;
 }
 
-export function koordinatTengahKotak() {
+export function koordinatTengahZona() {
   const hasil = {};
   for (const [nama, posisi] of Object.entries(POSISI_KOTAK)) {
     hasil[nama] = {
-      x: Math.round(KIRI_KARTU + posisi.x * LEBAR_KARTU),
-      y: Math.round(ATAS_KARTU + posisi.y * TINGGI_KARTU),
+      x: Math.round(KIRI_STRIP + posisi.x * LEBAR_STRIP),
+      y: Math.round(ATAS_STRIP + posisi.y * TINGGI_STRIP),
     };
   }
   return hasil;
@@ -103,24 +103,22 @@ export function buatPikselFoto({ kadarBoraks, kadarFormalin, pengali }) {
     }
   }
 
-  isiKotak(KIRI_KARTU, ATAS_KARTU, LEBAR_KARTU, TINGGI_KARTU, [245, 245, 245]);
+  isiKotak(KIRI_STRIP, ATAS_STRIP, LEBAR_STRIP, TINGGI_STRIP, [245, 245, 245]);
 
-  const tengah = koordinatTengahKotak();
+  const tengah = koordinatTengahZona();
   const rgbBoraks = rgbDariTitik(KALIBRASI.zona.boraks.titik, kadarBoraks, 'boraks');
   const rgbFormalin = rgbDariTitik(KALIBRASI.zona.formalin.titik, kadarFormalin, 'formalin');
   const isi = {
-    putih: [245, 245, 245],
-    abu: [128, 128, 128],
     boraks: rgbBoraks,
     formalin: rgbFormalin,
   };
 
   for (const [nama, titik] of Object.entries(tengah)) {
     isiKotak(
-      titik.x - SISI_KOTAK / 2,
-      titik.y - SISI_KOTAK / 2,
-      SISI_KOTAK,
-      SISI_KOTAK,
+      titik.x - SISI_ZONA / 2,
+      titik.y - SISI_ZONA / 2,
+      SISI_ZONA,
+      SISI_ZONA,
       isi[nama],
     );
   }

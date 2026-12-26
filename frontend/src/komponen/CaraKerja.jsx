@@ -15,9 +15,9 @@ const LANGKAH = [
     lamaMs: 3800,
   },
   {
-    judul: 'Foto di kartu acuan',
-    isi: 'Kotak putih dan abu di kartu dipakai untuk mengoreksi cahaya.',
-    gambar: 'HP memotret strip yang diletakkan di kartu acuan.',
+    judul: 'Foto stripnya',
+    isi: 'Kertas putih di strip dipakai untuk mengoreksi cahaya.',
+    gambar: 'HP memotret strip dari dekat.',
     lamaMs: 4200,
   },
   {
@@ -143,42 +143,6 @@ export default function CaraKerja() {
                 />
               </g>
 
-              <g className="ck-kartu">
-                <rect
-                  x="-102"
-                  y="-76"
-                  width="204"
-                  height="152"
-                  rx="10"
-                  fill="var(--tinta)"
-                />
-                <rect
-                  x="-91"
-                  y="-65"
-                  width="182"
-                  height="130"
-                  rx="3"
-                  fill="var(--putih)"
-                />
-                <rect
-                  x="-75"
-                  y="-52"
-                  width="28"
-                  height="28"
-                  rx="3"
-                  fill="var(--putih)"
-                  stroke="var(--garis)"
-                />
-                <rect
-                  x="47"
-                  y="-52"
-                  width="28"
-                  height="28"
-                  rx="3"
-                  fill="var(--strip-abu)"
-                />
-              </g>
-
               <g className="ck-strip">
                 <rect
                   className="ck-bayang"
@@ -226,10 +190,8 @@ export default function CaraKerja() {
               </g>
 
               <g className="ck-kotak" fill="none" stroke="var(--tinta)" strokeWidth="2.5">
-                <rect x="-71" y="-48" width="20" height="20" rx="3" />
-                <rect x="51" y="-48" width="20" height="20" rx="3" />
-                <rect x="-55" y="21" width="20" height="20" rx="3" />
-                <rect x="35" y="21" width="20" height="20" rx="3" />
+                <rect x="-62" y="-12" width="24" height="24" rx="3" />
+                <rect x="38" y="-12" width="24" height="24" rx="3" />
               </g>
 
               <g className="ck-hp">

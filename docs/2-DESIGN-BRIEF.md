@@ -92,7 +92,7 @@ Tidak ada teks di bawah 15 px. Semua judul memakai huruf kapital di awal kalimat
 | Beranda | `#/` | Menjelaskan TILIK dan memulai uji |
 | Panduan | `#/panduan` | Memandu langkah uji dan menghitung waktu |
 | Foto | `#/scan` | Mengambil atau memilih foto |
-| Paskan kotak | `#/scan` (setelah ada foto) | Menandai Putih, Abu, Boraks, Formalin |
+| Paskan kotak | `#/scan` (setelah ada foto) | Menandai Boraks dan Formalin |
 | Hasil | `#/hasil` | Kategori per zona dan tindakan berikutnya |
 | Riwayat | `#/riwayat` | Melihat hasil lama milik akun |
 | Masuk | `#/masuk` | Login dengan Google atau kode email |
@@ -172,7 +172,7 @@ Beranda                    Hasil
 | Skala | boraks, formalin | dengan penanda, tanpa penanda (tidak dikenali) |
 | Timer | | siap, berjalan, selesai |
 | Kamera | | meminta izin, aktif, ditolak |
-| KotakGeser | Putih, Abu, Boraks, Formalin | normal, digeser, fokus keyboard |
+| KotakGeser | Boraks, Formalin | normal, digeser, fokus keyboard |
 | BarisRiwayat | | normal, ditekan, fokus |
 | Input | teks, email | kosong, terisi, fokus, salah |
 | InputKode | 6 angka dalam satu kotak, `inputmode="numeric"`, `autocomplete="one-time-code"` | kosong, terisi, memeriksa, salah |
@@ -232,7 +232,7 @@ Dirancang dari lebar 360 px. Tidak boleh ada geser ke samping, kecuali tabel di 
 
 Kombinasi terlarang: teks oranye atau emas di atas putih, teks putih di atas #2D9B2B, merah di atas emas (3,9).
 
-**Focus order:** logo, menu, lalu isi dari atas ke bawah. Di Paskan kotak: Putih, Abu, Boraks, Formalin, Baca warna, Foto ulang. Setelah pindah halaman, fokus ke `h1`.
+**Focus order:** logo, menu, lalu isi dari atas ke bawah. Di Paskan kotak: Boraks, Formalin, Baca warna, Foto ulang. Setelah pindah halaman, fokus ke `h1`.
 
 **Keyboard:** semua tombol bisa dicapai dengan Tab. Kotak geser bergerak 1% per tekanan panah. Cincin fokus 3 px hijau-tua.
 

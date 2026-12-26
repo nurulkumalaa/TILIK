@@ -29,8 +29,8 @@ export const PESAN_FOTO_DITOLAK = {
   silau: 'Foto terlalu silau. Jauhkan dari cahaya langsung, lalu foto ulang.',
   lampuBerwarna:
     'Cahaya lampu terlalu berwarna. Foto di dekat jendela atau di bawah lampu putih.',
-  abuTidakSesuai:
-    'Kotak Abu tidak terbaca dengan benar. Pastikan kotak Putih dan Abu sudah pas, dan kartu tidak kena bayangan.',
+  putihTidakAda:
+    'Kertas putih strip tidak terbaca. Pastikan kotak Boraks dan Formalin tepat di tengah warnanya.',
   tidakRata:
     'Warna di dalam kotak tidak rata. Geser kotak ke tengah warna, atau foto ulang tanpa bayangan.',
 };

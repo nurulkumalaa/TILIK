@@ -9,7 +9,6 @@
 }
 
 .ck-piring,
-.ck-kartu,
 .ck-strip,
 .ck-kotak,
 .ck-hp,
@@ -19,7 +18,9 @@
 .ck-warna,
 .ck-hasil,
 .ck-penanda {
-  transition: transform 800ms var(--ck-halus), opacity 400ms ease;
+  transition:
+    transform 800ms var(--ck-halus),
+    opacity 400ms ease;
 }
 
 /* Piring dan strip */
@@ -78,7 +79,9 @@
 
 [data-langkah='1'] .ck-waktu {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 3200ms 300ms linear, opacity 300ms ease;
+  transition:
+    stroke-dashoffset 3200ms 300ms linear,
+    opacity 300ms ease;
 }
 
 [data-langkah='1'] .ck-warna {
@@ -95,27 +98,16 @@
   transition: none;
 }
 
-/* Kartu acuan masuk, strip pindah ke atasnya */
-.ck-kartu {
-  opacity: 0;
-  transform: translate(420px, 180px) rotate(8deg);
-}
-
+/* Piring pergi, strip mendekat ke tengah */
 [data-langkah='2'] .ck-piring,
 [data-langkah='3'] .ck-piring {
   opacity: 0;
   transform: translate(-90px, 214px) rotate(-30deg);
 }
 
-[data-langkah='2'] .ck-kartu,
-[data-langkah='3'] .ck-kartu {
-  opacity: 1;
-  transform: translate(180px, 180px);
-}
-
 [data-langkah='2'] .ck-strip,
 [data-langkah='3'] .ck-strip {
-  transform: translate(180px, 211px);
+  transform: translate(180px, 189px) scale(1.12);
 }
 
 /* HP datang, kotak dipaskan, lalu memotret */
@@ -134,12 +126,12 @@
 
 .ck-kotak {
   opacity: 0;
-  transform: translate(180px, 180px) scale(1.16);
+  transform: translate(180px, 189px) scale(1.16);
 }
 
 [data-langkah='2'] .ck-kotak {
   opacity: 1;
-  transform: translate(180px, 180px);
+  transform: translate(180px, 189px);
   transition-delay: 1700ms;
 }
 

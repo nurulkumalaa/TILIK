@@ -108,8 +108,8 @@ Kata "harus" berarti wajib sebelum rilis.
 | ID | Requirement |
 |---|---|
 | F2.1 | Harus bisa memotret langsung dan memilih foto dari galeri. |
-| F2.2 | Pengguna harus bisa menggeser empat kotak: Putih, Abu, Boraks, Formalin. |
-| F2.3 | Harus mengoreksi warna cahaya memakai kotak Putih sebelum membaca zona. |
+| F2.2 | Pengguna harus bisa menggeser dua kotak: Boraks dan Formalin. |
+| F2.3 | Harus mengoreksi cahaya memakai kertas putih strip, yang dicari otomatis di antara kedua zona. Kalau tidak ditemukan, foto ditolak. |
 | F2.4 | Harus menolak foto yang terlalu gelap, silau, berlampu sangat berwarna, atau cahayanya tidak merata, disertai cara memperbaiki. |
 | F2.5 | Foto tidak boleh dikirim ke mana pun dan tidak boleh disimpan. |
 
@@ -182,7 +182,7 @@ Relasi: satu Profil punya banyak HasilUji. Satu HasilUji punya dua PembacaanZona
 | Izin kamera ditolak | Jelaskan cara mengizinkan, tombol Pilih foto tetap ada |
 | Dibuka tanpa HTTPS | Arahkan ke Pilih foto |
 | File bukan gambar | "Foto tidak bisa dibuka. Pakai foto JPG atau PNG." |
-| Kotak tidak pas | Tolak lewat pemeriksaan kotak Abu dan warna belang |
+| Kotak tidak pas, atau strip tanpa kertas putih | Tolak, minta kotak dipaskan ke tengah warna |
 | Warna di luar rentang strip | Kategori "Warna tidak dikenali", tanpa tebakan |
 | Kedua zona berubah | Tampilkan apa adanya. Bisa karena kedua bahan ada, atau gangguan silang (lihat Q2) |
 | Makanan basa (soda kue, air abu) | Kurkumin bisa memerah tanpa boraks. Perlu peringatan setelah uji lab (lihat Q2) |
@@ -224,7 +224,7 @@ Tidak ada analitik di aplikasi, jadi metrik diukur lewat uji langsung. Riwayat p
 | Q4 | Target akurasi mana yang disetujui? | Tim, dosen | Definisi selesai |
 | Q5 | Makanan apa saja yang didukung? Konsep menyebut tahu, mi basah, bakso, ikan, kerupuk (hal. 9). | Lab | Panduan dan edukasi |
 | Q6 | Apakah strip mengandung asam? Reaksi kurkumin dan borat di jurnal butuh suasana asam. | Lab | Formulasi, keamanan kontak pangan |
-| Q7 | Kemasan final: gantungan akrilik (Proposal 1.3) atau kotak geser 5 × 3 cm (Proposal 3.2.3)? Di mana kartu acuan dicetak? | Tim | Ukuran kartu, posisi kotak |
+| Q7 | Kemasan final: gantungan akrilik (Proposal 1.3) atau kotak geser 5 × 3 cm (Proposal 3.2.3)? Berapa ukuran strip, dan apakah kertas di antara kedua zona tetap putih? | Tim, Lab | Posisi kotak, koreksi cahaya |
 | Q8 | Apakah masalah kedua persona cocok dengan hasil wawancara pengguna? | Tim | Prioritas fitur |
 | Q9 | Domain web apa yang dicetak di QR, dan siapa yang memperpanjangnya? | Tim | QR mati atau disalahgunakan |
 | Q10 | Apakah perlu izin untuk klaim deteksi pada produk ini? | Tim, dosen | Kata-kata pemasaran |

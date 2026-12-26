@@ -5,11 +5,12 @@ import {
   batasiKotak,
   hitungPotonganKamera,
   posisiAwalKotak,
+  titikPetak,
 } from '../src/lib/gambar.js';
 
 function dekat(nilai, harapan, pesan = '') {
   assert.ok(
-    Math.abs(nilai - harapan) < 1e-9,
+    Math.abs(nilai - harapan) < 1e-6,
     `${pesan} dapat ${nilai}, seharusnya ${harapan}`,
   );
 }
@@ -23,46 +24,40 @@ function periksaKotak(hasil, harapan) {
 
 test('posisi awal kotak di foto 1200 x 900', () => {
   const hasil = posisiAwalKotak(1200, 900);
-  dekat(hasil.kartu.kiri, 72, 'kartu.kiri');
-  dekat(hasil.kartu.atas, 98, 'kartu.atas');
-  dekat(hasil.kartu.lebar, 1056, 'kartu.lebar');
-  dekat(hasil.kartu.tinggi, 704, 'kartu.tinggi');
+  dekat(hasil.strip.kiri, 72, 'strip.kiri');
+  dekat(hasil.strip.atas, 261.428571429, 'strip.atas');
+  dekat(hasil.strip.lebar, 1056, 'strip.lebar');
+  dekat(hasil.strip.tinggi, 377.142857143, 'strip.tinggi');
   dekat(hasil.sisiKotak, 105.6, 'sisiKotak');
   periksaKotak(hasil, {
-    putih: { x: 283.2, y: 274 },
-    abu: { x: 916.8, y: 274 },
-    boraks: { x: 367.68, y: 590.8 },
-    formalin: { x: 832.32, y: 590.8 },
+    boraks: { x: 325.44, y: 450 },
+    formalin: { x: 874.56, y: 450 },
   });
 });
 
 test('posisi awal kotak di foto tegak 900 x 1200', () => {
   const hasil = posisiAwalKotak(900, 1200);
-  dekat(hasil.kartu.kiri, 54, 'kartu.kiri');
-  dekat(hasil.kartu.atas, 336, 'kartu.atas');
-  dekat(hasil.kartu.lebar, 792, 'kartu.lebar');
-  dekat(hasil.kartu.tinggi, 528, 'kartu.tinggi');
+  dekat(hasil.strip.kiri, 54, 'strip.kiri');
+  dekat(hasil.strip.atas, 458.571428571, 'strip.atas');
+  dekat(hasil.strip.lebar, 792, 'strip.lebar');
+  dekat(hasil.strip.tinggi, 282.857142857, 'strip.tinggi');
   dekat(hasil.sisiKotak, 79.2, 'sisiKotak');
   periksaKotak(hasil, {
-    putih: { x: 212.4, y: 468 },
-    abu: { x: 687.6, y: 468 },
-    boraks: { x: 275.76, y: 705.6 },
-    formalin: { x: 624.24, y: 705.6 },
+    boraks: { x: 244.08, y: 600 },
+    formalin: { x: 655.92, y: 600 },
   });
 });
 
 test('posisi awal kotak di foto 16:9', () => {
   const hasil = posisiAwalKotak(1600, 900);
-  dekat(hasil.kartu.kiri, 206, 'kartu.kiri');
-  dekat(hasil.kartu.atas, 54, 'kartu.atas');
-  dekat(hasil.kartu.lebar, 1188, 'kartu.lebar');
-  dekat(hasil.kartu.tinggi, 792, 'kartu.tinggi');
-  dekat(hasil.sisiKotak, 118.8, 'sisiKotak');
+  dekat(hasil.strip.kiri, 96, 'strip.kiri');
+  dekat(hasil.strip.atas, 198.571428571, 'strip.atas');
+  dekat(hasil.strip.lebar, 1408, 'strip.lebar');
+  dekat(hasil.strip.tinggi, 502.857142857, 'strip.tinggi');
+  dekat(hasil.sisiKotak, 140.8, 'sisiKotak');
   periksaKotak(hasil, {
-    putih: { x: 443.6, y: 252 },
-    abu: { x: 1156.4, y: 252 },
-    boraks: { x: 538.64, y: 608.4 },
-    formalin: { x: 1061.36, y: 608.4 },
+    boraks: { x: 433.92, y: 450 },
+    formalin: { x: 1166.08, y: 450 },
   });
 });
 
@@ -125,4 +120,12 @@ test('batasiKotak menjaga kotak tetap di dalam foto', () => {
   const diTengah = batasiKotak({ x: 300, y: 400 }, sisiKotak, 1200, 900);
   dekat(diTengah.x, 300);
   dekat(diTengah.y, 400);
+});
+
+test('petak pencari kertas putih berjajar dari zona Boraks ke zona Formalin', () => {
+  const titik = titikPetak({ boraks: { x: 100, y: 200 }, formalin: { x: 400, y: 260 } });
+  assert.deepEqual(titik[0], { x: 100, y: 200 });
+  assert.deepEqual(titik.at(-1), { x: 400, y: 260 });
+  dekat(titik[(titik.length - 1) / 2].x, 250);
+  dekat(titik[(titik.length - 1) / 2].y, 230);
 });

@@ -43,7 +43,7 @@ export default function PilihCaraFoto({ onBukaKamera, onBukaPemilih, onFile }) {
         <div>
           <h3 className={JUDUL_PANEL}>Foto pakai kamera</h3>
           <p className="mt-2.5 hidden lg:block">
-            Bingkai di layar membantu mengepaskan kartu.
+            Bingkai di layar membantu mengepaskan strip.
           </p>
         </div>
         <GambarKamera className="mx-auto w-full max-w-[270px] lg:col-start-2 lg:row-[1/span_2] lg:max-w-[360px] lg:self-center" />

@@ -24,12 +24,11 @@
   --merah-pucat: #FDECEC;
   --putih: #FFFFFF;
 
-  /* Warna ilustrasi strip dan kartu acuan */
+  /* Warna ilustrasi strip */
   --strip-boraks: #FFDC9F;
   --strip-boraks-berubah: #FFA3A3;
   --strip-formalin: #EBB9D0;
   --strip-formalin-berubah: #C83576;
-  --strip-abu: #808080;
 
   /* Bercak latar yang bergerak saat digulir */
   --bercak-kuning: var(--emas-pucat);

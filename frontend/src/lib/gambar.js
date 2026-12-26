@@ -1,11 +1,13 @@
-import { BATAS_UKURAN_FOTO_BYTE, POSISI_KOTAK } from '../config.js';
+import { BATAS_UKURAN_FOTO_BYTE, POSISI_KOTAK, RASIO_STRIP } from '../config.js';
 
 export const SISI_MAKS_FOTO = 1600;
-export const NAMA_KOTAK = ['putih', 'abu', 'boraks', 'formalin'];
+export const NAMA_KOTAK = ['boraks', 'formalin'];
 
-const RASIO_KARTU = 1.5;
-const PORSI_KARTU = 0.88;
+const RASIO_FOTO_KAMERA = 1.5;
+const PORSI_STRIP = 0.88;
 const PORSI_SISI_KOTAK = 0.1;
+const JUMLAH_PETAK = 31;
+const PORSI_SISI_PETAK = 0.4;
 const JENIS_FOTO = new Set(['image/jpeg', 'image/jpg', 'image/png']);
 const EKSTENSI_FOTO = /\.(jpe?g|png)$/i;
 
@@ -16,21 +18,21 @@ export const PESAN_FOTO = {
 };
 
 /**
- * Kartu acuan 3:2 di tengah foto beserta ukuran sisi kotak.
+ * Perkiraan letak strip di tengah foto beserta ukuran sisi kotak.
  * @param {number} lebarFoto
  * @param {number} tinggiFoto
  */
 export function hitungGeometri(lebarFoto, tinggiFoto) {
-  const lebarKartu = Math.min(PORSI_KARTU * lebarFoto, PORSI_KARTU * tinggiFoto * RASIO_KARTU);
-  const tinggiKartu = lebarKartu / RASIO_KARTU;
-  const kiri = (lebarFoto - lebarKartu) / 2;
-  const atas = (tinggiFoto - tinggiKartu) / 2;
+  const lebarStrip = Math.min(PORSI_STRIP * lebarFoto, PORSI_STRIP * tinggiFoto * RASIO_STRIP);
+  const tinggiStrip = lebarStrip / RASIO_STRIP;
+  const kiri = (lebarFoto - lebarStrip) / 2;
+  const atas = (tinggiFoto - tinggiStrip) / 2;
   return {
     kiri,
     atas,
-    lebarKartu,
-    tinggiKartu,
-    sisiKotak: lebarKartu * PORSI_SISI_KOTAK,
+    lebarStrip,
+    tinggiStrip,
+    sisiKotak: lebarStrip * PORSI_SISI_KOTAK,
   };
 }
 
@@ -45,16 +47,16 @@ export function posisiAwalKotak(lebarFoto, tinggiFoto) {
   for (const nama of NAMA_KOTAK) {
     const titik = POSISI_KOTAK[nama];
     kotak[nama] = {
-      x: geometri.kiri + titik.x * geometri.lebarKartu,
-      y: geometri.atas + titik.y * geometri.tinggiKartu,
+      x: geometri.kiri + titik.x * geometri.lebarStrip,
+      y: geometri.atas + titik.y * geometri.tinggiStrip,
     };
   }
   return {
-    kartu: {
+    strip: {
       kiri: geometri.kiri,
       atas: geometri.atas,
-      lebar: geometri.lebarKartu,
-      tinggi: geometri.tinggiKartu,
+      lebar: geometri.lebarStrip,
+      tinggi: geometri.tinggiStrip,
     },
     sisiKotak: geometri.sisiKotak,
     kotak,
@@ -117,8 +119,8 @@ export function ukuranKanvas(lebar, tinggi) {
  * @param {number} tinggi
  */
 export function hitungPotonganKamera(lebar, tinggi) {
-  if (lebar / tinggi > RASIO_KARTU) {
-    const lebarPotongan = tinggi * RASIO_KARTU;
+  if (lebar / tinggi > RASIO_FOTO_KAMERA) {
+    const lebarPotongan = tinggi * RASIO_FOTO_KAMERA;
     return {
       kiri: (lebar - lebarPotongan) / 2,
       atas: 0,
@@ -126,7 +128,7 @@ export function hitungPotonganKamera(lebar, tinggi) {
       tinggi,
     };
   }
-  const tinggiPotongan = lebar / RASIO_KARTU;
+  const tinggiPotongan = lebar / RASIO_FOTO_KAMERA;
   return {
     kiri: 0,
     atas: (tinggi - tinggiPotongan) / 2,
@@ -243,30 +245,47 @@ export async function fotoDariVideo(video) {
 }
 
 /**
- * Mengambil semua piksel [R, G, B] di dalam tiap kotak untuk analisisWarna.
+ * Titik tengah petak-petak kecil di garis lurus antara kedua zona. Di sinilah
+ * kertas putih strip dicari.
+ * @param {Record<string, {x: number, y: number}>} kotak
+ * @returns {{x: number, y: number}[]}
+ */
+export function titikPetak({ boraks, formalin }) {
+  return Array.from({ length: JUMLAH_PETAK }, (_, i) => {
+    const t = i / (JUMLAH_PETAK - 1);
+    return {
+      x: boraks.x + (formalin.x - boraks.x) * t,
+      y: boraks.y + (formalin.y - boraks.y) * t,
+    };
+  });
+}
+
+function ambilPiksel(kanvas, titik, ukuran) {
+  const sisi = Math.max(1, Math.round(ukuran));
+  const kiri = Math.max(0, Math.min(kanvas.width - 1, Math.round(titik.x - sisi / 2)));
+  const atas = Math.max(0, Math.min(kanvas.height - 1, Math.round(titik.y - sisi / 2)));
+  const lebar = Math.max(1, Math.min(sisi, kanvas.width - kiri));
+  const tinggi = Math.max(1, Math.min(sisi, kanvas.height - atas));
+  const { data } = kanvas.getContext('2d').getImageData(kiri, atas, lebar, tinggi);
+  const piksel = [];
+  for (let i = 0; i < data.length; i += 4) {
+    piksel.push([data[i], data[i + 1], data[i + 2]]);
+  }
+  return piksel;
+}
+
+/**
+ * Mengambil semua piksel [R, G, B] yang dibutuhkan analisisWarna.
  * @param {HTMLCanvasElement} kanvas
  * @param {Record<string, {x: number, y: number}>} kotak
  * @param {number} sisiKotak
- * @returns {Record<string, Array<[number, number, number]>>}
  */
 export function ambilPikselKotak(kanvas, kotak, sisiKotak) {
-  const konteks = kanvas.getContext('2d');
-  const hasil = {};
-  const sisi = Math.max(1, Math.round(sisiKotak));
-
-  for (const nama of NAMA_KOTAK) {
-    const titik = kotak[nama];
-    const kiri = Math.max(0, Math.min(kanvas.width - 1, Math.round(titik.x - sisi / 2)));
-    const atas = Math.max(0, Math.min(kanvas.height - 1, Math.round(titik.y - sisi / 2)));
-    const lebar = Math.max(1, Math.min(sisi, kanvas.width - kiri));
-    const tinggi = Math.max(1, Math.min(sisi, kanvas.height - atas));
-    const data = konteks.getImageData(kiri, atas, lebar, tinggi).data;
-    const piksel = [];
-    for (let i = 0; i < data.length; i += 4) {
-      piksel.push([data[i], data[i + 1], data[i + 2]]);
-    }
-    hasil[nama] = piksel;
-  }
-
-  return hasil;
+  return {
+    boraks: ambilPiksel(kanvas, kotak.boraks, sisiKotak),
+    formalin: ambilPiksel(kanvas, kotak.formalin, sisiKotak),
+    petak: titikPetak(kotak).map((titik) =>
+      ambilPiksel(kanvas, titik, sisiKotak * PORSI_SISI_PETAK),
+    ),
+  };
 }

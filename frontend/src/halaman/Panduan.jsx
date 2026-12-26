@@ -23,7 +23,7 @@ const LANGKAH = [
     isi: 'Terlalu cepat atau terlalu lama bisa mengubah hasil.',
   },
   {
-    judul: 'Taruh strip di kartu acuan, lalu foto.',
+    judul: 'Taruh strip di tempat rata, lalu foto.',
     isi: 'Cari cahaya merata, tanpa lampu kilat.',
   },
 ];

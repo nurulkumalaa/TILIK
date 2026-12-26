@@ -1,57 +1,37 @@
-// Gambar di bagian Foto. Kartunya mengikuti public/kartu-acuan.svg.
+// Gambar strip di bagian Foto.
 
-function Kotak({ x, y, isi }) {
-  return (
-    <rect
-      x={x}
-      y={y}
-      width="26"
-      height="26"
-      fill={isi}
-      stroke="var(--tinta)"
-      strokeWidth="0.5"
-    />
-  );
-}
-
-function KartuDenganStrip({ nama = false }) {
+function Strip({ nama = false }) {
   return (
     <g>
       <rect
-        x="1.5"
-        y="2"
-        width="150"
-        height="100"
-        rx="2"
+        x="3"
+        y="4"
+        width="216"
+        height="78"
+        rx="7"
         fill="var(--tinta)"
         opacity="0.2"
       />
-      <rect width="150" height="100" rx="2" fill="var(--putih)" />
-      <Kotak x="17" y="12" isi="var(--putih)" />
-      <Kotak x="107" y="12" isi="var(--strip-abu)" />
       <rect
-        x="17"
-        y="53.5"
-        width="116"
-        height="31"
-        rx="2"
+        width="216"
+        height="78"
+        rx="7"
         fill="var(--putih)"
-        stroke="var(--garis-tombol)"
-        strokeWidth="0.6"
+        stroke="var(--garis-pemisah)"
       />
-      <rect x="29" y="56" width="26" height="26" rx="1.5" fill="var(--strip-boraks)" />
+      <rect x="22" y="10" width="60" height="46" rx="5" fill="var(--strip-boraks)" />
       <path
-        d="M29 72 C35 68 38 75 44 70.5 S51 67 55 69 V80.5 A1.5 1.5 0 0 1 53.5 82 H30.5 A1.5 1.5 0 0 1 29 80.5 Z"
+        d="M22 38 C36 28 44 46 56 36 S74 28 82 34 V51 A5 5 0 0 1 77 56 H27 A5 5 0 0 1 22 51 Z"
         fill="var(--strip-boraks-berubah)"
       />
-      <rect x="95" y="56" width="26" height="26" rx="1.5" fill="var(--strip-formalin)" />
+      <rect x="134" y="10" width="60" height="46" rx="5" fill="var(--strip-formalin)" />
       {nama && (
-        <g fontSize="4.6" fontWeight="600" textAnchor="middle" fill="var(--tinta)">
-          <text x="30" y="44">
-            Putih
-          </text>
-          <text x="42" y="92">
+        <g fontSize="12" fontWeight="700" textAnchor="middle" fill="var(--tinta)">
+          <text x="52" y="71">
             Boraks
+          </text>
+          <text x="164" y="71">
+            Formalin
           </text>
         </g>
       )}
@@ -59,7 +39,7 @@ function KartuDenganStrip({ nama = false }) {
   );
 }
 
-/** HP yang sedang membidik kartu acuan. */
+/** HP yang sedang membidik strip. */
 export function GambarKamera({ className = '' }) {
   return (
     <svg
@@ -69,8 +49,8 @@ export function GambarKamera({ className = '' }) {
       width="300"
       height="250"
     >
-      <g transform="translate(14 96) rotate(-7 105 70) scale(1.36)">
-        <KartuDenganStrip nama />
+      <g transform="translate(6 142) rotate(-9 100 40) scale(1.08)">
+        <Strip nama />
       </g>
       <g transform="translate(154 8) rotate(9 60 105)">
         <rect
@@ -84,11 +64,11 @@ export function GambarKamera({ className = '' }) {
         />
         <rect width="118" height="208" rx="18" fill="var(--tinta)" />
         <rect x="6" y="8" width="106" height="160" rx="9" fill="var(--emas)" />
-        <g transform="translate(14 56) scale(0.6)">
-          <KartuDenganStrip />
+        <g transform="translate(16 70) scale(0.4)">
+          <Strip />
         </g>
         <path
-          d="M10.5 60 V51 H19.5 M98.5 51 H107.5 V60 M107.5 111 V120 H98.5 M19.5 120 H10.5 V111"
+          d="M10.5 70 V61 H19.5 M98.5 61 H107.5 V70 M107.5 102 V111 H98.5 M19.5 111 H10.5 V102"
           fill="none"
           stroke="var(--tinta)"
           strokeWidth="2.4"
@@ -109,7 +89,7 @@ export function GambarKamera({ className = '' }) {
   );
 }
 
-/** Dua lembar foto, yang depan berisi kartu acuan. */
+/** Dua lembar foto, yang depan berisi foto strip. */
 export function GambarGaleri({ className = '' }) {
   return (
     <svg
@@ -149,8 +129,8 @@ export function GambarGaleri({ className = '' }) {
           strokeWidth="1.5"
         />
         <rect x="7" y="7" width="110" height="74" rx="4" fill="var(--emas)" />
-        <g transform="translate(17 14) scale(0.6)">
-          <KartuDenganStrip />
+        <g transform="translate(15 27) scale(0.43)">
+          <Strip />
         </g>
       </g>
     </svg>

@@ -192,7 +192,7 @@ export default function Kamera({ onAmbil, onBatal, onGagal, children }) {
         {siap && (
           <div
             data-panduan-kamera
-            className="pointer-events-none absolute top-1/2 left-1/2 aspect-3/2 w-[88%] -translate-1/2 rounded-sm border-2 border-tinta outline-2 outline-putih"
+            className="pointer-events-none absolute top-1/2 left-1/2 aspect-[2.8] w-[88%] -translate-1/2 rounded-sm border-2 border-tinta outline-2 outline-putih"
             aria-hidden="true"
           />
         )}

@@ -1,15 +1,15 @@
 /**
  * @typedef {[number, number, number]} RGB
- * @typedef {{ putih: RGB[], abu: RGB[], boraks: RGB[], formalin: RGB[] }} KotakPiksel
+ * @typedef {{ boraks: RGB[], formalin: RGB[], petak: RGB[][] }} KotakPiksel
  */
 
 const TARGET_PUTIH = 245;
 const PUTIH_MIN = 110;
 const PUTIH_SILAU = 253;
 const RASIO_WARNA_MIN = 0.2;
-const ABU_L_MIN = 38;
-const ABU_L_MAKS = 70;
-const ABU_KROMA_MAKS = 12;
+const KROMA_KERTAS_MAKS = 8;
+const PORSI_TERANG_KERTAS = 0.85;
+const SELISIH_L_BAYANGAN = 15;
 const SIMPANGAN_MAKS = 20;
 const TOLERANSI_MERAH_MUDA = 5;
 const MAGENTA_MIN = 10;
@@ -27,7 +27,7 @@ export const SEBAB_FOTO = {
   GELAP: 'gelap',
   SILAU: 'silau',
   LAMPU_BERWARNA: 'lampuBerwarna',
-  ABU_TIDAK_SESUAI: 'abuTidakSesuai',
+  PUTIH_TIDAK_ADA: 'putihTidakAda',
   TIDAK_RATA: 'tidakRata',
 };
 
@@ -87,7 +87,7 @@ export function rgbKeLab(rgb) {
 }
 
 /**
- * Menetralkan warna zona memakai kotak Putih sebagai acuan cahaya.
+ * Menetralkan warna zona memakai kertas putih strip sebagai patokan cahaya.
  * @param {RGB} rgb
  * @param {RGB} putih
  * @returns {RGB}
@@ -234,37 +234,87 @@ function tolak(sebab, warna) {
   return { lolos: false, sebab, warna };
 }
 
+function terangLinear(rgb) {
+  return rgb.reduce((jumlah, kanal) => jumlah + keLinear(kanal), 0);
+}
+
+function kroma(rgb) {
+  const [, a, b] = rgbKeLab(rgb);
+  return Math.hypot(a, b);
+}
+
+function warnaPetakRata(petak) {
+  return petak
+    .map((piksel) => ({ rgb: warnaMedian(piksel), simpangan: simpanganTerang(piksel) }))
+    .filter(({ simpangan }) => simpangan <= SIMPANGAN_MAKS)
+    .map(({ rgb }) => rgb);
+}
+
 /**
- * Menolak foto yang gelap, silau, berlampu berwarna, kotak Abu tidak netral, atau tidak rata.
+ * Mencari kertas putih strip. Pewarna selalu menyerap cahaya, jadi bagian
+ * paling terang di antara kedua zona adalah kertas yang tidak diwarnai.
+ * @param {RGB[]} daftarWarna warna tiap petak
+ * @returns {RGB|null}
+ */
+export function cariKertasPutih(daftarWarna) {
+  if (!daftarWarna.length) return null;
+  const palingTerang = daftarWarna.reduce((a, b) =>
+    terangLinear(b) > terangLinear(a) ? b : a,
+  );
+  // Digabung dengan petak lain yang seterang dan sewarna, supaya tidak
+  // bergantung pada satu petak saja.
+  return warnaMedian(
+    daftarWarna.filter(
+      (rgb) =>
+        terangLinear(rgb) >= terangLinear(palingTerang) * PORSI_TERANG_KERTAS &&
+        kroma(koreksiCahaya(rgb, palingTerang)) < KROMA_KERTAS_MAKS,
+    ),
+  );
+}
+
+// Kertas yang sama-sama putih tetapi jauh lebih gelap berarti kena bayangan.
+function adaBayangan(daftarWarna, putih) {
+  const batas = rgbKeLab(koreksiCahaya(putih, putih))[0] - SELISIH_L_BAYANGAN;
+  return daftarWarna.some((rgb) => {
+    const terkoreksi = koreksiCahaya(rgb, putih);
+    return kroma(terkoreksi) < KROMA_KERTAS_MAKS && rgbKeLab(terkoreksi)[0] < batas;
+  });
+}
+
+/**
+ * Menolak foto yang gelap, silau, berlampu berwarna, tanpa kertas putih, atau tidak rata.
  * @param {KotakPiksel} kotak
  * @returns {{lolos: boolean, sebab: string|null, warna: Record<string, RGB>}}
  */
 export function periksaKelayakanFoto(kotak) {
+  const daftarPetak = warnaPetakRata(kotak.petak);
   const warna = {
-    putih: warnaMedian(kotak.putih),
-    abu: warnaMedian(kotak.abu),
+    putih: cariKertasPutih(daftarPetak),
     boraks: warnaMedian(kotak.boraks),
     formalin: warnaMedian(kotak.formalin),
   };
+  if (!warna.putih) return tolak(SEBAB_FOTO.PUTIH_TIDAK_ADA, warna);
 
   const putihMaks = Math.max(...warna.putih);
-  if (putihMaks >= PUTIH_SILAU) return tolak(SEBAB_FOTO.SILAU, warna);
   if (putihMaks < PUTIH_MIN) return tolak(SEBAB_FOTO.GELAP, warna);
+
+  for (const nama of ['boraks', 'formalin']) {
+    if (simpanganTerang(kotak[nama]) > SIMPANGAN_MAKS) {
+      return tolak(SEBAB_FOTO.TIDAK_RATA, warna);
+    }
+    // Zona yang terbaca seputih kertas berarti kotaknya meleset, atau yang
+    // dikira kertas putih sebenarnya zona itu sendiri.
+    if (kroma(koreksiCahaya(warna[nama], warna.putih)) < KROMA_KERTAS_MAKS) {
+      return tolak(SEBAB_FOTO.PUTIH_TIDAK_ADA, warna);
+    }
+  }
+  if (putihMaks >= PUTIH_SILAU) return tolak(SEBAB_FOTO.SILAU, warna);
 
   const linearPutih = warna.putih.map(keLinear);
   const rasio = Math.min(...linearPutih) / Math.max(...linearPutih);
   if (rasio < RASIO_WARNA_MIN) return tolak(SEBAB_FOTO.LAMPU_BERWARNA, warna);
 
-  const [L, a, b] = rgbKeLab(koreksiCahaya(warna.abu, warna.putih));
-  if (L < ABU_L_MIN || L > ABU_L_MAKS || Math.hypot(a, b) > ABU_KROMA_MAKS) {
-    return tolak(SEBAB_FOTO.ABU_TIDAK_SESUAI, warna);
-  }
-
-  for (const nama of ['putih', 'abu', 'boraks', 'formalin']) {
-    if (simpanganTerang(kotak[nama]) > SIMPANGAN_MAKS) {
-      return tolak(SEBAB_FOTO.TIDAK_RATA, warna);
-    }
-  }
+  if (adaBayangan(daftarPetak, warna.putih)) return tolak(SEBAB_FOTO.TIDAK_RATA, warna);
   return { lolos: true, sebab: null, warna };
 }
 

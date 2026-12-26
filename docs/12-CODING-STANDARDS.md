@@ -13,7 +13,7 @@ TILIK/
   data/                  angka mentah dari jurnal (CSV)
   frontend/              aplikasi yang dibuka pengguna
     .env                 alamat Supabase dan publishable key
-    public/              ikon, kartu acuan
+    public/              ikon
     src/
       config.js          nama produk, waktu tunggu, posisi kotak
       lib/               logika murni tanpa React (warna.js, gambar.js)

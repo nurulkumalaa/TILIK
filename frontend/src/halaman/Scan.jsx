@@ -18,10 +18,10 @@ import {
 import { PESAN_FOTO_DITOLAK } from '../lib/teks.js';
 import { analisisWarna } from '../lib/warna.js';
 
-const ARAHAN_AWAL = 'Letakkan strip di atas kartu acuan, lalu foto seluruh kartu.';
-const ARAHAN_KAMERA = 'Paskan seluruh kartu di dalam bingkai.';
+const ARAHAN_AWAL = 'Taruh strip di tempat rata, lalu foto dari dekat.';
+const ARAHAN_KAMERA = 'Paskan strip di dalam bingkai.';
 const ARAHAN_PASKAN =
-  'Pastikan tiap kotak berada di dalam bagian kartu dengan nama yang sama. Geser bila belum pas.';
+  'Geser kotak Boraks ke zona yang tadinya kuning, dan kotak Formalin ke zona merah muda.';
 
 export default function Scan({ onHasil, onBuangHasil }) {
   const [foto, setFoto] = useState(null);

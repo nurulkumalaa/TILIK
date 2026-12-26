@@ -52,3 +52,5 @@ Kedua CSV sudah disusun menjadi `frontend/src/data/kalibrasi.json`, siap dipakai
 ## Yang tetap harus diuji tim
 
 Minimal per zona: 5 kadar × 5 strip, termasuk kontrol 0. Foto tiap strip dengan 3 HP dan 2 jenis cahaya. Simpan ke tabel lab di Supabase, atau sebagai CSV dengan kolom: `zona, kadar, satuan, ulangan, hp, cahaya, menit_baca, r, g, b`. Nilai r, g, b diambil dari warna setelah koreksi cahaya yang ditampilkan aplikasi.
+
+**Syarat strip:** kertas di antara zona Boraks dan zona Formalin harus tetap putih, tidak kena kunyit atau buah naga. Aplikasi memakainya sebagai patokan cahaya. Lebar bagian putih minimal kira-kira sepersepuluh panjang strip. Catat juga apakah bagian itu berubah warna setelah strip ditempel ke makanan.

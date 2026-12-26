@@ -144,39 +144,11 @@ export default function Beranda() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                <rect x="3" y="6.5" width="26" height="19" rx="2.5" fill="var(--putih)" />
-                <rect x="7" y="10" width="4.5" height="4.5" rx=".8" />
-                <rect
-                  x="20.5"
-                  y="10"
-                  width="4.5"
-                  height="4.5"
-                  rx=".8"
-                  fill="var(--hijau-tua)"
-                />
-                <rect x="9" y="18" width="4.5" height="4.5" rx=".8" fill="var(--emas)" />
-                <rect
-                  x="18.5"
-                  y="18"
-                  width="4.5"
-                  height="4.5"
-                  rx=".8"
-                  fill="var(--emas)"
-                />
+                <circle cx="16" cy="16" r="6" fill="var(--emas)" />
+                <path d="M16 3.5 V6 M16 26 V28.5 M3.5 16 H6 M26 16 H28.5 M7.2 7.2 L9 9 M23 23 L24.8 24.8 M7.2 24.8 L9 23 M23 9 L24.8 7.2" />
               </svg>
             </span>
-            <span>
-              Kartu acuan warna
-              <br />
-              <a
-                className="inline-block py-1.5 font-bold text-hijau-tua underline hover:text-tinta"
-                href="/kartu-acuan.svg"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Buka kartu untuk dicetak
-              </a>
-            </span>
+            <span>Tempat terang untuk memotret, tanpa lampu kilat</span>
           </Muncul>
           <Muncul
             sebagai="li"

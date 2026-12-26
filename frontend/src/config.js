@@ -6,10 +6,11 @@ export const WAKTU_TUNGGU_DETIK = 180;
 
 export const BATAS_UKURAN_FOTO_BYTE = 15 * 1024 * 1024;
 
-// Titik tengah tiap kotak dalam proporsi lebar dan tinggi kartu acuan.
+// Perkiraan lebar dibanding tinggi strip. Ganti setelah ukuran strip tim final.
+export const RASIO_STRIP = 2.8;
+
+// Titik tengah tiap zona dalam proporsi lebar dan tinggi strip.
 export const POSISI_KOTAK = {
-  putih: { x: 0.2, y: 0.25 },
-  abu: { x: 0.8, y: 0.25 },
-  boraks: { x: 0.28, y: 0.7 },
-  formalin: { x: 0.72, y: 0.7 },
+  boraks: { x: 0.24, y: 0.5 },
+  formalin: { x: 0.76, y: 0.5 },
 };

@@ -2,8 +2,6 @@ import { useRef } from 'react';
 import { NAMA_KOTAK, batasiKotak, hitungGeometri } from '../lib/gambar.js';
 
 const LABEL_KOTAK = {
-  putih: 'Putih',
-  abu: 'Abu',
   boraks: 'Boraks',
   formalin: 'Formalin',
 };

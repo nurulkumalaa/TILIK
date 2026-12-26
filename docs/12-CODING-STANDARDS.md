@@ -6,10 +6,8 @@ Tujuannya satu: anggota tim yang baru belajar bisa membuka file mana pun dan pah
 
 ```
 TILIK/
-  CLAUDE.md              aturan singkat untuk AI
-  DESIGN.md              ringkasan arah desain untuk antislop
-  .opencode/skills/      skill antislop 4.1.7 (lisensi MIT)
-  docs/                  PRD, desain, standar, dan prompt
+  DESIGN.md              ringkasan arah desain
+  docs/                  PRD, desain, dan standar
   data/                  angka mentah dari jurnal (CSV)
   frontend/              aplikasi yang dibuka pengguna
     .env                 alamat Supabase dan publishable key
@@ -125,7 +123,7 @@ Setiap bug yang diperbaiki disertai tes yang gagal sebelum perbaikan.
 ## 9. Git
 
 - `main` selalu bisa di-build. Kerjakan di branch: `fitur/login-google`, `perbaikan/kotak-geser`.
-- Pesan commit mengikuti `7-PROMPT-GIT-COMMIT.md`.
+- Pesan commit singkat, dalam bahasa Indonesia, dan menjelaskan apa yang berubah.
 - Satu pull request satu tujuan, idealnya di bawah 400 baris. Satu anggota tim lain membacanya dulu.
 
 **Selesai berarti:**
@@ -135,10 +133,3 @@ Setiap bug yang diperbaiki disertai tes yang gagal sebelum perbaikan.
 - [ ] Keadaan kosong, gagal, dan offline sudah dilihat
 - [ ] Tidak ada rahasia di perubahan
 - [ ] Dokumen diperbarui bila perilakunya berubah
-
-## 10. Bekerja dengan AI
-
-- Beri satu tugas kecil per permintaan, sebutkan file dan nomor requirement.
-- Baca perubahan sebelum di-commit. Kalau tidak paham, minta dijelaskan dulu.
-- Tampilan, teks, dan komentar mengikuti skill antislop. Pembagiannya ada di `CLAUDE.md`.
-- AI tidak boleh mengubah angka kalibrasi, mematikan RLS, atau menambah paket tanpa persetujuan.

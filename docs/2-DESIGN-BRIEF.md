@@ -16,7 +16,7 @@ Mockup di `docs/mockup/` sudah disetujui dan menjadi acuan tampilan. Bila ada pe
 
 ## 2. Visual direction
 
-**Dial antislop: ENERGY 2 / RHYTHM 2 / MOTION 1.** Beranda boleh berani, halaman uji harus tenang dan mudah ditebak. Gerakan hanya sebagai jawaban atas sentuhan pengguna.
+Beranda boleh berani, halaman uji harus tenang dan mudah ditebak. Gerakan hanya sebagai jawaban atas sentuhan pengguna.
 
 **Mood:** lapak pasar pagi. Cerah, lugas, ramah, seperti papan harga yang ditulis besar.
 

@@ -1,6 +1,6 @@
 # Rencana Frontend TILIK
 
-Dokumen hasil Tahap 1 (`docs/2b-PROMPT-BANGUN-APLIKASI.md`), disetujui 26 Desember 2026. Menjadi acuan struktur folder, pembagian tahap, dan keputusan yang dikunci sebelum menulis kode.
+Dokumen hasil Tahap 1, disetujui 26 Desember 2026. Menjadi acuan struktur folder, pembagian tahap, dan keputusan yang dikunci sebelum menulis kode.
 
 ## Keputusan yang dikunci
 

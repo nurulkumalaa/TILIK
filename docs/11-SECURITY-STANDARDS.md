@@ -16,7 +16,7 @@ Aturan wajib. Kode yang melanggar bagian "harus" tidak boleh digabung ke `main`.
 - Rahasia hanya di `backend/.env`. `frontend/.env` hanya berisi dua nilai `VITE_` yang memang boleh dilihat orang.
 - Variabel berawalan `VITE_` ikut masuk ke aplikasi dan bisa dibaca siapa saja. Hanya boleh berisi alamat proyek dan publishable key.
 - **Bila rahasia sempat ter-commit:** ganti kuncinya dulu di dashboard, baru bersihkan repo. Menghapus filenya saja tidak cukup, karena tetap ada di riwayat git.
-- Jangan menempel kunci di chat AI, grup WhatsApp, atau screenshot.
+- Jangan menempel kunci di chat, grup WhatsApp, atau screenshot.
 
 ## 2. Database
 
@@ -43,7 +43,7 @@ Aturan wajib. Kode yang melanggar bagian "harus" tidak boleh digabung ke `main`.
 
 - Semua teks dari pengguna ditampilkan lewat React biasa. `dangerouslySetInnerHTML`, `innerHTML`, dan `eval` dilarang. Artikel edukasi ditampilkan sebagai teks, bukan HTML.
 - Data dari localStorage dan dari server diperiksa bentuknya sebelum dipakai.
-- Token login ada di localStorage, jadi satu celah XSS berarti akun bisa diambil alih. Karena itu Content-Security-Policy **wajib** aktif di hosting. Contohnya ada di `3-PROMPT-AUDIT-KEAMANAN.md`.
+- Token login ada di localStorage, jadi satu celah XSS berarti akun bisa diambil alih. Karena itu Content-Security-Policy **wajib** aktif di hosting. Pengaturannya ada di `frontend/vercel.json`.
 - Skrip dari luar (analitik, iklan, widget chat) tidak boleh dipasang tanpa persetujuan tim.
 - Kamera dimatikan segera setelah foto diambil dan saat pindah halaman.
 - File yang dipilih dibatasi 15 MB dan harus bisa dibuka sebagai gambar.
@@ -93,7 +93,7 @@ Di TILIK, hasil yang menyesatkan sama seriusnya dengan data bocor.
 - [ ] Hapus akun dicoba, riwayatnya hilang dari database
 - [ ] Kebijakan privasi terpasang
 - [ ] Verifikasi dua langkah aktif di semua akun tim
-- [ ] Prompt nomor 3 sudah dijalankan dan temuan High ke atas selesai
+- [ ] Pemeriksaan keamanan sudah dijalankan dan temuan berat selesai
 
 ## 10. Kalau terjadi kebocoran
 

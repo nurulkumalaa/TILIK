@@ -12,3 +12,9 @@ backend/supabase/.branches/
 .DS_Store
 CLAUDE.md
 frontend/tests/contoh/
+
+# Catatan kerja pribadi, cukup di komputer sendiri
+.opencode/
+.claude/
+AGENTS.md
+docs/*PROMPT*.md

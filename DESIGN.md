@@ -9,7 +9,7 @@ Versi 2.1, "Revisi hangat", dipilih pemilik proyek pada 26 Desember 2026. Acuan 
 - **Tema:** terang saja.
 - **Dial: ENERGY 2 / RHYTHM 2 / MOTION 2**
 
-Latar krem, sudut membulat, bayangan tipis, ikon di menu, dan panah di tombol "Mulai uji" adalah pilihan pemilik proyek, bukan bawaan. Jangan diganti atas nama antislop.
+Latar krem, sudut membulat, bayangan tipis, ikon di menu, dan panah di tombol "Mulai uji" adalah pilihan pemilik proyek, bukan bawaan. Jangan diganti tanpa persetujuannya.
 
 ## Warna
 

@@ -1,6 +1,8 @@
 # Design brief: Web TILIK
 
-Versi 1.1, 26 Desember 2026. Dasar: `1-PRD.md` dan palet warna dari tim.
+Versi 1.2, 26 Desember 2026. Dasar: `1-PRD.md` dan palet warna dari tim.
+
+Mockup di `docs/mockup/` sudah disetujui dan menjadi acuan tampilan. Bila ada perbedaan antara brief ini dan mockup, ikuti mockup.
 
 ## 1. Design principles
 
@@ -63,7 +65,7 @@ Lima warna pertama adalah palet tim. Sisanya turunan yang dibutuhkan supaya teks
 
 | Token | Ukuran / tinggi baris | Tebal | Dipakai untuk |
 |---|---|---|---|
-| `pembuka` | 48 / 48 px | 800 | Judul Beranda |
+| `pembuka` | 56 / 56 px di HP, 96 / 92 px di laptop | 800 | Judul Beranda |
 | `judul` | 32 / 36 | 800 | Judul halaman |
 | `hasil` | 28 / 32 | 800 | Kategori hasil |
 | `subjudul` | 20 / 26 | 700 | Judul bagian |
@@ -204,7 +206,7 @@ Aplikasi tidak perlu spanduk "Anda offline" di semua halaman, karena uji strip t
 |---|---|
 | Mobile, di bawah 600 px | Satu kolom, menu di bawah, tombol selebar layar |
 | Tablet, 600–1023 px | Kolom isi maksimal 560 px di tengah, menu tetap di bawah, latar emas Beranda selebar layar |
-| Desktop, 1024 px ke atas | Kolom isi 560 px, menu pindah ke kanan atas. Halaman Foto mendahulukan **Pilih foto**, karena kamera laptop sulit diarahkan ke kartu |
+| Desktop, 1024 px ke atas | Kolom isi maksimal 1160 px dengan tepi 40 px (halaman uji tetap satu kolom 560 px), menu pindah ke kanan atas. Halaman Foto mendahulukan **Pilih foto**, karena kamera laptop sulit diarahkan ke kartu |
 
 Dirancang dari lebar 360 px. Tidak boleh ada geser ke samping, kecuali tabel di detail untuk tim.
 

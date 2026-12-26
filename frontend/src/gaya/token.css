@@ -17,11 +17,18 @@
   --merah-pucat: #FDE8E8;
   --putih: #FFFFFF;
 
+  /* Warna ilustrasi strip dan kartu acuan */
+  --strip-boraks: #FFDC9F;
+  --strip-boraks-berubah: #FFA3A3;
+  --strip-formalin: #EBB9D0;
+  --strip-formalin-berubah: #C83576;
+  --strip-abu: #808080;
+
   /* Huruf */
   --font-utama: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', sans-serif;
 
-  --ukuran-pembuka: 48px;
-  --tinggi-pembuka: 48px;
+  --ukuran-pembuka: 56px;
+  --tinggi-pembuka: 56px;
   --tebal-pembuka: 800;
 
   --ukuran-judul: 32px;
@@ -62,4 +69,11 @@
   --radius-kertas: 0;
   --radius-kontrol: 6px;
   --radius-pesan: 0;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --ukuran-pembuka: 96px;
+    --tinggi-pembuka: 92px;
+  }
 }

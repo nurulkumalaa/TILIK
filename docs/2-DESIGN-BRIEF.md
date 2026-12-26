@@ -1,3 +1,5 @@
+> Catatan 26 Desember 2026: `DESIGN.md` versi 2 dan `docs/mockup-hangat/` sudah disetujui dan sekarang menjadi acuan tampilan. Bila ada perbedaan, ikuti `DESIGN.md` dan `docs/mockup-hangat/`; isi brief ini dipertahankan sebagai arsip.
+
 # Design brief: Web TILIK
 
 Versi 1.2, 26 Desember 2026. Dasar: `1-PRD.md` dan palet warna dari tim.

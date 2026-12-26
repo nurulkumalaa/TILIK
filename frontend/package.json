@@ -12,7 +12,7 @@
     "foto-contoh": "node tests/buat-foto-contoh.js"
   },
   "dependencies": {
-    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
     "@supabase/supabase-js": "^2.121.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

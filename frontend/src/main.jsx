@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource-variable/plus-jakarta-sans';
 import './gaya/token.css';
 import './gaya/style.css';
 import App from './App.jsx';

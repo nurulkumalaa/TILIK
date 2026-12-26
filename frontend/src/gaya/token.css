@@ -2,19 +2,24 @@
   color-scheme: light;
 
   /* Warna */
-  --merah: #D40000;
-  --merah-terang: #E12C2C;
-  --oranye: #FFA500;
-  --emas: #FFD700;
-  --hijau: #2D9B2B;
-  --hijau-tua: #1E6F1D;
-  --tinta: #2A1D0F;
-  --tinta-redup: #6B5B45;
-  --garis: #8C7A5E;
-  --garis-pemisah: #E5DCC8;
-  --emas-pucat: #FFF7D1;
-  --oranye-pucat: #FFEDCC;
-  --merah-pucat: #FDE8E8;
+  --latar: #FBFAF5;
+  --merah: #C40000;
+  --merah-terang: #F2B8B8;
+  --oranye: #B45309;
+  --emas: #FCD34D;
+  --hijau: #0E4D34;
+  --hijau-tua: #0E4D34;
+  --hijau-pucat: #E4EFE6;
+  --tinta: #26302B;
+  --tinta-redup: #5A635D;
+  --garis: #7F8F86;
+  --garis-pemisah: #E7E3D5;
+  --garis-tombol: #A9BDB0;
+  --garis-langkah: #A9C2B1;
+  --emas-pucat: #FEF3C7;
+  --oranye-pucat: #FDEBC4;
+  --teks-peringatan: #4A3008;
+  --merah-pucat: #FDECEC;
   --putih: #FFFFFF;
 
   /* Warna ilustrasi strip dan kartu acuan */
@@ -25,34 +30,34 @@
   --strip-abu: #808080;
 
   /* Huruf */
-  --font-utama: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', sans-serif;
+  --font-utama: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', sans-serif;
 
-  --ukuran-pembuka: 56px;
-  --tinggi-pembuka: 56px;
+  --ukuran-pembuka: 44px;
+  --tinggi-pembuka: 49px;
   --tebal-pembuka: 800;
 
-  --ukuran-judul: 32px;
-  --tinggi-judul: 36px;
+  --ukuran-judul: 30px;
+  --tinggi-judul: 38px;
   --tebal-judul: 800;
 
-  --ukuran-hasil: 28px;
-  --tinggi-hasil: 32px;
+  --ukuran-hasil: 27px;
+  --tinggi-hasil: 34px;
   --tebal-hasil: 800;
 
   --ukuran-subjudul: 20px;
-  --tinggi-subjudul: 26px;
-  --tebal-subjudul: 700;
+  --tinggi-subjudul: 28px;
+  --tebal-subjudul: 800;
 
-  --ukuran-isi: 17px;
-  --tinggi-isi: 26px;
+  --ukuran-isi: 16px;
+  --tinggi-isi: 25px;
   --tebal-isi: 400;
 
-  --ukuran-kecil: 15px;
-  --tinggi-kecil: 22px;
+  --ukuran-kecil: 14px;
+  --tinggi-kecil: 20px;
   --tebal-kecil: 400;
 
-  --ukuran-timer: 72px;
-  --tinggi-timer: 64px;
+  --ukuran-timer: 60px;
+  --tinggi-timer: 62px;
   --tebal-timer: 800;
 
   /* Spasi */
@@ -66,9 +71,12 @@
   --tepi-mobile: 20px;
 
   /* Radius */
-  --radius-kertas: 0;
-  --radius-kontrol: 6px;
-  --radius-pesan: 0;
+  --radius-kertas: 18px;
+  --radius-kontrol: 14px;
+  --radius-pesan: 16px;
+  --radius-kartu: 18px;
+  --radius-strip: 22px;
+  --radius-beranda: 28px;
 }
 
 @media (min-width: 1024px) {

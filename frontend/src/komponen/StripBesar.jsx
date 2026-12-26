@@ -8,52 +8,69 @@ export default function StripBesar() {
         className="strip-besar strip-besar--hp"
         role="img"
         aria-label={LABEL_STRIP}
-        viewBox="0 0 390 232"
-        width="390"
-        height="232"
+        viewBox="0 0 350 212"
+        width="350"
+        height="212"
       >
-        <g transform="rotate(-11 195 116)">
+        <rect width="350" height="212" rx="22" fill="var(--emas)" />
+        <g transform="translate(24 54) rotate(-10 150 60)">
           <rect
-            x="-60"
-            y="44"
-            width="432"
-            height="144"
-            fill="var(--putih)"
-            stroke="var(--tinta)"
-            strokeWidth="2"
+            x="8"
+            y="9"
+            width="300"
+            height="124"
+            rx="8"
+            fill="color-mix(in srgb, var(--emas) 78%, #000)"
           />
-          <rect x="30" y="58" width="136" height="92" fill="var(--strip-boraks)" />
-          <path
-            d="M30 150 V120 C48 104 66 124 86 110 S126 86 142 98 S158 96 166 88 V150 Z"
-            fill="var(--strip-boraks-berubah)"
-          />
-          <rect
+          <rect width="300" height="124" rx="7.4" fill="var(--putih)" />
+          <clipPath id="strip-hp-boraks">
+            <rect x="30" y="18.6" width="108" height="69.4" rx="6.2" />
+          </clipPath>
+          <g clipPath="url(#strip-hp-boraks)">
+            <rect
+              x="30"
+              y="18.6"
+              width="108"
+              height="69.4"
+              fill="var(--strip-boraks)"
+            />
+            <path
+              d="M30 88 V61.7 C53.8 46.4 68.9 75.5 92.6 53.3 S125 39.4 138 49.2 V88 Z"
+              fill="var(--strip-boraks-berubah)"
+            />
+          </g>
+          <clipPath id="strip-hp-formalin">
+            <rect x="162" y="18.6" width="108" height="69.4" rx="6.2" />
+          </clipPath>
+          <g clipPath="url(#strip-hp-formalin)">
+            <rect
+              x="162"
+              y="18.6"
+              width="108"
+              height="69.4"
+              fill="var(--strip-formalin)"
+            />
+            <path
+              d="M162 88 V61.7 C185.8 46.4 200.9 75.5 224.6 53.3 S257 39.4 270 49.2 V88 Z"
+              fill="var(--strip-formalin-berubah)"
+            />
+          </g>
+          <text
             x="30"
-            y="58"
-            width="136"
-            height="92"
-            fill="none"
-            stroke="var(--tinta)"
-            strokeWidth="2"
-          />
-          <rect x="190" y="58" width="136" height="92" fill="var(--strip-formalin)" />
-          <path
-            d="M190 150 V104 C206 96 220 116 238 104 S272 84 290 100 S314 112 326 98 V150 Z"
-            fill="var(--strip-formalin-berubah)"
-          />
-          <rect
-            x="190"
-            y="58"
-            width="136"
-            height="92"
-            fill="none"
-            stroke="var(--tinta)"
-            strokeWidth="2"
-          />
-          <text x="30" y="175" fontSize="20" fontWeight="800" fill="var(--tinta)">
+            y="110.4"
+            fontSize="16.7"
+            fontWeight="700"
+            fill="var(--tinta)"
+          >
             Boraks
           </text>
-          <text x="190" y="175" fontSize="20" fontWeight="800" fill="var(--tinta)">
+          <text
+            x="162"
+            y="110.4"
+            fontSize="16.7"
+            fontWeight="700"
+            fill="var(--tinta)"
+          >
             Formalin
           </text>
         </g>
@@ -66,48 +83,65 @@ export default function StripBesar() {
         width="620"
         height="520"
       >
-        <g transform="rotate(-11 310 260)">
+        <rect width="620" height="520" rx="22" fill="var(--emas)" />
+        <g transform="translate(35 145) rotate(-10 275 114)">
           <rect
-            x="44"
-            y="112"
-            width="760"
-            height="296"
-            fill="var(--putih)"
-            stroke="var(--tinta)"
-            strokeWidth="3"
+            x="10"
+            y="12"
+            width="550"
+            height="228"
+            rx="14"
+            fill="color-mix(in srgb, var(--emas) 78%, #000)"
           />
-          <rect x="80" y="142" width="250" height="190" fill="var(--strip-boraks)" />
-          <path
-            d="M80 332 V270 C112 238 146 280 184 250 S258 202 288 226 S318 222 330 206 V332 Z"
-            fill="var(--strip-boraks-berubah)"
-          />
-          <rect
-            x="80"
-            y="142"
-            width="250"
-            height="190"
-            fill="none"
-            stroke="var(--tinta)"
-            strokeWidth="3"
-          />
-          <rect x="370" y="142" width="250" height="190" fill="var(--strip-formalin)" />
-          <path
-            d="M370 332 V238 C400 220 426 262 460 236 S522 196 556 230 S598 250 620 222 V332 Z"
-            fill="var(--strip-formalin-berubah)"
-          />
-          <rect
-            x="370"
-            y="142"
-            width="250"
-            height="190"
-            fill="none"
-            stroke="var(--tinta)"
-            strokeWidth="3"
-          />
-          <text x="80" y="380" fontSize="36" fontWeight="800" fill="var(--tinta)">
+          <rect width="550" height="228" rx="12" fill="var(--putih)" />
+          <clipPath id="strip-laptop-boraks">
+            <rect x="55" y="34" width="198" height="128" rx="11" />
+          </clipPath>
+          <g clipPath="url(#strip-laptop-boraks)">
+            <rect
+              x="55"
+              y="34"
+              width="198"
+              height="128"
+              fill="var(--strip-boraks)"
+            />
+            <path
+              d="M55 162 V112 C98.8 84 126.7 138 172.2 97.7 S231.6 72.4 253 90.3 V162 Z"
+              fill="var(--strip-boraks-berubah)"
+            />
+          </g>
+          <clipPath id="strip-laptop-formalin">
+            <rect x="297" y="34" width="198" height="128" rx="11" />
+          </clipPath>
+          <g clipPath="url(#strip-laptop-formalin)">
+            <rect
+              x="297"
+              y="34"
+              width="198"
+              height="128"
+              fill="var(--strip-formalin)"
+            />
+            <path
+              d="M297 162 V112 C340.8 84 368.7 138 414.2 97.7 S473.6 72.4 495 90.3 V162 Z"
+              fill="var(--strip-formalin-berubah)"
+            />
+          </g>
+          <text
+            x="55"
+            y="203"
+            fontSize="30"
+            fontWeight="700"
+            fill="var(--tinta)"
+          >
             Boraks
           </text>
-          <text x="370" y="380" fontSize="36" fontWeight="800" fill="var(--tinta)">
+          <text
+            x="297"
+            y="203"
+            fontSize="30"
+            fontWeight="700"
+            fill="var(--tinta)"
+          >
             Formalin
           </text>
         </g>

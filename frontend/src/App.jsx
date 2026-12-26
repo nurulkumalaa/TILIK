@@ -4,6 +4,7 @@ import Edukasi from './halaman/Edukasi.jsx';
 import Hasil from './halaman/Hasil.jsx';
 import Panduan from './halaman/Panduan.jsx';
 import Scan from './halaman/Scan.jsx';
+import Logo from './komponen/Logo.jsx';
 import Menu from './komponen/Menu.jsx';
 import { NAMA_PRODUK } from './config.js';
 import { hapusWaktuTarget } from './lib/timer.js';
@@ -65,6 +66,7 @@ export default function App() {
           <header className="kepala">
             <div className="kepala__isi">
               <div className="merek">
+                <Logo />
                 <div className="merek__nama">{NAMA_PRODUK}</div>
               </div>
               <Menu rute={rute} />

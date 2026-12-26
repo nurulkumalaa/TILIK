@@ -1,5 +1,6 @@
 import Logo from '../komponen/Logo.jsx';
 import Menu from '../komponen/Menu.jsx';
+import PasangAplikasi from '../komponen/PasangAplikasi.jsx';
 import StripBesar from '../komponen/StripBesar.jsx';
 import { NAMA_PANJANG, NAMA_PRODUK } from '../config.js';
 
@@ -165,6 +166,8 @@ export default function Beranda() {
             </li>
           </ul>
         </section>
+
+        <PasangAplikasi />
 
         <p className="beranda__penutup">
           TILIK adalah alat skrining awal. Kepastian hanya dari uji laboratorium.

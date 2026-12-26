@@ -986,6 +986,59 @@ h1:focus-visible {
   font-weight: 700;
 }
 
+.pasang {
+  margin: 16px var(--tepi-mobile) 0;
+  padding: 20px;
+  border-radius: var(--radius-kartu);
+  background: var(--hijau-pucat);
+}
+
+.pasang__judul {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 800;
+}
+
+.pasang__ikon {
+  display: block;
+  flex: none;
+}
+
+.pasang__isi {
+  margin: 6px 0 14px;
+}
+
+.pasang__tombol {
+  min-height: 46px;
+  padding: 0 24px;
+  border: 1.5px solid var(--garis-tombol);
+  border-radius: 12px;
+  background: var(--putih);
+  color: var(--hijau-tua);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pasang__tombol:hover {
+  background: var(--emas-pucat);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pasang__tombol:active {
+  background: var(--emas);
+  transform: translateY(1px);
+}
+
+.pasang__petunjuk {
+  margin: 0;
+  font-weight: 600;
+}
+
 .beranda__penutup {
   width: 100%;
   max-width: 1160px;
@@ -1014,6 +1067,11 @@ h1:focus-visible {
   .persiapan {
     max-width: 560px;
     margin: 0 auto;
+  }
+
+  .pasang {
+    max-width: 520px;
+    margin: 16px auto 0;
   }
 
   .beranda__penutup {
@@ -1187,6 +1245,12 @@ h1:focus-visible {
 
   .persiapan__tautan {
     padding: 6px 0;
+  }
+
+  .pasang {
+    width: calc(100% - 80px);
+    max-width: 1080px;
+    margin: 24px auto 0;
   }
 
   .beranda__penutup {

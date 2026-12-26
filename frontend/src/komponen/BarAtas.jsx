@@ -38,11 +38,12 @@ export default function BarAtas({ aktif, riwayat = false }) {
 
   return (
     <header
-      className={`sticky top-0 z-20 border-b pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
-        diBeranda ? 'border-transparent bg-emas-pucat' : 'border-garis-pemisah bg-putih'
-      }`}
+      className={`sticky top-0 z-20 border-b pt-[env(safe-area-inset-top)] transition-colors duration-300 ${diBeranda
+          ? 'border-transparent bg-emas-pucat'
+          : 'border-garis-pemisah bg-putih/90 backdrop-blur-md'
+        }`}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[1160px] items-center justify-between gap-2 px-5 lg:px-10">
+      <div className="mx-auto flex h-16 w-full max-w-[1320px] items-center justify-between gap-2 px-5 lg:px-10">
         <a
           href="#/"
           aria-label={`${NAMA_PRODUK}, ke atas halaman`}
@@ -65,9 +66,8 @@ export default function BarAtas({ aktif, riwayat = false }) {
                 href={`#${rute}`}
                 aria-current={aktif === id ? 'location' : undefined}
                 // Di HP hanya muat empat butir, jadi Beranda diwakili oleh logo.
-                className={`relative ${riwayat && id === 'beranda' ? 'hidden md:flex' : 'flex'} min-w-11 items-center justify-center px-2 text-sm font-semibold transition-colors duration-200 hover:text-tinta md:px-4 md:text-base ${
-                  aktif === id ? 'text-hijau-tua' : 'text-tinta-redup'
-                }`}
+                className={`relative ${riwayat && id === 'beranda' ? 'hidden md:flex' : 'flex'} min-w-11 items-center justify-center px-2 text-sm font-semibold transition-colors duration-200 hover:text-tinta md:px-4 md:text-base ${aktif === id ? 'text-hijau-tua' : 'text-tinta-redup'
+                  }`}
               >
                 {id === 'riwayat' ? (
                   <span className="flex items-center gap-2">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Muncul from './Muncul.jsx';
 import Tombol from './Tombol.jsx';
 import { ambilStatusPasang, mintaPasang, pantauPasang } from '../lib/pasang.js';
 
@@ -14,8 +15,9 @@ export default function PasangAplikasi() {
   }
 
   return (
-    <section
-      className="mx-5 mt-4 rounded-panel bg-hijau-pucat p-5 tab:mx-auto tab:max-w-[520px] lg:mt-6 lg:w-[calc(100%-80px)] lg:max-w-[1080px]"
+    <Muncul
+      sebagai="section"
+      className="mx-5 mt-4 rounded-panel bg-hijau-pucat p-5 tab:mx-auto tab:max-w-[520px] lg:mt-6 lg:w-[calc(100%-80px)] lg:max-w-[1240px]"
       aria-labelledby="judul-pasang"
     >
       <h2
@@ -51,6 +53,6 @@ export default function PasangAplikasi() {
           Tekan tombol Bagikan di browser, lalu pilih Tambah ke Layar Utama.
         </p>
       )}
-    </section>
+    </Muncul>
   );
 }

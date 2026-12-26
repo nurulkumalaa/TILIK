@@ -1,4 +1,5 @@
 import CaraKerja from '../komponen/CaraKerja.jsx';
+import Muncul from '../komponen/Muncul.jsx';
 import PasangAplikasi from '../komponen/PasangAplikasi.jsx';
 import StripBesar from '../komponen/StripBesar.jsx';
 import Tombol from '../komponen/Tombol.jsx';
@@ -8,25 +9,41 @@ export default function Beranda() {
   return (
     <section id="beranda" aria-labelledby="judul-beranda">
       <div className="overflow-hidden rounded-b-pembuka bg-emas-pucat">
-        <div className="mx-auto flex max-w-[1160px] flex-col pb-7 lg:grid lg:grid-cols-[minmax(590px,1fr)_minmax(0,530px)] lg:items-center lg:pb-0">
+        <div className="mx-auto flex max-w-[1320px] flex-col pb-7 lg:grid lg:grid-cols-[minmax(590px,1fr)_minmax(0,530px)] lg:items-center lg:pb-0">
           <div className="mx-auto w-full min-w-0 px-5 tab:max-w-[560px] lg:mx-0 lg:max-w-none lg:pt-8 lg:pr-0 lg:pb-16 lg:pl-10">
-            <p className="mt-5 text-sm font-semibold text-tinta-redup lg:mt-0 lg:mb-4 lg:text-base">
+            <Muncul
+              sebagai="p"
+              jeda={100}
+              className="mt-5 text-sm font-semibold text-tinta-redup lg:mt-0 lg:mb-4 lg:text-base"
+            >
               {NAMA_PANJANG}
-            </p>
+            </Muncul>
             <h1
               id="judul-beranda"
               className="mt-6 text-pembuka tracking-[-0.03em] lg:mt-0 lg:tracking-[-0.02em]"
               data-judul
               tabIndex={-1}
             >
-              <span className="block">Cek dulu,</span>
-              <span className="block"> baru santap</span>
+              <Muncul sebagai="span" dari="kiri" jeda={200} className="block">
+                Tilik dulu,
+              </Muncul>
+              <Muncul sebagai="span" dari="kiri" jeda={350} className="block">
+                {' '}
+                baru santap
+              </Muncul>
             </h1>
-            <p className="mt-3.5 lg:mt-6 lg:max-w-[460px] lg:text-xl lg:leading-[30px]">
+            <Muncul
+              sebagai="p"
+              jeda={500}
+              className="mt-3.5 lg:mt-6 lg:max-w-[460px] lg:text-xl lg:leading-[30px]"
+            >
               Tempel strip ke makanan, lalu foto. TILIK membaca perubahan warnanya untuk
               skrining awal boraks dan formalin.
-            </p>
-            <div className="mt-6 flex flex-col gap-3 lg:mt-8 lg:flex-row lg:flex-wrap">
+            </Muncul>
+            <Muncul
+              jeda={650}
+              className="mt-6 flex flex-col gap-3 lg:mt-8 lg:flex-row lg:flex-wrap"
+            >
               <Tombol className="w-full lg:w-auto lg:px-9" href="#/panduan">
                 Mulai uji
                 <svg
@@ -47,25 +64,33 @@ export default function Beranda() {
               <Tombol jenis="kedua" className="w-full lg:w-auto lg:px-6" href="#/scan">
                 Strip sudah siap, langsung foto
               </Tombol>
-            </div>
+            </Muncul>
           </div>
-          <div className="order-first mx-auto w-full min-w-0 px-5 tab:max-w-[560px] lg:order-none lg:mx-0 lg:max-w-none lg:py-8 lg:pr-10 lg:pl-0">
+          <Muncul
+            dari="kanan"
+            jeda={300}
+            className="order-first mx-auto w-full min-w-0 px-5 tab:max-w-[560px] lg:order-none lg:mx-0 lg:max-w-none lg:py-8 lg:pr-10 lg:pl-0"
+          >
             <StripBesar />
-          </div>
+          </Muncul>
         </div>
       </div>
 
       <CaraKerja />
 
       <section className="bagian pt-7 lg:pt-14" aria-labelledby="judul-persiapan">
-        <h2
+        <Muncul
+          sebagai="h2"
           id="judul-persiapan"
           className="mb-3 text-subjudul lg:mb-6 lg:text-[32px] lg:leading-[38px]"
         >
           Yang perlu disiapkan
-        </h2>
+        </Muncul>
         <ul className="kartu flex flex-col px-[18px] py-1 lg:flex-row lg:gap-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
-          <li className="flex items-center gap-4 border-b border-garis-pemisah py-3.5 last:border-b-0 lg:flex-1 lg:rounded-panel lg:border lg:bg-putih lg:p-5 lg:shadow-kartu lg:last:border-b">
+          <Muncul
+            sebagai="li"
+            className="flex items-center gap-4 border-b border-garis-pemisah py-3.5 last:border-b-0 lg:flex-1 lg:rounded-panel lg:border lg:bg-putih lg:p-5 lg:shadow-kartu lg:last:border-b"
+          >
             <span
               className="flex size-[52px] flex-none items-center justify-center rounded-tombol bg-hijau-pucat"
               aria-hidden="true"
@@ -95,8 +120,12 @@ export default function Beranda() {
               </svg>
             </span>
             <span>Strip uji yang belum dipakai</span>
-          </li>
-          <li className="flex items-center gap-4 border-b border-garis-pemisah py-3.5 last:border-b-0 lg:flex-1 lg:rounded-panel lg:border lg:bg-putih lg:p-5 lg:shadow-kartu lg:last:border-b">
+          </Muncul>
+          <Muncul
+            sebagai="li"
+            jedaLaptop={150}
+            className="flex items-center gap-4 border-b border-garis-pemisah py-3.5 last:border-b-0 lg:flex-1 lg:rounded-panel lg:border lg:bg-putih lg:p-5 lg:shadow-kartu lg:last:border-b"
+          >
             <span
               className="flex size-[52px] flex-none items-center justify-center rounded-tombol bg-hijau-pucat"
               aria-hidden="true"
@@ -144,8 +173,12 @@ export default function Beranda() {
                 Buka kartu untuk dicetak
               </a>
             </span>
-          </li>
-          <li className="flex items-center gap-4 border-b border-garis-pemisah py-3.5 last:border-b-0 lg:flex-1 lg:rounded-panel lg:border lg:bg-putih lg:p-5 lg:shadow-kartu lg:last:border-b">
+          </Muncul>
+          <Muncul
+            sebagai="li"
+            jedaLaptop={300}
+            className="flex items-center gap-4 border-b border-garis-pemisah py-3.5 last:border-b-0 lg:flex-1 lg:rounded-panel lg:border lg:bg-putih lg:p-5 lg:shadow-kartu lg:last:border-b"
+          >
             <span
               className="flex size-[52px] flex-none items-center justify-center rounded-tombol bg-hijau-pucat"
               aria-hidden="true"
@@ -166,7 +199,7 @@ export default function Beranda() {
               </svg>
             </span>
             <span>Sepotong kecil makanan, terpisah dari yang akan dimakan</span>
-          </li>
+          </Muncul>
         </ul>
       </section>
 

@@ -1,4 +1,5 @@
 import Ikon from './Ikon.jsx';
+import Muncul from './Muncul.jsx';
 
 /** Kerangka halaman di luar halaman gulir: judul di kiri, isi di kanan saat di laptop. */
 export default function HalamanSendiri({
@@ -11,7 +12,7 @@ export default function HalamanSendiri({
 }) {
   return (
     <div className="bagian flex flex-col gap-[18px] py-6 pb-12 lg:grid lg:grid-cols-[349px_minmax(0,1fr)] lg:gap-[72px] lg:py-14">
-      <div>
+      <Muncul>
         {kembali && (
           <a
             href={kembali.href}
@@ -35,11 +36,11 @@ export default function HalamanSendiri({
           {aksi}
         </div>
         {samping && <div className="mt-5 hidden lg:block">{samping}</div>}
-      </div>
-      <div className="flex min-w-0 flex-col gap-4 lg:max-w-[660px]">
+      </Muncul>
+      <Muncul jeda={120} className="flex min-w-0 flex-col gap-4 lg:max-w-[660px]">
         {children}
         {samping && <div className="lg:hidden">{samping}</div>}
-      </div>
+      </Muncul>
     </div>
   );
 }

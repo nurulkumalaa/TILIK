@@ -1,0 +1,62 @@
+/*
+ * Isi yang masuk saat digulir. Tanpa JavaScript tambahan, saat dicetak, atau
+ * saat pengguna mematikan animasi, semua isi langsung terlihat.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-muncul] {
+    --geser: 70px;
+    opacity: 0;
+    will-change: opacity, translate, scale;
+  }
+
+  [data-muncul='bawah'] {
+    translate: 0 var(--geser);
+  }
+
+  [data-muncul='kiri'] {
+    translate: calc(-1 * var(--geser)) 0;
+  }
+
+  [data-muncul='kanan'] {
+    translate: var(--geser) 0;
+  }
+
+  [data-muncul='kecil'] {
+    scale: 0.6;
+  }
+
+  [data-muncul][data-tampil] {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    will-change: auto;
+    transition:
+      opacity 1000ms ease,
+      translate 1000ms var(--ease-halus),
+      scale 1000ms var(--ease-halus);
+    transition-delay: var(--jeda, 0ms);
+  }
+
+  @media (min-width: 1024px) {
+    [data-muncul][data-tampil] {
+      transition-delay: calc(var(--jeda, 0ms) + var(--jeda-laptop, 0ms));
+    }
+  }
+
+  /* Penanda skala baru bergeser setelah hasilnya terlihat. */
+  [data-muncul] .animate-muncul,
+  [data-muncul]:not([data-tampil]) .animate-geser-penanda {
+    animation: none;
+  }
+
+  /* Bercak warna di latar menyusul gerakan gulir. */
+  .bercak {
+    transition: translate 1400ms ease-out;
+  }
+}
+
+.bercak {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, var(--warna), transparent);
+}

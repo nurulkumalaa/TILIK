@@ -134,7 +134,7 @@ Mobile, satu kolom, rata kiri. Menu di bawah layar: Beranda, Uji, Riwayat, Eduka
 
 | Screen | Urutan isi dari atas | Primary action | Komponen |
 |---|---|---|---|
-| Beranda | Strip besar miring di atas emas, judul "Cek dulu, baru santap", kepanjangan TILIK, satu kalimat penjelas, tombol; lalu di atas putih: yang perlu disiapkan, pasang di HP | Mulai uji | StripBesar, Tombol, Daftar |
+| Beranda | Strip besar miring di atas emas, judul "Tilik dulu, baru santap", kepanjangan TILIK, satu kalimat penjelas, tombol; lalu di atas putih: yang perlu disiapkan, pasang di HP | Mulai uji | StripBesar, Tombol, Daftar |
 | Panduan | Judul, 5 langkah bernomor, blok timer, tombol foto, pengingat membuang potongan uji | Sebelum waktu habis: Mulai hitung waktu. Sesudahnya: Foto strip | Langkah, Timer, Tombol |
 | Foto | Judul, satu kalimat arahan, kamera dengan bingkai 3:2, tombol | Ambil foto | Kamera, Tombol, Pesan |
 | Paskan kotak | Judul, arahan, foto dengan 4 kotak, pesan bila ditolak, tombol | Baca warna | KotakGeser, Pesan, Tombol |
@@ -150,7 +150,7 @@ Beranda                    Hasil
 +----------------------+   +----------------------+
 | TILIK                |   | TILIK                |
 |   /=== strip ======/ |   | Hasil skrining       |
-| Cek dulu,            |   | [! Belum divalidasi ]|
+| Tilik dulu,          |   | [! Belum divalidasi ]|
 | baru santap    (emas)|   | Boraks               |
 | [ Mulai uji       ]  |   | |#| Terindikasi      |
 | [ Langsung foto   ]  |   |     ---|--|----^---  |

@@ -1,5 +1,6 @@
 import BlokHasil from '../komponen/BlokHasil.jsx';
 import Lipatan from '../komponen/Lipatan.jsx';
+import Muncul from '../komponen/Muncul.jsx';
 import SimpanHasil from '../komponen/SimpanHasil.jsx';
 import Tombol from '../komponen/Tombol.jsx';
 import { useSesi } from '../data/KonteksSesi.js';
@@ -52,22 +53,33 @@ export default function Hasil({ hasil, onUjiLagi }) {
       className="bagian flex flex-col gap-4 pt-6 pb-12 md:pt-8 lg:grid lg:grid-cols-[349px_minmax(0,560px)] lg:gap-[72px] lg:py-14"
       aria-labelledby="judul-hasil"
     >
-      <h2 id="judul-hasil" className="judul-bagian" data-judul tabIndex={-1}>
+      <Muncul
+        sebagai="h2"
+        dari="kiri"
+        id="judul-hasil"
+        className="judul-bagian"
+        data-judul
+        tabIndex={-1}
+      >
         Hasil skrining
-      </h2>
+      </Muncul>
       <div className="flex min-w-0 flex-col gap-4">
-        <BlokHasil
-          nama="Boraks"
-          kategori={hasil.zona.boraks.kategori}
-          skor={hasil.zona.boraks.skor}
-          titik={kalibrasi.zona.boraks.titik}
-        />
-        <BlokHasil
-          nama="Formalin"
-          kategori={hasil.zona.formalin.kategori}
-          skor={hasil.zona.formalin.skor}
-          titik={kalibrasi.zona.formalin.titik}
-        />
+        <Muncul>
+          <BlokHasil
+            nama="Boraks"
+            kategori={hasil.zona.boraks.kategori}
+            skor={hasil.zona.boraks.skor}
+            titik={kalibrasi.zona.boraks.titik}
+          />
+        </Muncul>
+        <Muncul jeda={150}>
+          <BlokHasil
+            nama="Formalin"
+            kategori={hasil.zona.formalin.kategori}
+            skor={hasil.zona.formalin.skor}
+            titik={kalibrasi.zona.formalin.titik}
+          />
+        </Muncul>
         {tersedia && <SimpanHasil hasil={hasil} />}
         <Tombol jenis="kedua" onClick={onUjiLagi}>
           Uji lagi

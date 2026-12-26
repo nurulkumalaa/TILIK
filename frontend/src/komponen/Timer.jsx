@@ -4,6 +4,7 @@ import { WAKTU_TUNGGU_DETIK } from '../config.js';
 import {
   bacaWaktuTarget,
   formatMenitDetik,
+  hapusWaktuTarget,
   simpanWaktuTarget,
   sisaDetik,
 } from '../lib/timer.js';
@@ -13,6 +14,7 @@ const INTERVAL_PERBARUI_MS = 250;
 export default function Timer({ onKeadaan }) {
   const [waktuTarget, setWaktuTarget] = useState(() => bacaWaktuTarget());
   const [sekarang, setSekarang] = useState(() => Date.now());
+  const [tanyaBatal, setTanyaBatal] = useState(false);
 
   const lamaMs = WAKTU_TUNGGU_DETIK * 1000;
   const sisa =
@@ -48,6 +50,13 @@ export default function Timer({ onKeadaan }) {
     simpanWaktuTarget(target);
     setSekarang(Date.now());
     setWaktuTarget(target);
+    setTanyaBatal(false);
+  }
+
+  function kembaliKeAwal() {
+    hapusWaktuTarget();
+    setWaktuTarget(null);
+    setTanyaBatal(false);
   }
 
   const sisaMs = waktuTarget === null ? lamaMs : Math.max(0, waktuTarget - sekarang);
@@ -56,9 +65,8 @@ export default function Timer({ onKeadaan }) {
   return (
     <section
       aria-label="Penghitung waktu"
-      className={`flex flex-col gap-4 rounded-panel p-5 transition-colors duration-500 lg:gap-6 lg:p-8 ${
-        keadaan === 'selesai' ? 'bg-emas' : 'bg-emas-pucat'
-      }`}
+      className={`flex flex-col gap-4 rounded-panel p-5 transition-colors duration-500 lg:gap-6 lg:p-8 ${keadaan === 'selesai' ? 'bg-emas' : 'bg-emas-pucat'
+        }`}
     >
       <div className="flex items-end justify-between gap-4">
         <span className="text-timer tracking-[-0.03em] tabular-nums">
@@ -84,7 +92,7 @@ export default function Timer({ onKeadaan }) {
           Waktu habis. Foto strip sekarang.
         </p>
       )}
-      {keadaan === 'siap' ? (
+      {keadaan === 'siap' && (
         <Tombol onClick={mulai}>
           <svg
             className="flex-none"
@@ -101,8 +109,28 @@ export default function Timer({ onKeadaan }) {
           </svg>
           Mulai hitung waktu
         </Tombol>
-      ) : (
-        <Tombol jenis="kedua" onClick={mulai}>
+      )}
+      {keadaan === 'berjalan' && !tanyaBatal && (
+        <Tombol jenis="kedua" onClick={() => setTanyaBatal(true)}>
+          Batalkan
+        </Tombol>
+      )}
+      {keadaan === 'berjalan' && tanyaBatal && (
+        <div role="group" aria-labelledby="tanya-batal" className="flex flex-col gap-3">
+          <p id="tanya-batal">
+            <strong className="block">Batalkan hitungan?</strong>
+            Kalau strip sudah menempel, ulangi dengan strip baru.
+          </p>
+          <Tombol autoFocus onClick={() => setTanyaBatal(false)}>
+            Lanjut menghitung
+          </Tombol>
+          <Tombol jenis="hapus" onClick={kembaliKeAwal}>
+            Ya, batalkan
+          </Tombol>
+        </div>
+      )}
+      {keadaan === 'selesai' && (
+        <Tombol jenis="kedua" onClick={kembaliKeAwal}>
           Ulangi waktu
         </Tombol>
       )}

@@ -30,6 +30,11 @@
   --strip-formalin-berubah: #C83576;
   --strip-abu: #808080;
 
+  /* Bercak latar yang bergerak saat digulir */
+  --bercak-kuning: #FEF0BF;
+  --bercak-merah-muda: #FBE3EA;
+  --bercak-hijau: #DDEDE1;
+
   /* Huruf */
   --font-utama: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', sans-serif;
 

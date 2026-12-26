@@ -10,6 +10,7 @@ import Privasi from './halaman/Privasi.jsx';
 import Riwayat from './halaman/Riwayat.jsx';
 import Scan from './halaman/Scan.jsx';
 import BarAtas from './komponen/BarAtas.jsx';
+import LatarGerak from './komponen/LatarGerak.jsx';
 import { useSesi } from './data/KonteksSesi.js';
 import {
   BAGIAN,
@@ -189,8 +190,10 @@ export default function App() {
 
   return (
     <>
+      <LatarGerak />
       <BarAtas aktif={halaman ? 'riwayat' : aktif} riwayat={tersedia} />
-      <main>
+      {/* Isi yang masuk dari samping tidak boleh melebarkan halaman. */}
+      <main className="overflow-x-clip">
         {/* Disembunyikan, bukan dilepas, supaya hasil dan timer tidak hilang. */}
         <div hidden={Boolean(halaman)}>
           <Beranda />

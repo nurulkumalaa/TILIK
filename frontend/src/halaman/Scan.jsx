@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import IkonKamera from '../komponen/IkonKamera.jsx';
 import Kamera from '../komponen/Kamera.jsx';
 import KotakGeser from '../komponen/KotakGeser.jsx';
+import Muncul from '../komponen/Muncul.jsx';
 import Pesan from '../komponen/Pesan.jsx';
 import Tombol from '../komponen/Tombol.jsx';
 import kalibrasi from '../data/kalibrasi.json';
@@ -130,13 +131,13 @@ export default function Scan({ onHasil, onBuangHasil }) {
       className="bagian flex flex-col gap-4 pt-6 pb-12 md:pt-8 lg:grid lg:grid-cols-[349px_minmax(0,560px)] lg:gap-[72px] lg:py-14"
       aria-labelledby="judul-foto"
     >
-      <div className="flex flex-col gap-4">
+      <Muncul dari="kiri" className="flex flex-col gap-4">
         <h2 id="judul-foto" className="judul-bagian" data-judul tabIndex={-1}>
           {foto ? 'Paskan kotak' : 'Foto strip'}
         </h2>
         <p>{foto ? ARAHAN_PASKAN : ARAHAN_AWAL}</p>
-      </div>
-      <div className="flex min-w-0 flex-col gap-4">
+      </Muncul>
+      <Muncul dari="kanan" jedaLaptop={150} className="flex min-w-0 flex-col gap-4">
         <input
           ref={masukanRef}
           type="file"
@@ -179,7 +180,7 @@ export default function Scan({ onHasil, onBuangHasil }) {
             )}
           </>
         )}
-      </div>
+      </Muncul>
     </section>
   );
 }

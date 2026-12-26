@@ -15,28 +15,20 @@ export default function Lipatan({
         }
       >
         <span>{judul}</span>
-        {edukasi && (
-          <svg
-            className="lipatan__ikon"
-            aria-hidden="true"
-            viewBox="0 0 20 20"
-            width="20"
-            height="20"
-          >
-            <path
-              className="lipatan__datar"
-              d="M2 10 H18"
-              stroke="currentColor"
-              strokeWidth="3"
-            />
-            <path
-              className="lipatan__tegak"
-              d="M10 2 V18"
-              stroke="currentColor"
-              strokeWidth="3"
-            />
-          </svg>
-        )}
+        <svg
+          className="lipatan__ikon"
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        >
+          <path className="lipatan__datar" d="M3 10 H17" />
+          <path className="lipatan__tegak" d="M10 3 V17" />
+        </svg>
       </summary>
       <div className="lipatan__isi">{children}</div>
     </details>

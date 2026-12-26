@@ -66,8 +66,10 @@ export default function App() {
           <header className="kepala">
             <div className="kepala__isi">
               <div className="merek">
-                <Logo />
-                <div className="merek__nama">{NAMA_PRODUK}</div>
+                <div className="merek__nama">
+                  <Logo />
+                  <span>{NAMA_PRODUK}</span>
+                </div>
               </div>
               <Menu rute={rute} />
             </div>

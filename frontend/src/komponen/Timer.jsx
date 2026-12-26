@@ -73,6 +73,20 @@ export default function Timer({ onKeadaan }) {
           className="tombol tombol--utama timer__tombol"
           onClick={mulai}
         >
+          <svg
+            className="tombol__ikon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M7 5 L19 12 L7 19 Z" fill="currentColor" />
+          </svg>
           Mulai hitung waktu
         </button>
       ) : (

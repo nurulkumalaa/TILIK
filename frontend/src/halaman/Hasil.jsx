@@ -3,8 +3,9 @@ import Lipatan from '../komponen/Lipatan.jsx';
 import Pesan from '../komponen/Pesan.jsx';
 import kalibrasi from '../data/kalibrasi.json';
 
+const PEMBUKA_BELUM_VALIDASI = 'Belum divalidasi.';
 const PESAN_BELUM_VALIDASI =
-  'Belum divalidasi. Acuan warnanya masih dari jurnal, bukan dari strip TILIK. Jangan pakai hasil ini untuk menilai makanan.';
+  'Acuan warnanya masih dari jurnal, bukan dari strip TILIK. Jangan pakai hasil ini untuk menilai makanan.';
 
 function teksRgb(rgb) {
   return rgb ? `RGB ${rgb.join(', ')}` : 'tidak tersedia';
@@ -55,7 +56,9 @@ export default function Hasil({ hasil }) {
       {adaHasil ? (
         <>
           {!kalibrasi.tervalidasi && (
-            <Pesan jenis="peringatan">{PESAN_BELUM_VALIDASI}</Pesan>
+            <Pesan jenis="peringatan">
+              <strong>{PEMBUKA_BELUM_VALIDASI}</strong> {PESAN_BELUM_VALIDASI}
+            </Pesan>
           )}
           <BlokHasil
             nama="Boraks"

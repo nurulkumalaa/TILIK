@@ -1,29 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import Scan from './halaman/Scan.jsx';
 
 function bacaRute() {
   return window.location.hash.replace(/^#/, '') || '/scan';
 }
 
+function arahkanKeScan() {
+  if (bacaRute() !== '/scan') {
+    window.location.hash = '#/scan';
+  }
+}
+
 export default function App() {
-  const [rute, setRute] = useState(bacaRute);
-
   useEffect(() => {
-    if (!window.location.hash) {
-      window.location.hash = '#/scan';
-    }
-
-    const saatUbah = () => setRute(bacaRute());
-    window.addEventListener('hashchange', saatUbah);
-    return () => window.removeEventListener('hashchange', saatUbah);
+    arahkanKeScan();
+    window.addEventListener('hashchange', arahkanKeScan);
+    return () => window.removeEventListener('hashchange', arahkanKeScan);
   }, []);
 
-  if (rute === '/scan') {
-    return (
-      <main className="halaman">
-        <h1>Foto strip</h1>
-      </main>
-    );
-  }
-
-  return null;
+  return <Scan />;
 }

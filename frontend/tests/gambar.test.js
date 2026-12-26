@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   NAMA_KOTAK,
   batasiKotak,
+  hitungPotonganKamera,
   posisiAwalKotak,
 } from '../src/lib/gambar.js';
 
@@ -85,6 +86,30 @@ test('kotak tidak keluar dari foto pada berbagai ukuran', () => {
       assert.ok(y >= setengah && y <= tinggi - setengah, `${label} sumbu y`);
     }
   }
+});
+
+test('potongan 3:2 di tengah video 1920 x 1080', () => {
+  const hasil = hitungPotonganKamera(1920, 1080);
+  dekat(hasil.kiri, 150, 'kiri');
+  dekat(hasil.atas, 0, 'atas');
+  dekat(hasil.lebar, 1620, 'lebar');
+  dekat(hasil.tinggi, 1080, 'tinggi');
+});
+
+test('potongan 3:2 di tengah video 1080 x 1920', () => {
+  const hasil = hitungPotonganKamera(1080, 1920);
+  dekat(hasil.kiri, 0, 'kiri');
+  dekat(hasil.atas, 600, 'atas');
+  dekat(hasil.lebar, 1080, 'lebar');
+  dekat(hasil.tinggi, 720, 'tinggi');
+});
+
+test('potongan 3:2 di tengah video 640 x 480', () => {
+  const hasil = hitungPotonganKamera(640, 480);
+  dekat(hasil.kiri, 0, 'kiri');
+  dekat(hasil.atas, 80 / 3, 'atas');
+  dekat(hasil.lebar, 640, 'lebar');
+  dekat(hasil.tinggi, 1280 / 3, 'tinggi');
 });
 
 test('batasiKotak menjaga kotak tetap di dalam foto', () => {

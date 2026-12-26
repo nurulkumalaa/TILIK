@@ -111,6 +111,30 @@ export function ukuranKanvas(lebar, tinggi) {
   };
 }
 
+/**
+ * Potongan 3:2 terbesar di tengah bingkai video.
+ * @param {number} lebar
+ * @param {number} tinggi
+ */
+export function hitungPotonganKamera(lebar, tinggi) {
+  if (lebar / tinggi > RASIO_KARTU) {
+    const lebarPotongan = tinggi * RASIO_KARTU;
+    return {
+      kiri: (lebar - lebarPotongan) / 2,
+      atas: 0,
+      lebar: lebarPotongan,
+      tinggi,
+    };
+  }
+  const tinggiPotongan = lebar / RASIO_KARTU;
+  return {
+    kiri: 0,
+    atas: (tinggi - tinggiPotongan) / 2,
+    lebar,
+    tinggi: tinggiPotongan,
+  };
+}
+
 function dekodeLewatImg(file) {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
@@ -147,6 +171,33 @@ function kanvasKeBlob(kanvas) {
   });
 }
 
+async function sumberKeFoto(sumber, potongan) {
+  const ukuran = ukuranKanvas(potongan.lebar, potongan.tinggi);
+  const kanvas = document.createElement('canvas');
+  kanvas.width = ukuran.lebar;
+  kanvas.height = ukuran.tinggi;
+  const konteks = kanvas.getContext('2d');
+  if (!konteks) throw new Error(PESAN_FOTO.RUSAK);
+  konteks.drawImage(
+    sumber,
+    potongan.kiri,
+    potongan.atas,
+    potongan.lebar,
+    potongan.tinggi,
+    0,
+    0,
+    ukuran.lebar,
+    ukuran.tinggi,
+  );
+  const blob = await kanvasKeBlob(kanvas);
+  return {
+    url: URL.createObjectURL(blob),
+    lebar: ukuran.lebar,
+    tinggi: ukuran.tinggi,
+    kanvas,
+  };
+}
+
 /**
  * Memeriksa file, membaca foto sesuai arah EXIF, lalu menggambarnya ke kanvas
  * dengan sisi terpanjang maksimal 1600 px. Foto hanya hidup di memori.
@@ -165,23 +216,30 @@ export async function bacaFoto(file) {
   }
 
   try {
-    const ukuran = ukuranKanvas(sumber.width, sumber.height);
-    const kanvas = document.createElement('canvas');
-    kanvas.width = ukuran.lebar;
-    kanvas.height = ukuran.tinggi;
-    const konteks = kanvas.getContext('2d');
-    if (!konteks) throw new Error(PESAN_FOTO.RUSAK);
-    konteks.drawImage(sumber, 0, 0, ukuran.lebar, ukuran.tinggi);
-    const blob = await kanvasKeBlob(kanvas);
-    return {
-      url: URL.createObjectURL(blob),
-      lebar: ukuran.lebar,
-      tinggi: ukuran.tinggi,
-      kanvas,
-    };
+    return await sumberKeFoto(sumber, {
+      kiri: 0,
+      atas: 0,
+      lebar: sumber.width,
+      tinggi: sumber.height,
+    });
   } finally {
     if (typeof sumber.close === 'function') sumber.close();
   }
+}
+
+/**
+ * Mengambil potongan 3:2 di tengah gambar video sebagai foto di memori.
+ * @param {HTMLVideoElement} video
+ * @returns {Promise<{url: string, lebar: number, tinggi: number, kanvas: HTMLCanvasElement}>}
+ */
+export async function fotoDariVideo(video) {
+  if (!video || !video.videoWidth || !video.videoHeight) {
+    throw new Error(PESAN_FOTO.RUSAK);
+  }
+  return sumberKeFoto(
+    video,
+    hitungPotonganKamera(video.videoWidth, video.videoHeight),
+  );
 }
 
 /**

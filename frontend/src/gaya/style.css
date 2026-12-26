@@ -198,6 +198,56 @@ a {
   max-width: 560px;
 }
 
+.kamera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spasi-16);
+}
+
+.kamera__bingkai {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--tinta);
+  outline: 1px solid var(--garis-pemisah);
+  outline-offset: -1px;
+}
+
+.kamera__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.kamera__panduan {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 88%;
+  aspect-ratio: 3 / 2;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--tinta);
+  outline: 2px solid var(--putih);
+  pointer-events: none;
+}
+
+.kamera__status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spasi-16);
+  background: var(--tinta);
+  color: var(--putih);
+  text-align: center;
+}
+
 .kotak-geser {
   position: relative;
   width: 100%;

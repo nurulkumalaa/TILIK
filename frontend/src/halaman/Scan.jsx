@@ -3,13 +3,22 @@ import Kamera from '../komponen/Kamera.jsx';
 import KotakGeser from '../komponen/KotakGeser.jsx';
 import Pesan from '../komponen/Pesan.jsx';
 import Tombol from '../komponen/Tombol.jsx';
-import { PESAN_FOTO, bacaFoto, posisiAwalKotak } from '../lib/gambar.js';
+import kalibrasi from '../data/kalibrasi.json';
+import {
+  PESAN_FOTO,
+  ambilPikselKotak,
+  bacaFoto,
+  hitungGeometri,
+  posisiAwalKotak,
+} from '../lib/gambar.js';
+import { PESAN_FOTO_DITOLAK } from '../lib/teks.js';
+import { analisisWarna } from '../lib/warna.js';
 
 const ARAHAN_AWAL = 'Letakkan strip di atas kartu acuan, lalu foto seluruh kartu.';
 const ARAHAN_PASKAN =
   'Pastikan tiap kotak berada di dalam bagian kartu dengan nama yang sama. Geser bila belum pas.';
 
-export default function Scan() {
+export default function Scan({ onHasil }) {
   const [foto, setFoto] = useState(null);
   const [posisi, setPosisi] = useState(null);
   const [kameraAktif, setKameraAktif] = useState(false);
@@ -48,7 +57,22 @@ export default function Scan() {
   }
 
   function ubahKotak(nama, titik) {
+    setPesan('');
     setPosisi((lama) => ({ ...lama, [nama]: titik }));
+  }
+
+  function bacaWarna() {
+    if (!foto || !posisi) return;
+    const { sisiKotak } = hitungGeometri(foto.lebar, foto.tinggi);
+    const piksel = ambilPikselKotak(foto.kanvas, posisi, sisiKotak);
+    const hasil = analisisWarna(piksel, kalibrasi);
+    if (!hasil.lolos) {
+      setPesan(PESAN_FOTO_DITOLAK[hasil.sebab] || '');
+      return;
+    }
+    setPesan('');
+    onHasil(hasil);
+    window.location.hash = '#/hasil';
   }
 
   function bukaPemilih() {
@@ -88,7 +112,7 @@ export default function Scan() {
 
   return (
     <main className="halaman scan">
-      <h1>{foto ? 'Paskan kotak' : 'Foto strip'}</h1>
+      <h1 tabIndex={-1}>{foto ? 'Paskan kotak' : 'Foto strip'}</h1>
       <p className="scan__arahan">{foto ? ARAHAN_PASKAN : ARAHAN_AWAL}</p>
       <Pesan>{pesan}</Pesan>
       <input
@@ -101,6 +125,9 @@ export default function Scan() {
       {foto && posisi ? (
         <>
           <KotakGeser foto={foto} posisi={posisi} onUbahKotak={ubahKotak} />
+          <Tombol className="tombol--penuh" onClick={bacaWarna}>
+            Baca warna
+          </Tombol>
           <Tombol jenis="kedua" className="tombol--penuh" onClick={fotoUlang}>
             Foto ulang
           </Tombol>

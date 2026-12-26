@@ -78,7 +78,11 @@ export default function Kamera({ onAmbil, onBatal, onGagal }) {
       try {
         stream = await navigator.mediaDevices.getUserMedia({
           audio: false,
-          video: { facingMode: { ideal: 'environment' } },
+          video: {
+            facingMode: { ideal: 'environment' },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 },
+          },
         });
       } catch (galat) {
         if (!dibatalkan) onGagalRef.current(pesanGagalKamera(galat));
@@ -179,6 +183,7 @@ export default function Kamera({ onAmbil, onBatal, onGagal }) {
           autoPlay
           playsInline
           muted
+          disablePictureInPicture
           aria-label="Pratinjau kamera"
           onLoadedData={cekSiap}
           onCanPlay={cekSiap}

@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { EDUKASI } from '../src/data/edukasi.js';
 
-test('setiap edukasi punya tanya, jawab, dan sumber', () => {
+test('setiap edukasi punya tanya dan jawab', () => {
   assert.equal(EDUKASI.length, 5);
   for (const butir of EDUKASI) {
-    for (const bagian of ['tanya', 'jawab', 'sumber']) {
+    for (const bagian of ['tanya', 'jawab']) {
       assert.equal(typeof butir[bagian], 'string', `${bagian} harus teks`);
       assert.ok(butir[bagian].trim().length > 0, `${bagian} tidak boleh kosong`);
     }
@@ -15,7 +15,7 @@ test('setiap edukasi punya tanya, jawab, dan sumber', () => {
 
 test('tidak ada kata aman di edukasi', () => {
   for (const butir of EDUKASI) {
-    for (const teks of [butir.tanya, butir.jawab, butir.sumber]) {
+    for (const teks of [butir.tanya, butir.jawab]) {
       assert.doesNotMatch(teks, /aman/i);
     }
   }

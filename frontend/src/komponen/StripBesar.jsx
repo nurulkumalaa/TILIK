@@ -5,7 +5,7 @@ export default function StripBesar() {
   return (
     <>
       <svg
-        className="strip-besar strip-besar--hp"
+        className="mt-[18px] h-auto w-full max-w-[350px] rounded-gambar tab:max-w-[520px] lg:hidden"
         role="img"
         aria-label={LABEL_STRIP}
         viewBox="0 0 350 212"
@@ -27,13 +27,7 @@ export default function StripBesar() {
             <rect x="30" y="18.6" width="108" height="69.4" rx="6.2" />
           </clipPath>
           <g clipPath="url(#strip-hp-boraks)">
-            <rect
-              x="30"
-              y="18.6"
-              width="108"
-              height="69.4"
-              fill="var(--strip-boraks)"
-            />
+            <rect x="30" y="18.6" width="108" height="69.4" fill="var(--strip-boraks)" />
             <path
               d="M30 88 V61.7 C53.8 46.4 68.9 75.5 92.6 53.3 S125 39.4 138 49.2 V88 Z"
               fill="var(--strip-boraks-berubah)"
@@ -55,28 +49,16 @@ export default function StripBesar() {
               fill="var(--strip-formalin-berubah)"
             />
           </g>
-          <text
-            x="30"
-            y="110.4"
-            fontSize="16.7"
-            fontWeight="700"
-            fill="var(--tinta)"
-          >
+          <text x="30" y="110.4" fontSize="16.7" fontWeight="700" fill="var(--tinta)">
             Boraks
           </text>
-          <text
-            x="162"
-            y="110.4"
-            fontSize="16.7"
-            fontWeight="700"
-            fill="var(--tinta)"
-          >
+          <text x="162" y="110.4" fontSize="16.7" fontWeight="700" fill="var(--tinta)">
             Formalin
           </text>
         </g>
       </svg>
       <svg
-        className="strip-besar strip-besar--laptop"
+        className="hidden h-auto w-full lg:block"
         role="img"
         aria-label={LABEL_STRIP}
         viewBox="0 0 620 520"
@@ -98,13 +80,7 @@ export default function StripBesar() {
             <rect x="55" y="34" width="198" height="128" rx="11" />
           </clipPath>
           <g clipPath="url(#strip-laptop-boraks)">
-            <rect
-              x="55"
-              y="34"
-              width="198"
-              height="128"
-              fill="var(--strip-boraks)"
-            />
+            <rect x="55" y="34" width="198" height="128" fill="var(--strip-boraks)" />
             <path
               d="M55 162 V112 C98.8 84 126.7 138 172.2 97.7 S231.6 72.4 253 90.3 V162 Z"
               fill="var(--strip-boraks-berubah)"
@@ -114,34 +90,16 @@ export default function StripBesar() {
             <rect x="297" y="34" width="198" height="128" rx="11" />
           </clipPath>
           <g clipPath="url(#strip-laptop-formalin)">
-            <rect
-              x="297"
-              y="34"
-              width="198"
-              height="128"
-              fill="var(--strip-formalin)"
-            />
+            <rect x="297" y="34" width="198" height="128" fill="var(--strip-formalin)" />
             <path
               d="M297 162 V112 C340.8 84 368.7 138 414.2 97.7 S473.6 72.4 495 90.3 V162 Z"
               fill="var(--strip-formalin-berubah)"
             />
           </g>
-          <text
-            x="55"
-            y="203"
-            fontSize="30"
-            fontWeight="700"
-            fill="var(--tinta)"
-          >
+          <text x="55" y="203" fontSize="30" fontWeight="700" fill="var(--tinta)">
             Boraks
           </text>
-          <text
-            x="297"
-            y="203"
-            fontSize="30"
-            fontWeight="700"
-            fill="var(--tinta)"
-          >
+          <text x="297" y="203" fontSize="30" fontWeight="700" fill="var(--tinta)">
             Formalin
           </text>
         </g>

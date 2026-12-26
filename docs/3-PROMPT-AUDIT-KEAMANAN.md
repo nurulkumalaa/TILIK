@@ -33,7 +33,7 @@ Lalu periksa risiko khusus TILIK:
 11. Apakah ada permintaan jaringan yang membawa foto? Apakah hasil hanya terkirim ke Supabase, dan hanya setelah pengguna login lalu menekan Simpan? Buktikan dari tab Network dan kode.
 12. Apakah kamera benar-benar berhenti setelah foto diambil dan saat pindah halaman?
 13. Setelah kalibrasi diperbarui, berapa lama service worker masih memakai kalibrasi lama? Apakah hasil lama tetap menunjukkan versinya?
-14. Apakah status "Belum divalidasi" bisa hilang tanpa sengaja?
+14. Apakah `tervalidasi` bisa menjadi `true` tanpa sengaja?
 15. Apakah Content-Security-Policy, Permissions-Policy (`camera=(self)`), dan `frame-ancestors 'none'` terpasang di hosting?
 16. Siapa yang memegang domain di QR, dan apa yang terjadi bila domainnya habis masa berlaku?
 

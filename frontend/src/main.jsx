@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/plus-jakarta-sans';
 import './gaya/token.css';
-import './gaya/style.css';
+import './gaya/tailwind.css';
 import { mulaiPasang } from './lib/pasang.js';
 import App from './App.jsx';
 

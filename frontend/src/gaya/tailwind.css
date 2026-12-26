@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+@import './cara-kerja.css' layer(components);
+
+/*
+ * Nilai aslinya ada di token.css. Warna bawaan Tailwind dimatikan, jadi yang
+ * bisa dipakai hanya warna TILIK.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-latar: var(--latar);
+  --color-putih: var(--putih);
+  --color-tinta: var(--tinta);
+  --color-tinta-redup: var(--tinta-redup);
+  --color-hijau-tua: var(--hijau-tua);
+  --color-hijau-pucat: var(--hijau-pucat);
+  --color-emas: var(--emas);
+  --color-emas-pucat: var(--emas-pucat);
+  --color-merah: var(--merah);
+  --color-merah-terang: var(--merah-terang);
+  --color-merah-pucat: var(--merah-pucat);
+  --color-oranye: var(--oranye);
+  --color-oranye-pucat: var(--oranye-pucat);
+  --color-teks-peringatan: var(--teks-peringatan);
+  --color-garis: var(--garis);
+  --color-garis-pemisah: var(--garis-pemisah);
+  --color-garis-tombol: var(--garis-tombol);
+  --color-garis-langkah: var(--garis-langkah);
+
+  --font-sans: var(--font-utama);
+
+  --text-kecil: var(--ukuran-kecil);
+  --text-kecil--line-height: var(--tinggi-kecil);
+  --text-isi: var(--ukuran-isi);
+  --text-isi--line-height: var(--tinggi-isi);
+  --text-subjudul: var(--ukuran-subjudul);
+  --text-subjudul--line-height: var(--tinggi-subjudul);
+  --text-subjudul--font-weight: var(--tebal-subjudul);
+  --text-hasil: var(--ukuran-hasil);
+  --text-hasil--line-height: var(--tinggi-hasil);
+  --text-hasil--font-weight: var(--tebal-hasil);
+  --text-judul: var(--ukuran-judul);
+  --text-judul--line-height: var(--tinggi-judul);
+  --text-judul--font-weight: var(--tebal-judul);
+  --text-timer: var(--ukuran-timer);
+  --text-timer--line-height: var(--tinggi-timer);
+  --text-timer--font-weight: var(--tebal-timer);
+  --text-pembuka: var(--ukuran-pembuka);
+  --text-pembuka--line-height: var(--tinggi-pembuka);
+  --text-pembuka--font-weight: var(--tebal-pembuka);
+
+  --radius-panel: var(--radius-kartu);
+  --radius-tombol: var(--radius-kontrol);
+  --radius-gambar: var(--radius-strip);
+  --radius-pembuka: var(--radius-beranda);
+
+  --shadow-kartu: 0 1px 2px rgb(38 48 43 / 0.05), 0 6px 18px rgb(38 48 43 / 0.05);
+
+  --ease-halus: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@theme {
+  /* Tablet kecil. md (768) dan lg (1024) bawaan Tailwind. */
+  --breakpoint-tab: 600px;
+
+  --animate-muncul: muncul 480ms var(--ease-halus) backwards;
+  --animate-geser-penanda: geser-penanda 1000ms 350ms var(--ease-halus) backwards;
+
+  @keyframes muncul {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes geser-penanda {
+    from {
+      left: 0%;
+    }
+  }
+}
+
+@layer base {
+  html {
+    /* Tinggi bar atas, supaya judul dan fokus tidak tertutup. */
+    scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px));
+    interpolate-size: allow-keywords;
+  }
+
+  body {
+    @apply min-h-screen bg-latar text-isi text-tinta;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--hijau-tua);
+    outline-offset: 3px;
+  }
+
+  /* Judul menerima fokus dari menu, bukan dari tombol Tab. */
+  [data-judul]:focus,
+  [data-judul]:focus-visible {
+    outline: none;
+  }
+
+  /* Lipatan membuka halus di browser yang mendukung, langsung di yang lain. */
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 280ms ease,
+      content-visibility 280ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after,
+    ::details-content {
+      animation-delay: 0s !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-delay: 0s !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Kartu putih yang dipakai di banyak tempat. */
+@utility kartu {
+  @apply rounded-panel border border-garis-pemisah bg-putih shadow-kartu;
+}
+
+/* Lebar dan jarak setiap bagian halaman. */
+@utility bagian {
+  @apply mx-auto w-full px-5 tab:max-w-[560px] lg:max-w-[1160px] lg:px-10;
+}
+
+@utility judul-bagian {
+  @apply text-judul lg:text-[48px] lg:leading-[52px];
+}

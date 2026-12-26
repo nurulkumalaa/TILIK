@@ -1,5 +1,8 @@
 import { useState } from 'react';
+import IkonKamera from '../komponen/IkonKamera.jsx';
+import Pesan from '../komponen/Pesan.jsx';
 import Timer from '../komponen/Timer.jsx';
+import Tombol from '../komponen/Tombol.jsx';
 
 const LANGKAH = [
   {
@@ -29,57 +32,54 @@ export default function Panduan() {
   const waktuHabis = keadaanTimer === 'selesai';
 
   return (
-    <main className="halaman panduan">
-      <h1 className="panduan__judul" tabIndex={-1}>
+    <section
+      id="panduan"
+      aria-labelledby="judul-panduan"
+      className="bagian pt-8 pb-6 lg:py-14 lg:text-lg lg:leading-7"
+    >
+      <h2
+        id="judul-panduan"
+        className="judul-bagian mb-5 lg:mb-4"
+        data-judul
+        tabIndex={-1}
+      >
         Cara menguji
-      </h1>
-      <div className="panduan__isi">
-        <ol className="panduan__langkah">
+      </h2>
+      <div className="flex flex-col lg:grid lg:grid-cols-[34px_minmax(0,1fr)_minmax(0,380px)] lg:items-start lg:gap-x-6">
+        <ol className="lg:contents">
           {LANGKAH.map((langkah, indeks) => {
             const nomor = indeks + 1;
             const terakhir = indeks === LANGKAH.length - 1;
             return (
-              <li key={langkah.judul} className="panduan__langkah-item">
-                <span className="panduan__rel">
-                  <span className="panduan__nomor">{nomor}</span>
+              <li key={langkah.judul} className="flex gap-4 lg:contents">
+                <span className="flex w-[34px] flex-none flex-col items-center lg:col-start-1 lg:self-stretch">
+                  <span className="flex size-[34px] flex-none items-center justify-center rounded-full bg-hijau-tua font-extrabold text-putih lg:size-9">
+                    {nomor}
+                  </span>
                   {!terakhir && (
-                    <span className="panduan__garis" aria-hidden="true" />
+                    <span className="w-0.5 flex-1 bg-garis-langkah" aria-hidden="true" />
                   )}
                 </span>
-                <div className="panduan__isi-langkah">
-                  <div className="panduan__teks">
-                    <strong>{langkah.judul}</strong>
-                    <br />
-                    <span className="panduan__keterangan">{langkah.isi}</span>
+                <div
+                  className={`min-w-0 flex-1 pt-1 lg:contents ${terakhir ? '' : 'pb-6'}`}
+                >
+                  <div
+                    className={`min-w-0 lg:col-start-2 lg:pt-1 ${terakhir ? '' : 'lg:pb-6'}`}
+                  >
+                    <strong className="block font-bold">{langkah.judul}</strong>
+                    <span className="text-tinta-redup">{langkah.isi}</span>
                   </div>
                   {nomor === 4 && (
-                    <div className="panduan__sisi panduan__sisi--timer">
+                    <div className="mt-4 min-w-0 lg:col-start-3 lg:row-[1/span_3] lg:mt-0">
                       <Timer onKeadaan={setKeadaanTimer} />
                     </div>
                   )}
                   {nomor === 5 && (
-                    <div className="panduan__sisi panduan__sisi--foto">
-                      <a
-                        className={`tombol ${waktuHabis ? 'tombol--utama' : 'tombol--kedua'} panduan__foto`}
-                        href="#/scan"
-                      >
-                        <svg
-                          className="tombol__ikon"
-                          aria-hidden="true"
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M4 8 H7.5 L9 5.5 H15 L16.5 8 H20 V19 H4 Z" />
-                          <circle cx="12" cy="13" r="3.4" />
-                        </svg>
+                    <div className="mt-3.5 min-w-0 lg:col-start-3 lg:row-start-4 lg:mt-4">
+                      <Tombol jenis={waktuHabis ? 'utama' : 'kedua'} href="#/scan">
+                        <IkonKamera />
                         Foto strip
-                      </a>
+                      </Tombol>
                     </div>
                   )}
                 </div>
@@ -87,36 +87,14 @@ export default function Panduan() {
             );
           })}
         </ol>
-        <p className="panduan__peringatan">
-          <svg
-            className="ikon-peringatan"
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            width="24"
-            height="24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path
-              d="M12 4 L21 19.5 H3 Z"
-              fill="var(--emas)"
-              stroke="var(--oranye)"
-            />
-            <path
-              d="M12 10 V14 M12 16.8 V17"
-              stroke="var(--teks-peringatan)"
-              strokeWidth="2"
-            />
-          </svg>
-          <span>
-            <strong>Buang makanan yang sudah ditempeli strip.</strong> Jangan
-            dimakan.
-          </span>
-        </p>
+        <Pesan
+          jenis="peringatan"
+          role={undefined}
+          className="mt-6 lg:col-start-3 lg:row-start-5 lg:mt-4"
+        >
+          <strong>Buang makanan yang sudah ditempeli strip.</strong> Jangan dimakan.
+        </Pesan>
       </div>
-    </main>
+    </section>
   );
 }

@@ -39,10 +39,7 @@ export default function KotakGeser({ foto, posisi, onUbahKotak }) {
     if (!geser || geser.id !== peristiwa.pointerId) return;
     const x = geser.titikX + (peristiwa.clientX - geser.awalX) * geser.skalaX;
     const y = geser.titikY + (peristiwa.clientY - geser.awalY) * geser.skalaY;
-    onUbahKotak(
-      geser.nama,
-      batasiKotak({ x, y }, sisiKotak, foto.lebar, foto.tinggi),
-    );
+    onUbahKotak(geser.nama, batasiKotak({ x, y }, sisiKotak, foto.lebar, foto.tinggi));
   }
 
   function akhiriGeser(peristiwa) {
@@ -87,20 +84,21 @@ export default function KotakGeser({ foto, posisi, onUbahKotak }) {
   }
 
   return (
-    <div className="kotak-geser" ref={wadahRef}>
+    <div className="relative w-full select-none" ref={wadahRef}>
       <img
-        className="kotak-geser__foto"
+        className="block h-auto w-full rounded-panel"
         src={foto.url}
         alt="Foto strip yang dipaskan"
         width={foto.lebar}
         height={foto.tinggi}
       />
-      <div className="kotak-geser__lapis">
+      <div className="absolute inset-0">
         {NAMA_KOTAK.map((nama) => (
           <button
             key={nama}
             type="button"
-            className="kotak-geser__kotak"
+            data-kotak={nama}
+            className="absolute -translate-1/2 cursor-grab touch-none before:absolute before:top-1/2 before:left-1/2 before:size-[max(100%,44px)] before:-translate-1/2 active:cursor-grabbing"
             style={gayaKotak(nama)}
             aria-label={`Kotak ${LABEL_KOTAK[nama]}. Geser dengan tombol panah.`}
             onPointerDown={(peristiwa) => mulaiGeser(peristiwa, nama)}
@@ -110,8 +108,14 @@ export default function KotakGeser({ foto, posisi, onUbahKotak }) {
             onLostPointerCapture={akhiriGeser}
             onKeyDown={(peristiwa) => tekanTombol(peristiwa, nama)}
           >
-            <span className="kotak-geser__garis" aria-hidden="true" />
-            <span className="kotak-geser__label" aria-hidden="true">
+            <span
+              className="pointer-events-none absolute inset-0 rounded-sm border-2 border-tinta outline-2 outline-putih"
+              aria-hidden="true"
+            />
+            <span
+              className="pointer-events-none absolute bottom-full left-1/2 h-[22px] -translate-x-1/2 rounded-full bg-tinta px-2.5 text-[13px] leading-[22px] font-bold whitespace-nowrap text-putih"
+              aria-hidden="true"
+            >
               {LABEL_KOTAK[nama]}
             </span>
           </button>

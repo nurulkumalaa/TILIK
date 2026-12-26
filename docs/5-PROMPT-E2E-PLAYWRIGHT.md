@@ -29,7 +29,7 @@ Jelaskan cara menjalankan semuanya dengan bahasa sederhana.
 | 8 | Dua pengguna | A dan B masing-masing hanya melihat datanya | Hasil tertahan milik A tidak masuk ke akun B |
 | 9 | Hapus akun | Akun dan riwayat hilang | Batal di konfirmasi |
 | 10 | Offline | Alur 1 selesai tanpa jaringan, hasil terkirim sekali saat online lagi | Kunjungan pertama tanpa jaringan |
-| 11 | Kejujuran hasil | Peringatan "Belum divalidasi" selalu tampil selama `tervalidasi: false` | Kata "aman" dan "ppm" tidak pernah muncul di hasil utama |
+| 11 | Kejujuran hasil | Setiap hasil memuat kalimat bahwa ini belum membuktikan, atau perlu uji laboratorium | Kata "aman" dan "ppm" tidak pernah muncul di hasil utama |
 
 **Tidak bisa dites secara reliable, jelaskan juga di laporanmu:**
 - Login Google sungguhan. Halamannya milik Google dan menolak browser otomatis. Cek manual.

@@ -96,7 +96,9 @@ export async function simpanHasil(hasil) {
 
 ## 6. CSS
 
-- CSS biasa dengan token dari `2-DESIGN-BRIEF.md` di `gaya/token.css`. Warna hex hanya boleh ada di file itu dan di data kalibrasi.
+- Tailwind CSS v4. Warna, huruf, dan radius tetap dari `gaya/token.css`, disambungkan lewat `@theme` di `gaya/tailwind.css`. Warna bawaan Tailwind dimatikan. Warna hex hanya boleh ada di `token.css` dan di data kalibrasi.
+- Semua komponen memakai class Tailwind. Yang dipakai berulang ada di `gaya/tailwind.css`: `kartu`, `bagian`, dan `judul-bagian`. Tombol dan tautan bertampilan tombol selalu lewat `komponen/Tombol.jsx`.
+- Animasi bertahap boleh punya file sendiri, misalnya `gaya/cara-kerja.css`.
 - Tulis untuk mobile dulu, lalu `min-width` untuk layar lebih lebar.
 - Tidak ada `!important` dan style inline, kecuali nilai yang dihitung (posisi kotak, warna strip).
 - Hijau tidak boleh dipakai di area hasil.

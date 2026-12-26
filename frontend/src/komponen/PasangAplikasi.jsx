@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Tombol from './Tombol.jsx';
 import { ambilStatusPasang, mintaPasang, pantauPasang } from '../lib/pasang.js';
 
 export default function PasangAplikasi() {
@@ -13,10 +14,16 @@ export default function PasangAplikasi() {
   }
 
   return (
-    <section className="pasang" aria-labelledby="judul-pasang">
-      <h2 id="judul-pasang" className="pasang__judul">
+    <section
+      className="mx-5 mt-4 rounded-panel bg-hijau-pucat p-5 tab:mx-auto tab:max-w-[520px] lg:mt-6 lg:w-[calc(100%-80px)] lg:max-w-[1080px]"
+      aria-labelledby="judul-pasang"
+    >
+      <h2
+        id="judul-pasang"
+        className="flex items-center gap-2.5 text-lg leading-[26px] font-extrabold"
+      >
         <svg
-          className="pasang__ikon"
+          className="flex-none"
           aria-hidden="true"
           viewBox="0 0 24 24"
           width="24"
@@ -32,15 +39,15 @@ export default function PasangAplikasi() {
         </svg>
         Pasang TILIK di HP
       </h2>
-      <p className="pasang__isi">
+      <p className="mt-1.5 mb-3.5">
         Setelah dipasang, uji strip bisa dilakukan tanpa internet.
       </p>
       {status.bisaPasang ? (
-        <button type="button" className="pasang__tombol" onClick={mintaPasang}>
+        <Tombol jenis="kedua" className="px-6" onClick={mintaPasang}>
           Pasang
-        </button>
+        </Tombol>
       ) : (
-        <p className="pasang__petunjuk">
+        <p className="font-semibold">
           Tekan tombol Bagikan di browser, lalu pilih Tambah ke Layar Utama.
         </p>
       )}

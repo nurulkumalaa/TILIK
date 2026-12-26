@@ -1,7 +1,7 @@
 export default function Logo() {
   return (
     <svg
-      className="logo"
+      className="flex-none"
       aria-hidden="true"
       viewBox="0 0 28 28"
       width="28"

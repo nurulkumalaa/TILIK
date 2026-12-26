@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import IkonKamera from '../komponen/IkonKamera.jsx';
 import Kamera from '../komponen/Kamera.jsx';
 import KotakGeser from '../komponen/KotakGeser.jsx';
 import Pesan from '../komponen/Pesan.jsx';
@@ -18,18 +19,29 @@ const ARAHAN_AWAL = 'Letakkan strip di atas kartu acuan, lalu foto seluruh kartu
 const ARAHAN_PASKAN =
   'Pastikan tiap kotak berada di dalam bagian kartu dengan nama yang sama. Geser bila belum pas.';
 
-export default function Scan({ onHasil }) {
+export default function Scan({ onHasil, onBuangHasil }) {
   const [foto, setFoto] = useState(null);
   const [posisi, setPosisi] = useState(null);
   const [kameraAktif, setKameraAktif] = useState(false);
   const [pesan, setPesan] = useState('');
   const masukanRef = useRef(null);
   const urutanRef = useRef(0);
+  const bagianRef = useRef(null);
 
   useEffect(() => {
     if (!foto?.url) return undefined;
     return () => URL.revokeObjectURL(foto.url);
   }, [foto]);
+
+  // Kamera tidak boleh menyala saat bagian ini sudah digulir keluar layar.
+  useEffect(() => {
+    if (!kameraAktif) return undefined;
+    const pengamat = new IntersectionObserver(([catatan]) => {
+      if (!catatan.isIntersecting) setKameraAktif(false);
+    });
+    pengamat.observe(bagianRef.current);
+    return () => pengamat.disconnect();
+  }, [kameraAktif]);
 
   async function pilihFoto(peristiwa) {
     const file = peristiwa.target.files?.[0];
@@ -57,6 +69,7 @@ export default function Scan({ onHasil }) {
   }
 
   function ubahKotak(nama, titik) {
+    onBuangHasil();
     setPesan('');
     setPosisi((lama) => ({ ...lama, [nama]: titik }));
   }
@@ -72,7 +85,6 @@ export default function Scan({ onHasil }) {
     }
     setPesan('');
     onHasil(hasil);
-    window.location.hash = '#/hasil';
   }
 
   function bukaPemilih() {
@@ -103,6 +115,7 @@ export default function Scan({ onHasil }) {
   }
 
   function fotoUlang() {
+    onBuangHasil();
     urutanRef.current += 1;
     setKameraAktif(false);
     setPesan('');
@@ -111,81 +124,62 @@ export default function Scan({ onHasil }) {
   }
 
   return (
-    <main className="halaman scan">
-      <h1 tabIndex={-1}>{foto ? 'Paskan kotak' : 'Foto strip'}</h1>
-      <p className="scan__arahan">{foto ? ARAHAN_PASKAN : ARAHAN_AWAL}</p>
-      <input
-        ref={masukanRef}
-        type="file"
-        accept="image/jpeg,image/png"
-        onChange={pilihFoto}
-        hidden
-      />
-      {foto && posisi ? (
-        <>
-          <KotakGeser foto={foto} posisi={posisi} onUbahKotak={ubahKotak} />
-          <Pesan>{pesan}</Pesan>
-          <Tombol className="tombol--penuh" onClick={bacaWarna}>
-            Baca warna
-          </Tombol>
-          <Tombol jenis="kedua" className="tombol--penuh" onClick={fotoUlang}>
-            <svg
-              className="tombol__ikon"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              width="20"
-              height="20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M4 8 H7.5 L9 5.5 H15 L16.5 8 H20 V19 H4 Z" />
-              <circle cx="12" cy="13" r="3.4" />
-            </svg>
-            Foto ulang
-          </Tombol>
-        </>
-      ) : (
-        <>
-          <Pesan>{pesan}</Pesan>
-          {kameraAktif ? (
-            <Kamera
-              onAmbil={fotoDariKamera}
-              onBatal={batalKamera}
-              onGagal={gagalKamera}
-            />
-          ) : (
-            <Tombol className="tombol--penuh" onClick={bukaKamera}>
-              <svg
-                className="tombol__ikon"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M4 8 H7.5 L9 5.5 H15 L16.5 8 H20 V19 H4 Z" />
-                <circle cx="12" cy="13" r="3.4" />
-              </svg>
-              Buka kamera
+    <section
+      id="foto"
+      ref={bagianRef}
+      className="bagian flex flex-col gap-4 pt-6 pb-12 md:pt-8 lg:grid lg:grid-cols-[349px_minmax(0,560px)] lg:gap-[72px] lg:py-14"
+      aria-labelledby="judul-foto"
+    >
+      <div className="flex flex-col gap-4">
+        <h2 id="judul-foto" className="judul-bagian" data-judul tabIndex={-1}>
+          {foto ? 'Paskan kotak' : 'Foto strip'}
+        </h2>
+        <p>{foto ? ARAHAN_PASKAN : ARAHAN_AWAL}</p>
+      </div>
+      <div className="flex min-w-0 flex-col gap-4">
+        <input
+          ref={masukanRef}
+          type="file"
+          accept="image/jpeg,image/png"
+          onChange={pilihFoto}
+          hidden
+        />
+        {foto && posisi ? (
+          <>
+            <KotakGeser foto={foto} posisi={posisi} onUbahKotak={ubahKotak} />
+            <Pesan>{pesan}</Pesan>
+            <Tombol onClick={bacaWarna}>Baca warna</Tombol>
+            <Tombol jenis="kedua" onClick={fotoUlang}>
+              <IkonKamera />
+              Foto ulang
             </Tombol>
-          )}
-          <Tombol jenis="kedua" className="tombol--penuh" onClick={bukaPemilih}>
-            Pilih foto
-          </Tombol>
-          {kameraAktif && (
-            <Tombol jenis="kedua" className="tombol--penuh" onClick={batalKamera}>
-              Batal
+          </>
+        ) : (
+          <>
+            <Pesan>{pesan}</Pesan>
+            {kameraAktif ? (
+              <Kamera
+                onAmbil={fotoDariKamera}
+                onBatal={batalKamera}
+                onGagal={gagalKamera}
+              />
+            ) : (
+              <Tombol onClick={bukaKamera}>
+                <IkonKamera />
+                Buka kamera
+              </Tombol>
+            )}
+            <Tombol jenis="kedua" onClick={bukaPemilih}>
+              Pilih foto
             </Tombol>
-          )}
-        </>
-      )}
-    </main>
+            {kameraAktif && (
+              <Tombol jenis="kedua" onClick={batalKamera}>
+                Batal
+              </Tombol>
+            )}
+          </>
+        )}
+      </div>
+    </section>
   );
 }

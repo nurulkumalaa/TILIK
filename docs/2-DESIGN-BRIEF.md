@@ -1,4 +1,6 @@
 > Catatan 26 Desember 2026: `DESIGN.md` versi 2 dan `docs/mockup-hangat/` sudah disetujui dan sekarang menjadi acuan tampilan. Bila ada perbedaan, ikuti `DESIGN.md` dan `docs/mockup-hangat/`; isi brief ini dipertahankan sebagai arsip.
+>
+> Susunan halaman juga berubah: Beranda, Panduan, Foto, Hasil, dan Edukasi menjadi satu halaman gulir dengan bar atas di semua ukuran layar. Menu bawah tidak dipakai lagi. Sumber isi edukasi dicatat tim di luar aplikasi dan tidak ditampilkan. Rinciannya di `DESIGN.md` bagian Susunan halaman.
 
 # Design brief: Web TILIK
 
@@ -136,7 +138,7 @@ Mobile, satu kolom, rata kiri. Menu di bawah layar: Beranda, Uji, Riwayat, Eduka
 | Panduan | Judul, 5 langkah bernomor, blok timer, tombol foto, pengingat membuang potongan uji | Sebelum waktu habis: Mulai hitung waktu. Sesudahnya: Foto strip | Langkah, Timer, Tombol |
 | Foto | Judul, satu kalimat arahan, kamera dengan bingkai 3:2, tombol | Ambil foto | Kamera, Tombol, Pesan |
 | Paskan kotak | Judul, arahan, foto dengan 4 kotak, pesan bila ditolak, tombol | Baca warna | KotakGeser, Pesan, Tombol |
-| Hasil | Judul, peringatan validasi, blok Boraks, blok Formalin, form simpan (saat dibuka dari Riwayat: ganti nama makanan dan hapus satu hasil dengan konfirmasi), uji lagi, detail untuk tim (terlipat) | Simpan ke riwayat | BlokHasil, Skala, Input, Pesan |
+| Hasil | Judul, blok Boraks, blok Formalin, form simpan (saat dibuka dari Riwayat: ganti nama makanan dan hapus satu hasil dengan konfirmasi), uji lagi, detail untuk tim (terlipat) | Simpan ke riwayat | BlokHasil, Skala, Input, Pesan |
 | Riwayat | Judul, link ke Akun, daftar terbaru dulu, hapus semua (dengan konfirmasi). Ganti nama dan hapus satu hasil tidak ditaruh di sini | Tidak ada, daftar adalah isinya | BarisRiwayat, Tombol |
 | Masuk | Judul, alasan perlu login, tombol Google, pemisah "atau", input email, data yang disimpan, link kebijakan privasi (`#/privasi`), link "Lanjut tanpa masuk" | Masuk dengan Google | Tombol, Input, InputKode, Pesan |
 | Akun | Email, nama tampilan, Keluar, Hapus akun di paling bawah | Simpan nama | Input, Tombol |

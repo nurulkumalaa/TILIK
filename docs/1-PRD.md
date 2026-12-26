@@ -120,7 +120,7 @@ Kata "harus" berarti wajib sebelum rilis.
 | F3.2 | Tiap kategori harus memakai kata dan simbol, tidak hanya warna. |
 | F3.3 | Tidak boleh memakai kata "aman" sebagai hasil, dan tidak boleh menampilkan ppm atau skor pada hasil utama. |
 | F3.4 | "Tidak terindikasi" harus disertai penjelasan bahwa itu belum membuktikan makanan bebas bahan tersebut. |
-| F3.5 | Selama kalibrasi belum divalidasi, peringatan harus tampil di atas hasil. |
+| F3.5 | Peringatan "Belum divalidasi" dan sumber jurnal tidak ditampilkan di hasil, atas keputusan pemilik proyek pada 26 Desember 2026. Status `tervalidasi` tetap `false` di `kalibrasi.json` sampai data tim lab lolos kriteria. |
 | F3.6 | Nilai RGB, skor, dan versi kalibrasi harus tersedia di bagian lipat untuk tim. |
 
 ### F4. Riwayat
@@ -138,7 +138,7 @@ Kata "harus" berarti wajib sebelum rilis.
 | ID | Requirement |
 |---|---|
 | F5.1 | Harus menjelaskan boraks, formalin, cara kerja strip, batas strip, dan tindakan bila terindikasi. |
-| F5.2 | Isinya harus diperiksa tim pangan dan mencantumkan sumber. Sementara memakai `frontend/src/data/edukasi.js` (yang belum ada sumbernya ditulis "sumber menunggu tim"); di Tahap 6 mengambil dari Supabase dengan file lokal sebagai cadangan. |
+| F5.2 | Isinya harus diperiksa tim pangan. Sumbernya dicatat tim di luar aplikasi dan tidak ditampilkan. Sementara memakai `frontend/src/data/edukasi.js`; di Tahap 6 mengambil dari Supabase dengan file lokal sebagai cadangan. |
 
 ### F6. PWA
 | ID | Requirement |

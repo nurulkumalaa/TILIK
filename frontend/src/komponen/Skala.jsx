@@ -15,20 +15,30 @@ export default function Skala({ nama, kategori, skor, titik }) {
   const daftar = susunDaftarWarna(titik);
   const letak = letakPenanda(skor, kategori);
   const namaKategori = TEKS_KATEGORI[kategori]?.nama;
-  const kalimat = letak === null
-    ? `Skala warna ${nama}. Penanda tidak ditampilkan.`
-    : `Skala warna ${nama}. Penanda di bagian ${namaKategori}.`;
+  const kalimat =
+    letak === null
+      ? `Skala warna ${nama}. Penanda tidak ditampilkan.`
+      : `Skala warna ${nama}. Penanda di bagian ${namaKategori}.`;
 
   return (
-    <div className="skala" role="img" aria-label={kalimat}>
-      <div className="skala__jalur" aria-hidden="true">
-        <div className="skala__batang" style={{ backgroundImage: buatGradien(daftar) }}>
+    <div className="flex flex-col gap-2" role="img" aria-label={kalimat}>
+      <div className="pt-3.5" aria-hidden="true">
+        <div
+          className="relative h-[18px] rounded-full"
+          style={{ backgroundImage: buatGradien(daftar) }}
+        >
           {letak !== null && (
-            <span className="skala__penanda" style={{ left: `${letak}%` }} />
+            <span
+              className="pointer-events-none absolute -top-1.5 -ml-[3px] box-content h-[30px] w-1.5 animate-geser-penanda rounded-[3px] border-2 border-putih bg-tinta"
+              style={{ left: `${letak}%` }}
+            />
           )}
         </div>
       </div>
-      <div className="skala__ujung" aria-hidden="true">
+      <div
+        className="flex justify-between gap-2 text-kecil text-tinta-redup"
+        aria-hidden="true"
+      >
         <span>Belum berubah</span>
         <span>Berubah jelas</span>
       </div>

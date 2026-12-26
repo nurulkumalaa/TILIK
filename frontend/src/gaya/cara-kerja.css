@@ -1,0 +1,220 @@
+/*
+ * Gerakan ilustrasi "Cara kerja TILIK". Keadaan tiap benda ditentukan oleh
+ * data-langkah (0 tempel, 1 tunggu, 2 foto, 3 hasil) di elemen svg.
+ */
+.cara-kerja {
+  --ck-tahu: color-mix(in srgb, var(--emas) 34%, var(--putih));
+  --ck-tahu-tepi: color-mix(in srgb, var(--emas) 82%, var(--oranye));
+  --ck-halus: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.ck-piring,
+.ck-kartu,
+.ck-strip,
+.ck-kotak,
+.ck-hp,
+.ck-layar,
+.ck-jalur,
+.ck-waktu,
+.ck-warna,
+.ck-hasil,
+.ck-penanda {
+  transition: transform 800ms var(--ck-halus), opacity 400ms ease;
+}
+
+/* Piring dan strip */
+.ck-piring {
+  transform: translate(180px, 214px);
+}
+
+.ck-strip {
+  transform: translate(180px, 214px) rotate(-8deg);
+}
+
+.ck-bayang {
+  opacity: 0.18;
+  transform: translate(3px, 5px);
+}
+
+[data-langkah='0'] .ck-strip {
+  animation: ck-turun 1500ms 300ms var(--ck-halus) backwards;
+}
+
+[data-langkah='0'] .ck-bayang {
+  animation: ck-bayang-turun 1500ms 300ms var(--ck-halus) backwards;
+}
+
+@keyframes ck-turun {
+  from {
+    transform: translate(236px, 84px) rotate(-26deg) scale(1.22);
+  }
+}
+
+@keyframes ck-bayang-turun {
+  from {
+    opacity: 0.08;
+    transform: translate(18px, 34px);
+  }
+}
+
+/* Waktu tunggu mengelilingi piring, warna zona naik pelan */
+.ck-jalur,
+.ck-waktu {
+  opacity: 0;
+}
+
+.ck-waktu {
+  stroke-dashoffset: 100;
+}
+
+.ck-warna {
+  transform: translateY(58px);
+}
+
+[data-langkah='1'] .ck-jalur,
+[data-langkah='1'] .ck-waktu {
+  opacity: 1;
+}
+
+[data-langkah='1'] .ck-waktu {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 3200ms 300ms linear, opacity 300ms ease;
+}
+
+[data-langkah='1'] .ck-warna {
+  transform: translateY(-2px);
+  transition: transform 2600ms 800ms ease-in-out;
+}
+
+[data-langkah='2'] .ck-warna,
+[data-langkah='3'] .ck-warna {
+  transform: translateY(-2px);
+}
+
+[data-langkah='0'] .ck-warna {
+  transition: none;
+}
+
+/* Kartu acuan masuk, strip pindah ke atasnya */
+.ck-kartu {
+  opacity: 0;
+  transform: translate(420px, 180px) rotate(8deg);
+}
+
+[data-langkah='2'] .ck-piring,
+[data-langkah='3'] .ck-piring {
+  opacity: 0;
+  transform: translate(-90px, 214px) rotate(-30deg);
+}
+
+[data-langkah='2'] .ck-kartu,
+[data-langkah='3'] .ck-kartu {
+  opacity: 1;
+  transform: translate(180px, 180px);
+}
+
+[data-langkah='2'] .ck-strip,
+[data-langkah='3'] .ck-strip {
+  transform: translate(180px, 211px);
+}
+
+/* HP datang, kotak dipaskan, lalu memotret */
+.ck-hp {
+  transform: translate(180px, 660px);
+}
+
+[data-langkah='2'] .ck-hp,
+[data-langkah='3'] .ck-hp {
+  transform: translate(180px, 220px);
+}
+
+[data-langkah='2'] .ck-hp {
+  transition-delay: 700ms;
+}
+
+.ck-kotak {
+  opacity: 0;
+  transform: translate(180px, 180px) scale(1.16);
+}
+
+[data-langkah='2'] .ck-kotak {
+  opacity: 1;
+  transform: translate(180px, 180px);
+  transition-delay: 1700ms;
+}
+
+.ck-kilat {
+  opacity: 0;
+}
+
+[data-langkah='2'] .ck-kilat {
+  animation: ck-kilat 420ms 3300ms ease-out;
+}
+
+[data-langkah='2'] .ck-rana {
+  animation: ck-tekan 420ms 3150ms ease-in-out;
+}
+
+@keyframes ck-kilat {
+  25% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes ck-tekan {
+  50% {
+    r: 10px;
+  }
+}
+
+/* Contoh hasil */
+.ck-layar,
+.ck-hasil {
+  opacity: 0;
+}
+
+.ck-hasil {
+  transform: translateY(14px);
+}
+
+[data-langkah='3'] .ck-layar,
+[data-langkah='3'] .ck-hasil {
+  opacity: 1;
+}
+
+[data-langkah='3'] .ck-hasil {
+  transform: none;
+}
+
+[data-langkah='3'] .ck-hasil--satu {
+  transition-delay: 250ms;
+}
+
+[data-langkah='3'] .ck-hasil--dua {
+  transition-delay: 450ms;
+}
+
+[data-langkah='3'] .ck-penanda {
+  transition-duration: 1300ms;
+  transition-delay: 800ms;
+}
+
+[data-langkah='3'] .ck-penanda--jauh {
+  transform: translateX(138px);
+}
+
+[data-langkah='3'] .ck-penanda--dekat {
+  transform: translateX(10px);
+}
+
+/* Di luar layar semua gerakan berhenti. */
+.cara-kerja[data-diam] * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cara-kerja * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

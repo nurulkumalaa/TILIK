@@ -175,11 +175,11 @@ export default function Kamera({ onAmbil, onBatal, onGagal }) {
   }
 
   return (
-    <div className="kamera">
-      <div className="kamera__bingkai">
+    <div className="flex flex-col gap-4">
+      <div className="relative aspect-3/2 w-full overflow-hidden rounded-panel bg-tinta outline outline-offset-[-1px] outline-garis-pemisah">
         <video
           ref={videoRef}
-          className="kamera__video"
+          className="absolute inset-0 size-full object-cover"
           autoPlay
           playsInline
           muted
@@ -189,14 +189,20 @@ export default function Kamera({ onAmbil, onBatal, onGagal }) {
           onCanPlay={cekSiap}
           onPlaying={cekSiap}
         />
-        {siap && <div className="kamera__panduan" aria-hidden="true" />}
-        {!siap && <p className="kamera__status">Membuka kamera</p>}
+        {siap && (
+          <div
+            data-panduan-kamera
+            className="pointer-events-none absolute top-1/2 left-1/2 aspect-3/2 w-[88%] -translate-1/2 rounded-sm border-2 border-tinta outline-2 outline-putih"
+            aria-hidden="true"
+          />
+        )}
+        {!siap && (
+          <p className="absolute inset-0 flex items-center justify-center bg-tinta p-4 text-center text-putih">
+            Membuka kamera
+          </p>
+        )}
       </div>
-      <Tombol
-        className="tombol--penuh"
-        onClick={ambilFoto}
-        disabled={!siap || mengambil}
-      >
+      <Tombol onClick={ambilFoto} disabled={!siap || mengambil}>
         Ambil foto
       </Tombol>
     </div>

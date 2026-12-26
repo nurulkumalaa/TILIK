@@ -1,22 +1,19 @@
-export default function Lipatan({
-  judul,
-  children,
-  edukasi = false,
-  terbuka = false,
-}) {
+export default function Lipatan({ judul, children, edukasi = false, terbuka = false }) {
   return (
     <details
-      className={edukasi ? 'lipatan lipatan--edukasi' : 'lipatan'}
+      className="group kartu px-[18px]"
       open={edukasi && terbuka ? true : undefined}
     >
       <summary
-        className={
-          edukasi ? 'lipatan__ringkas lipatan__ringkas--edukasi' : 'lipatan__ringkas'
-        }
+        className={`flex list-none items-center justify-between py-3.5 font-bold underline-offset-3 hover:underline [&::-webkit-details-marker]:hidden ${
+          edukasi
+            ? 'min-h-[58px] gap-4 text-[17px] leading-[25px] lg:min-h-[68px] lg:py-[18px] lg:text-2xl lg:leading-[30px]'
+            : 'min-h-[54px] gap-3'
+        }`}
       >
         <span>{judul}</span>
         <svg
-          className="lipatan__ikon"
+          className={`flex-none text-hijau-tua ${edukasi ? 'lg:size-[22px]' : ''}`}
           aria-hidden="true"
           viewBox="0 0 20 20"
           width="20"
@@ -26,11 +23,16 @@ export default function Lipatan({
           strokeWidth="2.2"
           strokeLinecap="round"
         >
-          <path className="lipatan__datar" d="M3 10 H17" />
-          <path className="lipatan__tegak" d="M10 3 V17" />
+          <path d="M3 10 H17" />
+          <path
+            className="origin-center transition-[scale,opacity] duration-300 group-open:scale-y-0 group-open:opacity-0"
+            d="M10 3 V17"
+          />
         </svg>
       </summary>
-      <div className="lipatan__isi">{children}</div>
+      <div className={edukasi ? '' : 'flex flex-col gap-4 pt-3 pb-4 wrap-anywhere'}>
+        {children}
+      </div>
     </details>
   );
 }

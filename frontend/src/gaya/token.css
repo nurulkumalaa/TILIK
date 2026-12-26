@@ -83,7 +83,7 @@
   :root {
     --ukuran-pembuka: 96px;
     --tinggi-pembuka: 92px;
-    --ukuran-timer: 128px;
-    --tinggi-timer: 104px;
+    --ukuran-timer: 104px;
+    --tinggi-timer: 100px;
   }
 }

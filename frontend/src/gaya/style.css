@@ -211,6 +211,8 @@ h1:focus-visible {
 }
 
 .pesan--peringatan {
+  display: flex;
+  gap: var(--spasi-12);
   background: var(--oranye-pucat);
   border-color: transparent;
   color: var(--teks-peringatan);
@@ -513,7 +515,7 @@ h1:focus-visible {
   color: var(--hijau-tua);
 }
 
-.lipatan--edukasi[open] .lipatan__tegak {
+.lipatan[open] .lipatan__tegak {
   display: none;
 }
 
@@ -569,7 +571,6 @@ h1:focus-visible {
   display: flex;
   align-items: center;
   gap: var(--spasi-8);
-  flex-wrap: wrap;
 }
 
 .detail-tim__contoh {
@@ -1241,7 +1242,6 @@ h1:focus-visible {
 
   .panduan__sisi {
     min-width: 0;
-    padding-left: var(--spasi-48);
   }
 
   .panduan__sisi--timer {
@@ -1289,7 +1289,7 @@ h1:focus-visible {
     grid-column: 3;
     grid-row: 5;
     align-self: start;
-    margin: var(--spasi-16) 0 0 var(--spasi-48);
+    margin: var(--spasi-16) 0 0;
     padding: 14px 18px;
   }
 

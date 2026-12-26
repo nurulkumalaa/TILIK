@@ -17,6 +17,13 @@ export default function Menu({ rute }) {
       >
         Uji
       </a>
+      <a
+        className="menu__tautan"
+        href="#/edukasi"
+        aria-current={rute === '/edukasi' ? 'page' : undefined}
+      >
+        Edukasi
+      </a>
     </nav>
   );
 }

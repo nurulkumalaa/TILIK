@@ -469,6 +469,61 @@ h1:focus-visible {
   overflow-wrap: anywhere;
 }
 
+.lipatan--edukasi {
+  border-top-color: var(--tinta);
+}
+
+.lipatan__ringkas--edukasi {
+  justify-content: space-between;
+  gap: var(--spasi-16);
+  min-height: 60px;
+  padding: var(--spasi-16) 0;
+  font-size: var(--ukuran-subjudul);
+  line-height: var(--tinggi-subjudul);
+  font-weight: var(--tebal-subjudul);
+}
+
+.lipatan__ikon {
+  flex: none;
+}
+
+.lipatan--edukasi[open] .lipatan__tegak {
+  display: none;
+}
+
+.lipatan--edukasi .lipatan__isi {
+  display: block;
+  padding: 0;
+}
+
+.edukasi {
+  padding: var(--tepi-mobile) var(--tepi-mobile) 28px;
+}
+
+.edukasi__kiri,
+.edukasi__kanan {
+  min-width: 0;
+}
+
+.edukasi__judul {
+  margin: 0;
+}
+
+.edukasi__pembuka {
+  margin: var(--spasi-12) 0 var(--spasi-16);
+}
+
+.edukasi__jawab {
+  margin: 0 0 var(--spasi-12);
+}
+
+.edukasi__sumber {
+  margin: 0 0 20px;
+  color: var(--tinta-redup);
+  font-size: var(--ukuran-kecil);
+  line-height: var(--tinggi-kecil);
+}
+
 .detail-tim__zona {
   display: flex;
   flex-direction: column;
@@ -508,7 +563,7 @@ h1:focus-visible {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(61px + env(safe-area-inset-bottom, 0px));
 }
 
 .kepala {
@@ -560,7 +615,7 @@ h1:focus-visible {
   left: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding-bottom: env(safe-area-inset-bottom, 0px);
   border-top: 1px solid var(--garis-pemisah);
   background: var(--putih);
@@ -862,8 +917,14 @@ h1:focus-visible {
   }
 
   .strip-besar--hp {
-    width: calc(100% + var(--tepi-beranda));
-    margin: var(--spasi-4) 0 0 calc(-1 * var(--tepi-beranda));
+    width: calc(100% + 2 * max(20px, calc((100vw - 520px) / 2)));
+    margin: var(--spasi-4) calc(-1 * max(20px, calc((100vw - 520px) / 2))) 0;
+  }
+
+  .halaman {
+    max-width: 560px;
+    padding-right: var(--tepi-mobile);
+    padding-left: var(--tepi-mobile);
   }
 
   .persiapan {
@@ -1125,5 +1186,54 @@ h1:focus-visible {
   .panduan__peringatan {
     margin: 0;
     padding: 14px 18px;
+  }
+
+  .edukasi {
+    max-width: 1160px;
+    padding: 40px 40px 56px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 72px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .edukasi__kiri {
+    flex: 1 1 300px;
+  }
+
+  .edukasi__kanan {
+    flex: 2 1 560px;
+  }
+
+  .edukasi__judul {
+    font-size: 48px;
+    line-height: 52px;
+  }
+
+  .edukasi__pembuka {
+    margin: var(--spasi-16) 0 0;
+  }
+
+  .lipatan__ringkas--edukasi {
+    min-height: 68px;
+    padding: 18px 0;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .lipatan--edukasi .lipatan__ikon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .edukasi__jawab {
+    max-width: 620px;
+  }
+
+  .edukasi__sumber {
+    margin-bottom: var(--spasi-24);
+    font-size: 16px;
+    line-height: 24px;
   }
 }

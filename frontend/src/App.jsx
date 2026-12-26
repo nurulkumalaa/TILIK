@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Beranda from './halaman/Beranda.jsx';
+import Edukasi from './halaman/Edukasi.jsx';
 import Hasil from './halaman/Hasil.jsx';
 import Panduan from './halaman/Panduan.jsx';
 import Scan from './halaman/Scan.jsx';
@@ -7,7 +8,7 @@ import Menu from './komponen/Menu.jsx';
 import { NAMA_PRODUK } from './config.js';
 import { hapusWaktuTarget } from './lib/timer.js';
 
-const RUTE_SAH = new Set(['/', '/panduan', '/scan', '/hasil']);
+const RUTE_SAH = new Set(['/', '/panduan', '/scan', '/hasil', '/edukasi']);
 
 function bacaRute() {
   return window.location.hash.replace(/^#/, '') || '/';
@@ -73,6 +74,8 @@ export default function App() {
             <Hasil hasil={hasil} />
           ) : rute === '/panduan' ? (
             <Panduan />
+          ) : rute === '/edukasi' ? (
+            <Edukasi />
           ) : (
             <Scan onHasil={setHasil} />
           )}

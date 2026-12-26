@@ -536,7 +536,7 @@ values ('literatur-1', false, 'Sementara dari jurnal, bukan dari strip TILIK.', 
 on conflict (kode) do nothing;
 
 insert into public.aturan_zona (versi_id, zona, metode, satuan, sumber, batas_bawah, batas_atas, jarak_maks)
-select id, 'BORAKS', 'LAB', 'ppm asam borat', 'Wulandari dkk. (2022), Tabel III, hal. 815, doi 10.18517/IJASEIT.12.2.11550', 15, 34, 22
+select id, 'BORAKS', 'LAB', 'ppm asam borat', 'Wulandari dkk. (2022), Tabel III, hal. 816, doi 10.18517/IJASEIT.12.2.11550', 15, 34, 22
 from public.versi_kalibrasi where kode = 'literatur-1'
 on conflict (versi_id, zona) do nothing;
 insert into public.titik_kalibrasi (aturan_id, kadar, skor, lab, magenta, rgb)

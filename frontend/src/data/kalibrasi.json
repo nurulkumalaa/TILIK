@@ -7,7 +7,7 @@
       "nama": "Boraks",
       "metode": "lab",
       "satuan": "ppm asam borat",
-      "sumber": "Wulandari dkk. (2022), Tabel III, hal. 815, doi 10.18517/IJASEIT.12.2.11550",
+      "sumber": "Wulandari dkk. (2022), Tabel III, hal. 816, doi 10.18517/IJASEIT.12.2.11550",
       "titik": [
         {"skor": 0, "kadar": 0, "lab": [89.48, 3.64, 34.62], "rgb": [255, 220, 159]},
         {"skor": 15, "kadar": 100, "lab": [86.78, 10.34, 32.63], "rgb": [255, 209, 156]},

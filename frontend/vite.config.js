@@ -4,11 +4,14 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  // Font kecil tidak disisipkan sebagai data:, karena diblokir oleh aturan di vercel.json.
+  build: { assetsInlineLimit: 0 },
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'prompt',
+      // Versi baru terpasang sendiri dan dipakai saat halaman dibuka lagi.
+      registerType: 'autoUpdate',
       injectRegister: 'auto',
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],

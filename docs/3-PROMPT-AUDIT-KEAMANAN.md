@@ -49,20 +49,4 @@ Urutkan semua temuan berdasarkan severity. Pisahkan yang sudah kamu buktikan dan
 
 ---
 
-**Titik awal untuk nomor 15.** Header ini sudah dicoba di prototipe lama tanpa Supabase dan tidak memblokir kamera maupun mode offline. Bagian `connect-src` baru ditambahkan dan **belum dites**. Ganti `REF` dengan kode proyek Supabase. Format `frontend/vercel.json`:
-
-```json
-{
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'self' https://REF.supabase.co; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" },
-        { "key": "Permissions-Policy", "value": "camera=(self), microphone=(), geolocation=()" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
-      ]
-    }
-  ]
-}
-```
+**Untuk nomor 15:** header keamanan ada di `frontend/vercel.json`. Sudah dicoba dengan login, kamera, dan mode offline. `connect-src` masih memakai `https://*.supabase.co`; persempit ke alamat proyek TILIK sebelum rilis.

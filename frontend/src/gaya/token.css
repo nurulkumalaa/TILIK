@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light;
+
+  /* Warna */
+  --merah: #D40000;
+  --merah-terang: #E12C2C;
+  --oranye: #FFA500;
+  --emas: #FFD700;
+  --hijau: #2D9B2B;
+  --hijau-tua: #1E6F1D;
+  --tinta: #2A1D0F;
+  --tinta-redup: #6B5B45;
+  --garis: #8C7A5E;
+  --garis-pemisah: #E5DCC8;
+  --emas-pucat: #FFF7D1;
+  --oranye-pucat: #FFEDCC;
+  --merah-pucat: #FDE8E8;
+  --putih: #FFFFFF;
+
+  /* Huruf */
+  --font-utama: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', sans-serif;
+
+  --ukuran-pembuka: 48px;
+  --tinggi-pembuka: 48px;
+  --tebal-pembuka: 800;
+
+  --ukuran-judul: 32px;
+  --tinggi-judul: 36px;
+  --tebal-judul: 800;
+
+  --ukuran-hasil: 28px;
+  --tinggi-hasil: 32px;
+  --tebal-hasil: 800;
+
+  --ukuran-subjudul: 20px;
+  --tinggi-subjudul: 26px;
+  --tebal-subjudul: 700;
+
+  --ukuran-isi: 17px;
+  --tinggi-isi: 26px;
+  --tebal-isi: 400;
+
+  --ukuran-kecil: 15px;
+  --tinggi-kecil: 22px;
+  --tebal-kecil: 400;
+
+  --ukuran-timer: 64px;
+  --tinggi-timer: 64px;
+  --tebal-timer: 800;
+
+  /* Spasi */
+  --spasi-4: 4px;
+  --spasi-8: 8px;
+  --spasi-12: 12px;
+  --spasi-16: 16px;
+  --spasi-24: 24px;
+  --spasi-32: 32px;
+  --spasi-48: 48px;
+  --tepi-mobile: 20px;
+
+  /* Radius */
+  --radius-kertas: 0;
+  --radius-kontrol: 6px;
+  --radius-pesan: 0;
+}

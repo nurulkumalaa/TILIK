@@ -1,11 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Akun from './halaman/Akun.jsx';
 import Beranda from './halaman/Beranda.jsx';
+import DetailRiwayat from './halaman/DetailRiwayat.jsx';
 import Edukasi from './halaman/Edukasi.jsx';
 import Hasil from './halaman/Hasil.jsx';
+import Masuk from './halaman/Masuk.jsx';
 import Panduan from './halaman/Panduan.jsx';
+import Privasi from './halaman/Privasi.jsx';
+import Riwayat from './halaman/Riwayat.jsx';
 import Scan from './halaman/Scan.jsx';
 import BarAtas from './komponen/BarAtas.jsx';
-import { BAGIAN, bagianAktif, bagianDariHash, menuDariBagian } from './lib/gulir.js';
+import { useSesi } from './data/KonteksSesi.js';
+import {
+  BAGIAN,
+  bagianAktif,
+  bagianDariHash,
+  halamanDariHash,
+  menuDariBagian,
+} from './lib/gulir.js';
+import kalibrasi from './data/kalibrasi.json';
 import { hapusWaktuTarget } from './lib/timer.js';
 
 const JEDA_SELESAI_GULIR_MS = 140;
@@ -23,12 +36,28 @@ function gantiAlamat(rute) {
   window.history.replaceState(window.history.state, '', `#${rute}`);
 }
 
+// Riwayat, detail, dan akun butuh akun. Selain itu diarahkan ke halaman Masuk.
+function HalamanLain({ halaman }) {
+  const { keadaan } = useSesi();
+  if (halaman.nama === 'privasi') return <Privasi />;
+  if (halaman.nama === 'masuk' || keadaan !== 'masuk') return <Masuk />;
+  if (halaman.nama === 'akun') return <Akun />;
+  if (halaman.nama === 'detail')
+    return <DetailRiwayat key={halaman.id} id={halaman.id} />;
+  return <Riwayat />;
+}
+
 export default function App() {
+  const { tersedia, keadaan } = useSesi();
+  const [halaman, setHalaman] = useState(() =>
+    tersedia ? halamanDariHash(window.location.hash) : null,
+  );
   const [aktif, setAktif] = useState('beranda');
   const [hasil, setHasil] = useState(null);
   const [ujiKe, setUjiKe] = useState(0);
   const [fotoKe, setFotoKe] = useState(0);
   const adaHasilRef = useRef(false);
+  const diHalamanLainRef = useRef(Boolean(halaman));
   const tujuanRef = useRef(null);
   const jedaRef = useRef(0);
 
@@ -48,15 +77,18 @@ export default function App() {
 
     function perbarui() {
       bingkai = 0;
-      if (tujuanRef.current) return;
+      if (tujuanRef.current || diHalamanLainRef.current) return;
       const posisi = BAGIAN.flatMap(({ id }) => {
         const elemen = document.getElementById(id);
         return elemen ? [{ id, atas: elemen.getBoundingClientRect().top }] : [];
       });
       const akar = document.documentElement;
       const diUjungBawah =
-        window.scrollY > 0 && window.scrollY + window.innerHeight >= akar.scrollHeight - 2;
-      setAktif(menuDariBagian(bagianAktif(posisi, window.innerHeight * 0.35, diUjungBawah)));
+        window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= akar.scrollHeight - 2;
+      setAktif(
+        menuDariBagian(bagianAktif(posisi, window.innerHeight * 0.35, diUjungBawah)),
+      );
     }
 
     function saatGulir() {
@@ -84,9 +116,20 @@ export default function App() {
 
   useEffect(() => {
     function ikutiAlamat(pilihan) {
-      const id = bagianDariHash(window.location.hash, adaHasilRef.current);
-      if (!id) gantiAlamat('/');
-      pergiKe(id ?? 'beranda', pilihan);
+      const lain = tersedia ? halamanDariHash(window.location.hash) : null;
+      const dariHalamanLain = diHalamanLainRef.current;
+      diHalamanLainRef.current = Boolean(lain);
+      setHalaman(lain);
+      if (lain) return;
+
+      const id = bagianDariHash(window.location.hash, adaHasilRef.current) ?? 'beranda';
+      if (!bagianDariHash(window.location.hash)) gantiAlamat('/');
+      if (!dariHalamanLain) {
+        pergiKe(id, pilihan);
+        return;
+      }
+      // Halaman gulir baru tampil di bingkai berikutnya.
+      window.requestAnimationFrame(() => pergiKe(id, { ...pilihan, halus: false }));
     }
 
     function saatAlamatBerubah() {
@@ -101,7 +144,7 @@ export default function App() {
       ikutiAlamat();
     }
 
-    if (bagianDariHash(window.location.hash) !== 'beranda') {
+    if (!diHalamanLainRef.current && bagianDariHash(window.location.hash) !== 'beranda') {
       ikutiAlamat({ halus: false, fokus: false });
     }
     window.addEventListener('hashchange', saatAlamatBerubah);
@@ -110,13 +153,21 @@ export default function App() {
       window.removeEventListener('hashchange', saatAlamatBerubah);
       document.removeEventListener('click', saatKlik);
     };
-  }, [pergiKe]);
+  }, [pergiKe, tersedia]);
+
+  // Halaman lain dimulai dari atas, dengan fokus di judulnya.
+  const kunciHalaman = halaman ? `${halaman.nama}-${halaman.id ?? ''}-${keadaan}` : '';
+  useEffect(() => {
+    if (!kunciHalaman) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.querySelector('#halaman-lain [data-judul]')?.focus({ preventScroll: true });
+  }, [kunciHalaman]);
 
   function terimaHasil(baru) {
     adaHasilRef.current = true;
     hapusWaktuTarget();
     setUjiKe((nilai) => nilai + 1);
-    setHasil(baru);
+    setHasil({ ...baru, versi: kalibrasi.versi, diujiPada: new Date().toISOString() });
     gantiAlamat('/hasil');
     // Menunggu satu bingkai supaya bagian Hasil sudah ada di halaman.
     window.requestAnimationFrame(() => pergiKe('hasil'));
@@ -138,13 +189,21 @@ export default function App() {
 
   return (
     <>
-      <BarAtas aktif={aktif} />
+      <BarAtas aktif={halaman ? 'riwayat' : aktif} riwayat={tersedia} />
       <main>
-        <Beranda />
-        <Panduan key={`panduan-${ujiKe}`} />
-        <Scan key={`foto-${fotoKe}`} onHasil={terimaHasil} onBuangHasil={buangHasil} />
-        {hasil && <Hasil hasil={hasil} onUjiLagi={ujiLagi} />}
-        <Edukasi />
+        {/* Disembunyikan, bukan dilepas, supaya hasil dan timer tidak hilang. */}
+        <div hidden={Boolean(halaman)}>
+          <Beranda />
+          <Panduan key={`panduan-${ujiKe}`} />
+          <Scan key={`foto-${fotoKe}`} onHasil={terimaHasil} onBuangHasil={buangHasil} />
+          {hasil && <Hasil key={`hasil-${ujiKe}`} hasil={hasil} onUjiLagi={ujiLagi} />}
+          <Edukasi />
+        </div>
+        {halaman && (
+          <div id="halaman-lain">
+            <HalamanLain halaman={halaman} />
+          </div>
+        )}
       </main>
     </>
   );

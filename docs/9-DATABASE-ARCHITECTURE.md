@@ -9,8 +9,6 @@ flowchart LR
   HP["Aplikasi React di HP"] -- "publishable key + token login" --> API["Supabase API"]
   API -- "RLS menyaring baris" --> DB[("Postgres")]
   HP --> AUTH["Supabase Auth"]
-  HP --> FN["Edge Function hapus-akun"]
-  FN -- "secret key" --> AUTH
   LAPTOP["Laptop developer"] -- "Prisma migrate" --> DB
 ```
 
@@ -54,12 +52,14 @@ Admin pun **tidak** bisa melihat riwayat pengguna lewat aplikasi. Orang yang mem
 2. Hasil masuk antrean di HP (`tilik-antrean`), dengan catatan `profil_id` bila sudah login.
 3. Bila login dan online, panggil `simpan_hasil(...)`. Fungsi ini menyimpan hasil dan kedua zonanya sekaligus, atau tidak sama sekali.
 4. Berhasil: hapus dari antrean. Gagal karena jaringan: coba lagi saat online. Mengirim `id` yang sama dua kali aman.
-5. Antrean milik akun A tidak pernah dikirim saat akun B login. Antrean tanpa pemilik dikirim ke akun yang login untuk menyimpannya.
+5. Antrean milik akun A tidak pernah dikirim saat akun B login. Antrean tanpa pemilik dikirim ke akun yang login untuk menyimpannya, dan kedaluwarsa setelah satu jam.
 
 **Menghapus akun**
-1. Aplikasi memanggil Edge Function `hapus-akun` dengan token pengguna.
-2. Fungsi mengambil id dari token, lalu menghapus akun lewat Admin API.
+1. Aplikasi memanggil fungsi database `hapus_akun_saya()` dengan token pengguna.
+2. Fungsi mengambil id dari token, bukan dari kiriman aplikasi, lalu menghapus akun itu.
 3. Trigger menghapus `profil`, dan riwayatnya ikut terhapus.
+
+Rencana awal memakai Edge Function dengan secret key. Fungsi database dipilih karena tidak perlu menyimpan secret key di mana pun.
 
 **Menerbitkan kalibrasi**
 1. LAB membuat versi baru sebagai draf, lengkap dengan dua zona.
@@ -87,23 +87,20 @@ Pengubahannya ditulis di satu file saja: `frontend/src/data/pemetaan.js`.
 ## 7. Menyiapkan dari nol
 
 1. Buat proyek di Supabase. Pilih region terdekat (Singapura) dan simpan kata sandi databasenya di pengelola kata sandi.
-2. Salin `backend/.env.example` menjadi `backend/.env`, isi `DIRECT_URL` dengan alamat **Session pooler** (port 5432) dari tombol Connect. Lalu jalankan:
-   ```bash
-   cd backend
-   npm install
-   npm run db:deploy
-   ```
-3. Buka SQL Editor di Supabase, jalankan isi file ini satu per satu, berurutan:
-   1. `backend/supabase/keamanan.sql` **segera** setelah langkah 2. Sebelum file ini jalan, tabel belum terkunci.
-   2. `backend/supabase/data-awal.sql`
-   3. `backend/supabase/uji-keamanan.sql`. Harus muncul **SEMUA UJI LOLOS**.
-4. Salin `frontend/.env.example` menjadi `frontend/.env`, isi alamat proyek dan publishable key dari tombol Connect.
-5. Authentication → Providers → Google: aktifkan. Authentication → URL Configuration: isi alamat web dan `http://localhost:5173`.
-6. Login sekali di aplikasi, lalu jadikan dirimu admin lewat SQL Editor:
+2. Buka SQL Editor, tempel seluruh isi `backend/supabase/siapkan-database.sql`, lalu Run. Harus muncul **DATABASE SIAP**. Cukup sekali.
+3. Di SQL Editor, jalankan `backend/supabase/uji-keamanan.sql`. Harus muncul **SEMUA UJI LOLOS**.
+4. Buat login Google di Google Cloud, lalu isi Client ID dan Client Secret di Authentication, Providers, Google.
+5. Authentication, URL Configuration: isi alamat web dan `http://localhost:5173`.
+6. Salin `frontend/.env.example` menjadi `frontend/.env`, isi alamat proyek dan publishable key.
+7. Login sekali di aplikasi, lalu jadikan dirimu admin lewat SQL Editor:
    ```sql
    insert into public.anggota_tim (profil_id, peran)
    select id, 'ADMIN' from auth.users where email = 'emailmu@contoh.com';
    ```
+
+`siapkan-database.sql` dibuat otomatis dari migrasi Prisma, `keamanan.sql`, dan `data-awal.sql`. Setelah mengubah salah satunya, jalankan `npm run db:gabung` di `backend/`.
+
+**Mengubah struktur tabel nanti:** ubah `schema.prisma`, buat migrasi baru, isi `DIRECT_URL` di `backend/.env` dengan alamat Session pooler (port 5432), jalankan `npm run db:deploy`, lalu jalankan lagi `keamanan.sql` dan `uji-keamanan.sql` di SQL Editor.
 
 ## 8. Operasional
 

@@ -7,7 +7,8 @@
   "scripts": {
     "db:periksa": "prisma validate",
     "db:ubah": "prisma migrate dev",
-    "db:deploy": "prisma migrate deploy"
+    "db:deploy": "prisma migrate deploy",
+    "db:gabung": "node supabase/gabung-sql.js"
   },
   "devDependencies": {
     "dotenv": "^17.0.0",

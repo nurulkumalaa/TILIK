@@ -52,7 +52,9 @@ Warna strip (`--strip-*`) tidak berubah, karena mengikuti data jurnal.
 - Di laptop, Foto, Hasil, dan Edukasi memakai dua kolom: judul di kiri, isi di kanan.
 - Satu `h1` di Beranda, judul bagian lain `h2`. Setelah menu ditekan, fokus pindah ke judul bagiannya.
 - Gulir halus dimatikan bila pengguna memilih kurangi gerakan.
-- Masuk, Riwayat, dan Akun (Tahap 6) tetap halaman terpisah.
+- Masuk, Riwayat, detail hasil, Akun, dan Privasi adalah halaman terpisah dengan kerangka yang sama (`HalamanSendiri.jsx`). Mockup-nya disetujui pada 26 Desember 2026.
+- Bila fitur akun aktif, bar atas di HP memuat Panduan, Foto, Edukasi, dan ikon jam untuk Riwayat. Beranda diwakili oleh logo.
+- Menghapus selalu lewat jendela konfirmasi. Hapus akun meminta pengguna mengetik HAPUS.
 
 ## Gerakan
 

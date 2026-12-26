@@ -84,9 +84,13 @@ select pg_temp.masuk('00000000-0000-4000-8000-00000000000d');
 select pg_temp.harus_gagal('menerbitkan kalibrasi yang belum lengkap', $q$select public.terbitkan_kalibrasi('uji-draf')$q$);
 select public.terbitkan_kalibrasi('literatur-1');
 
--- Hapus akun menghapus riwayat
+-- Hapus akun: tanpa login ditolak, dengan login hanya akun sendiri yang hilang
+select pg_temp.masuk(null);
+select pg_temp.harus_gagal('hapus akun tanpa login', $q$select public.hapus_akun_saya()$q$);
+select pg_temp.masuk('00000000-0000-4000-8000-00000000000a');
+select public.hapus_akun_saya();
 reset role;
-delete from auth.users where id = '00000000-0000-4000-8000-00000000000a';
+select pg_temp.cek('hapus akun hanya menghapus akun sendiri', (select count(*) = 3 from auth.users where id::text like '00000000-0000-4000-8000-00000000000%'));
 select pg_temp.cek('hapus akun menghapus riwayat', (select count(*) = 0 from public.hasil_uji where profil_id = '00000000-0000-4000-8000-00000000000a'));
 
 rollback;

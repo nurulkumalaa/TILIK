@@ -5,6 +5,7 @@ import {
   MENU_ATAS,
   bagianAktif,
   bagianDariHash,
+  halamanDariHash,
   menuDariBagian,
 } from '../src/lib/gulir.js';
 
@@ -49,5 +50,22 @@ test('#/hasil tanpa hasil menuju Foto', () => {
 test('setiap butir menu punya bagian dengan alamat yang sama', () => {
   for (const { id, rute } of MENU_ATAS) {
     assert.ok(BAGIAN.some((bagian) => bagian.id === id && bagian.rute === rute));
+  }
+});
+
+test('halaman yang berdiri sendiri dikenali dari alamatnya', () => {
+  const id = '10000000-0000-4000-8000-000000000001';
+  assert.deepEqual(halamanDariHash('#/riwayat'), { nama: 'riwayat' });
+  assert.deepEqual(halamanDariHash(`#/riwayat/${id}`), { nama: 'detail', id });
+  assert.deepEqual(halamanDariHash('#/akun'), { nama: 'akun' });
+  for (const lain of [
+    '',
+    '#/',
+    '#/scan',
+    '#/riwayat/bukan-id',
+    '#/akun/x',
+    `#/riwayat/${id}/x`,
+  ]) {
+    assert.equal(halamanDariHash(lain), null);
   }
 });

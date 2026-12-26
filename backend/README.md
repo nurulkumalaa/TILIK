@@ -8,6 +8,6 @@ Backend TILIK memakai Supabase, jadi tidak ada server yang perlu dinyalakan send
 | `supabase/keamanan.sql` | Siapa boleh membaca dan mengubah apa |
 | `supabase/data-awal.sql` | Kalibrasi sementara dari jurnal |
 | `supabase/uji-keamanan.sql` | Memastikan aturan aksesnya benar |
-| `supabase/functions/` | Edge Function `hapus-akun`, dibuat di tahap 7 |
+| `supabase/siapkan-database.sql` | Gabungan semuanya, untuk menyiapkan database baru. Dibuat otomatis lewat `npm run db:gabung` |
 
 Cara menyiapkannya ada di `docs/9-DATABASE-ARCHITECTURE.md` bagian 7. Semua perintah `npm run db:...` dijalankan dari folder ini.

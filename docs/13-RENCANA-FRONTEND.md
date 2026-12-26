@@ -184,4 +184,4 @@ frontend/
 - `frontend/e2e/uji-strip.spec.js` — Menguji alur utama dari Beranda sampai Hasil (termasuk foto ditolak dan offline) di browser tanpa login.
 
 ### Di luar `frontend/`
-- Tahap 7 membuat Edge Function `hapus-akun` di `backend/supabase/functions/`.
+- Hapus akun memakai fungsi database `hapus_akun_saya()` di `keamanan.sql`, bukan Edge Function.

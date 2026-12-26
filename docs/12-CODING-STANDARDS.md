@@ -20,18 +20,19 @@ TILIK/
       data/              Supabase, localStorage, dan kalibrasi bawaan
       komponen/          bagian tampilan yang dipakai ulang
       halaman/           satu file per halaman
-      gaya/              token.css dan style.css
+      gaya/              token.css, tailwind.css, dan cara-kerja.css
     tests/               unit test
     e2e/                 tes Playwright
   backend/               struktur dan aturan database
     .env                 RAHASIA: DIRECT_URL
     prisma/              struktur tabel dan migrasi
-    supabase/            keamanan.sql, data-awal.sql, uji-keamanan.sql, functions/
+    supabase/            keamanan.sql, data-awal.sql, uji-keamanan.sql,
+                         dan siapkan-database.sql (dibuat otomatis)
 ```
 
 `frontend/` dan `backend/` punya `package.json` masing-masing. Jangan membuat `package.json` di folder luar. `frontend/` tidak boleh mengimpor apa pun dari `backend/`.
 
-**Arah import:** `halaman` → `komponen` → `lib`. `halaman` → `data` → `lib`. `lib` tidak mengimpor apa pun dari React, Supabase, atau `data`.
+**Arah import:** `halaman` → `komponen` → `data` → `lib`. `lib` tidak mengimpor apa pun dari React, Supabase, atau `data`.
 
 ## 2. Penamaan
 

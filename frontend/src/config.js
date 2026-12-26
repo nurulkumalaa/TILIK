@@ -13,15 +13,3 @@ export const POSISI_KOTAK = {
   boraks: { x: 0.28, y: 0.7 },
   formalin: { x: 0.72, y: 0.7 },
 };
-
-export const RUTE_SAH = [
-  '/',
-  '/panduan',
-  '/scan',
-  '/hasil',
-  '/riwayat',
-  '/masuk',
-  '/akun',
-  '/privasi',
-  '/edukasi',
-];

@@ -265,4 +265,25 @@ $$;
 revoke execute on function public.terbitkan_kalibrasi(text) from public, anon;
 grant execute on function public.terbitkan_kalibrasi(text) to authenticated;
 
+-- Menghapus akun yang sedang login beserta riwayatnya. Id diambil dari token,
+-- bukan dari kiriman aplikasi, jadi tidak bisa dipakai menghapus akun orang lain.
+create or replace function privat.hapus_akun_saya()
+returns void language plpgsql security definer set search_path = '' as $$
+declare v_id uuid := (select auth.uid());
+begin
+  if v_id is null then
+    raise exception 'BELUM_MASUK' using errcode = '42501';
+  end if;
+  delete from auth.users where id = v_id; -- profil dan riwayat ikut lewat trigger dan cascade
+end $$;
+revoke execute on function privat.hapus_akun_saya() from public, anon;
+grant execute on function privat.hapus_akun_saya() to authenticated;
+
+create or replace function public.hapus_akun_saya()
+returns void language sql security invoker set search_path = '' as $$
+  select privat.hapus_akun_saya();
+$$;
+revoke execute on function public.hapus_akun_saya() from public, anon;
+grant execute on function public.hapus_akun_saya() to authenticated;
+
 commit;

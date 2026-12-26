@@ -48,11 +48,11 @@ Aturan wajib. Kode yang melanggar bagian "harus" tidak boleh digabung ke `main`.
 - Kamera dimatikan segera setelah foto diambil dan saat pindah halaman.
 - File yang dipilih dibatasi 15 MB dan harus bisa dibuka sebagai gambar.
 
-## 5. Edge Function
+## 5. Hapus akun
 
-- Id pengguna diambil dari token yang sudah diperiksa, tidak dari isi permintaan.
-- Hanya menerima metode yang dibutuhkan dan asal dari alamat web TILIK.
-- Pesan error ke pengguna bersifat umum. Rincian hanya di log, tanpa token dan email.
+- Memakai fungsi database `hapus_akun_saya()`. Id pengguna diambil dari token yang sudah diperiksa, tidak dari isi permintaan.
+- Bila nanti ada Edge Function: hanya menerima metode yang dibutuhkan dan asal dari alamat web TILIK.
+- Pesan error ke pengguna bersifat umum, tanpa token dan email.
 
 ## 6. Privasi
 

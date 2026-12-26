@@ -1,6 +1,8 @@
 import BlokHasil from '../komponen/BlokHasil.jsx';
 import Lipatan from '../komponen/Lipatan.jsx';
+import SimpanHasil from '../komponen/SimpanHasil.jsx';
 import Tombol from '../komponen/Tombol.jsx';
+import { useSesi } from '../data/KonteksSesi.js';
 import kalibrasi from '../data/kalibrasi.json';
 
 function teksRgb(rgb) {
@@ -42,6 +44,8 @@ function DetailZona({ nama, zona }) {
 }
 
 export default function Hasil({ hasil, onUjiLagi }) {
+  const { tersedia } = useSesi();
+
   return (
     <section
       id="hasil"
@@ -64,6 +68,7 @@ export default function Hasil({ hasil, onUjiLagi }) {
           skor={hasil.zona.formalin.skor}
           titik={kalibrasi.zona.formalin.titik}
         />
+        {tersedia && <SimpanHasil hasil={hasil} />}
         <Tombol jenis="kedua" onClick={onUjiLagi}>
           Uji lagi
         </Tombol>

@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import Ikon from './Ikon.jsx';
 import Logo from './Logo.jsx';
 import { NAMA_PRODUK } from '../config.js';
 import { MENU_ATAS } from '../lib/gulir.js';
 
-export default function BarAtas({ aktif }) {
+const MENU_RIWAYAT = { id: 'riwayat', label: 'Riwayat', rute: '/riwayat' };
+
+/** riwayat bernilai benar bila fitur akun tersedia. */
+export default function BarAtas({ aktif, riwayat = false }) {
   const daftarRef = useRef(null);
   const [penanda, setPenanda] = useState(null);
 
@@ -30,6 +34,7 @@ export default function BarAtas({ aktif }) {
   }, [aktif]);
 
   const diBeranda = aktif === 'beranda';
+  const menu = riwayat ? [...MENU_ATAS, MENU_RIWAYAT] : MENU_ATAS;
 
   return (
     <header
@@ -41,26 +46,40 @@ export default function BarAtas({ aktif }) {
         <a
           href="#/"
           aria-label={`${NAMA_PRODUK}, ke atas halaman`}
-          className="flex min-h-11 min-w-11 items-center gap-2.5 text-[22px] font-extrabold text-tinta"
+          className="relative flex h-full min-w-11 items-center gap-2.5 text-[22px] font-extrabold text-tinta"
         >
           <Logo />
           <span className="hidden min-[480px]:inline">{NAMA_PRODUK}</span>
+          {riwayat && diBeranda && (
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 left-0 h-[3px] w-7 rounded-t-full bg-hijau-tua md:hidden"
+            />
+          )}
         </a>
         <nav aria-label="Menu utama" className="h-full">
           <div ref={daftarRef} className="relative flex h-full items-stretch">
-            {MENU_ATAS.map(({ id, label, rute }) => (
+            {menu.map(({ id, label, rute }) => (
               <a
                 key={id}
                 href={`#${rute}`}
                 aria-current={aktif === id ? 'location' : undefined}
-                className={`relative flex min-w-11 items-center justify-center px-2 text-sm font-semibold transition-colors duration-200 hover:text-tinta md:px-4 md:text-base ${
+                // Di HP hanya muat empat butir, jadi Beranda diwakili oleh logo.
+                className={`relative ${riwayat && id === 'beranda' ? 'hidden md:flex' : 'flex'} min-w-11 items-center justify-center px-2 text-sm font-semibold transition-colors duration-200 hover:text-tinta md:px-4 md:text-base ${
                   aktif === id ? 'text-hijau-tua' : 'text-tinta-redup'
                 }`}
               >
-                <span>{label}</span>
+                {id === 'riwayat' ? (
+                  <span className="flex items-center gap-2">
+                    <Ikon nama="jam" ukuran={22} />
+                    <span className="sr-only md:not-sr-only">{label}</span>
+                  </span>
+                ) : (
+                  <span>{label}</span>
+                )}
               </a>
             ))}
-            {penanda && (
+            {penanda?.lebar > 0 && (
               <span
                 aria-hidden="true"
                 className="absolute bottom-0 left-0 h-[3px] rounded-t-full bg-hijau-tua transition-[transform,width] duration-300 ease-out"

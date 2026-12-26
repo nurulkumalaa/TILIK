@@ -26,7 +26,7 @@ export default function BlokHasil({ nama, kategori, skor, titik, className = '' 
         <span aria-hidden="true">{teks.simbol}</span>
         <span>{teks.nama}</span>
       </p>
-      <Skala nama={nama} kategori={kategori} skor={skor} titik={titik} />
+      {titik && <Skala nama={nama} kategori={kategori} skor={skor} titik={titik} />}
       <p>{teks.kalimat}</p>
     </section>
   );

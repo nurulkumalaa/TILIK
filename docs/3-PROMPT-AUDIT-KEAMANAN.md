@@ -6,7 +6,7 @@ Jalankan setelah aplikasi jadi dan sebelum deploy.
 
 Berperanlah sebagai application security engineer yang melakukan audit pre-launch pada codebase ini.
 
-**Konteks:** TILIK adalah PWA React (Vite) yang berbicara langsung ke Supabase (Auth, Postgres dengan RLS, satu Edge Function). Tidak ada server lain. Foto diproses di browser. Riwayat akun ada di Postgres, hasil yang belum terkirim ada di localStorage. Standarnya ada di `docs/11-SECURITY-STANDARDS.md`. Aplikasi dibuka lewat QR di kemasan. Hasilnya memengaruhi keputusan orang untuk makan sesuatu, jadi **hasil yang salah atau bisa dipalsukan juga dihitung sebagai masalah keamanan.**
+**Konteks:** TILIK adalah PWA React (Vite) yang berbicara langsung ke Supabase (Auth, Postgres dengan RLS, tanpa Edge Function). Tidak ada server lain. Foto diproses di browser. Riwayat akun ada di Postgres, hasil yang belum terkirim ada di localStorage. Standarnya ada di `docs/11-SECURITY-STANDARDS.md`. Aplikasi dibuka lewat QR di kemasan. Hasilnya memengaruhi keputusan orang untuk makan sesuatu, jadi **hasil yang salah atau bisa dipalsukan juga dihitung sebagai masalah keamanan.**
 
 Review kategori umum berikut. Untuk yang tidak berlaku, tulis "tidak berlaku" beserta buktinya (perintah pencarian dan hasilnya), jangan diam saja:
 - Autentikasi dan session handling
@@ -25,7 +25,7 @@ Lalu periksa risiko khusus TILIK:
 3. Login sebagai pengguna A. Bisakah membaca, mengubah, menghapus, atau menambah data pengguna B? Coba lewat REST langsung, bukan lewat tampilan.
 4. Bisakah pengguna biasa menjadi anggota tim, mengubah kalibrasi, atau menandainya tervalidasi?
 5. Cari `sb_secret_`, `service_role`, dan `postgresql://` di kode, riwayat git, dan folder `frontend/dist`.
-6. Edge Function `hapus-akun`: apakah id pengguna diambil dari token, bukan dari isi permintaan?
+6. Fungsi `hapus_akun_saya()`: apakah id pengguna diambil dari token, bukan dari isi permintaan?
 7. Apakah redirect setelah login hanya menuju alamat yang diizinkan? Apakah token pernah muncul di URL, log, atau hash?
 8. Isi antrean localStorage dengan `{}`, `[null]`, kategori yang tidak ada, dan tanggal rusak. Apakah aplikasi jadi layar putih permanen?
 9. Nama makanan `<img src=x onerror=alert(1)>`. Apakah tampil sebagai teks?

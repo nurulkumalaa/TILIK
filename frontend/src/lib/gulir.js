@@ -1,3 +1,7 @@
+import { uuidSah } from './validasi.js';
+
+const HALAMAN_SENDIRI = ['riwayat', 'masuk', 'akun', 'privasi'];
+
 // Urutan bagian di halaman utama. "menu" adalah butir bar atas yang menyala.
 export const BAGIAN = [
   { id: 'beranda', rute: '/', menu: 'beranda' },
@@ -26,6 +30,21 @@ export function bagianDariHash(hash, adaHasil = false) {
   if (!bagian) return null;
   if (bagian.id === 'hasil' && !adaHasil) return 'foto';
   return bagian.id;
+}
+
+/**
+ * Halaman yang berdiri sendiri, di luar halaman gulir.
+ * @param {string} hash
+ * @returns {{nama: string, id?: string}|null}
+ */
+export function halamanDariHash(hash) {
+  const [, nama, id, ...sisa] = String(hash || '')
+    .replace(/^#/, '')
+    .split('/');
+  if (sisa.length) return null;
+  if (nama === 'riwayat' && id) return uuidSah(id) ? { nama: 'detail', id } : null;
+  if (id !== undefined || !HALAMAN_SENDIRI.includes(nama)) return null;
+  return { nama };
 }
 
 /**
